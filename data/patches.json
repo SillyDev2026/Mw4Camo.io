@@ -1,5 +1,229 @@
 [
   {
+    "id": "official-warzone-2026-12-02-ca032c6",
+    "game": "Warzone",
+    "date": "2026-12-02",
+    "title": "Official Warzone update · 2026-12-02",
+    "source": "https://www.callofduty.com/patchnotes/2026/12/call-of-duty-mw4-warzone-season-1-reloaded-patch-notes",
+    "verified": true,
+    "auto": true,
+    "updatedAt": "2026-12-03T11:26:15+00:00",
+    "sections": [
+      {
+        "title": "War On Christmas",
+        "points": [
+          "Celebrate the holidays in this major community event, dropping new gameplay features throughout the holidays as part of the event’s Scheduled Ope…",
+          "Scheduled Ops Event Pass Earn XP to progress and unlock free rewards including the JAK 12 Shotgun and the ZLR Talonhawk Melee Weapon. Purchase th…",
+          "Earn XP to progress and unlock free rewards including the JAK 12 Shotgun and the ZLR Talonhawk Melee Weapon"
+        ]
+      },
+      {
+        "title": "Modes",
+        "points": [
+          "Snipers and Launchers Combine the explosive power of Launchers with the deadly precision of Sniper Rifles in this limited-time mode taking place…",
+          "Combine the explosive power of Launchers with the deadly precision of Sniper Rifles in this limited-time mode taking place on Zodiac",
+          "Fine tune your long-range skills and watch out for splash damage from incoming rockets"
+        ]
+      },
+      {
+        "title": "Buy Stations",
+        "points": [
+          "Inventory We've updated Buy Station inventories and pricing to improve access to Elite Perks and Weapon Augments while adjusting the availability…",
+          "We've updated Buy Station inventories and pricing to improve access to Elite Perks and Weapon Augments while adjusting the availability of select…",
+          "Added All three Weapon Augments"
+        ]
+      },
+      {
+        "title": "Loot & Economy",
+        "points": [
+          "Perk Availability Updated the distribution of Perks across Supply Boxes, Contract rewards, and Ground Ops rewards. Legendary & High Value Supply…",
+          "Updated the distribution of Perks across Supply Boxes, Contract rewards, and Ground Ops rewards",
+          "Legendary & High Value Supply Boxes Drill Instructor Survivor"
+        ]
+      },
+      {
+        "title": "Perks",
+        "points": [
+          "Wingman The personal benefits provided by Wingman now persist after death",
+          "The personal benefits provided by Wingman now persist after death",
+          "Hunter Decreased the enemy detection radius from 30 meters to 22 meters"
+        ]
+      },
+      {
+        "title": "Adjusted",
+        "points": [
+          "» Battle Royale & Resurgence «",
+          "Molotov Molotovs thrown onto Vehicles will now burn their occupants as though they were directly struck by the Equipment",
+          "Molotovs thrown onto Vehicles will now burn their occupants as though they were directly struck by the Equipment"
+        ]
+      },
+      {
+        "title": "Killstreaks",
+        "points": [
+          "Bomb Glider The Bomb Glider no longer shares a call-in limit category with the Counter UAV and Turret Drone",
+          "The Bomb Glider no longer shares a call-in limit category with the Counter UAV and Turret Drone",
+          "Impact Warhead Increased the enemy warning radius from 25 meters to 45 meters"
+        ]
+      },
+      {
+        "title": "Contracts",
+        "points": [
+          "Recon Added a guaranteed non-UAV Killstreak to Contract loot rewards",
+          "Added a guaranteed non-UAV Killstreak to Contract loot rewards",
+          "Most Wanted Added a guaranteed non-UAV Killstreak to Contract loot rewards"
+        ]
+      },
+      {
+        "title": "Ground Ops",
+        "points": [
+          "Safe Crack Replaced the random Perk in the reward pool with a random Weapon Augment. Decreased the average amount of Cash rewarded. Decreased the…",
+          "Replaced the random Perk in the reward pool with a random Weapon Augment",
+          "Decreased the average amount of Cash rewarded"
+        ]
+      },
+      {
+        "title": "New Weapons",
+        "points": [
+          "JAK 12 Shotgun (In-Season)",
+          "Available Criteria: Unlockable via War on Christmas Event Pass",
+          "A fully automatic open-bolt shotgun driven by a recoil-mitigating gas system. Designed for sustained fire, it delivers a relentless volley of lea…"
+        ]
+      },
+      {
+        "title": "New Apex Attachemts",
+        "points": [
+          "JAK Barrage Apex Attachment (In-Season)",
+          "Launch a salvo of adhesive explosives that stick to surfaces and targets before detonating with devastating results. Blocks Laser Attachments. We…",
+          "M16 Burst Apex Attachment (In-Season)"
+        ]
+      },
+      {
+        "title": "Weapon Adjustments",
+        "points": [
+          "We’re happy with the diversity we’re seeing across the Warzone weapon meta. While the Cronen Osprey has emerged as a clear outlier, our broader f…",
+          "Reduced weapon sway when firing full auto weapons by ~30%",
+          "Reduced recieved flinch by ~20%"
+        ]
+      },
+      {
+        "title": "Additional Adjustments",
+        "points": [
+          "View Kick reduced by 10%",
+          "Bullet Velocity increased from 880m/s to 900m/s"
+        ]
+      },
+      {
+        "title": "Additional Adjustments",
+        "points": [
+          "Bullet Velocity decreased from 900m/s to 870m/s"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "official-mw4-2026-12-02-4fb5ba8",
+    "game": "MW4",
+    "date": "2026-12-02",
+    "title": "Official MW4 update · 2026-12-02",
+    "source": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+    "verified": true,
+    "auto": true,
+    "updatedAt": "2026-12-03T11:26:15+00:00",
+    "sections": [
+      {
+        "title": "General",
+        "points": [
+          "Season 1 Reloaded is here! We're following up on today's launch with an additional round of fixes, with more updates planned over the coming days…"
+        ]
+      },
+      {
+        "title": "Playlists",
+        "points": [
+          "Kill Block: 3v3 Gunfight (Blueprints)",
+          "Hardcore Season 1 Reloaded (New)",
+          "Ranked Preseason (CDL Moshpit) (New) 4v4 Hardpoint, Search and Destroy, Hijack Limited map pool Friendly fire enabled"
+        ]
+      },
+      {
+        "title": "Stability",
+        "points": [
+          "Addressed several stability issues"
+        ]
+      },
+      {
+        "title": "Events",
+        "points": [
+          "Fixed several issues in the War on Christmas Event",
+          "Fixed an issue where the Tier 5 Premium Track M4 Weapon Blueprint in the War on Christmas Event was not identified as Reactive"
+        ]
+      },
+      {
+        "title": "Gameplay",
+        "points": [
+          "Fixed an issue where selecting unsupported round-based settings in Free-for-All Private Matches could cause the Game Rules menu to stop functioni…"
+        ]
+      },
+      {
+        "title": "Perks",
+        "points": [
+          "Fixed an issue where Specialist progress could reset between rounds in round-based modes"
+        ]
+      },
+      {
+        "title": "Progression",
+        "points": [
+          "Fixed an issue where Calling Card challenges that involved having the highest collectible total in the match could sometimes fail to track"
+        ]
+      },
+      {
+        "title": "Ui/Ux",
+        "points": [
+          "Fixed several visual and navigation inconsistencies within the Private Match lobby",
+          "Fixed an issue where the HUD incorrectly displayed the option to switch fire modes while using the FiNN LMG Adverse Apex Attachment",
+          "Fixed an issue where the Prestige Master Camo tracker displayed an incorrect Prestige Master Level in the Special Camos menu"
+        ]
+      },
+      {
+        "title": "Gameplay",
+        "points": [
+          "Reduced the exfil cash value of Lieutenant Dog Tags in DMZ PvE",
+          "Fixed an issue where enemy SAM Sites would not target player helicopters in DMZ PvE",
+          "Fixed an issue where Lieutenant Keys could fail to drop at the intended rate in DMZ PvP"
+        ]
+      },
+      {
+        "title": "Ui/Ux",
+        "points": [
+          "Fixed an issue where bonuses for playing DMZ PvP were not clearly displayed on the Contested/Neutral selection screen"
+        ]
+      },
+      {
+        "title": "Progression",
+        "points": [
+          "Fixed an issue where partial progress toward some DMZ Orders could reset between deployments"
+        ]
+      },
+      {
+        "title": "Recently Fixed",
+        "points": [
+          "Resolved an issue that could cause parts of the sky and certain scenery in some maps or areas to appear pink or purple on some AMD GPUs"
+        ]
+      },
+      {
+        "title": "Live Issues",
+        "points": [
+          "Track live issues on our official Trello board and follow CODUpdates for the latest news"
+        ]
+      },
+      {
+        "title": "Season 01 Reloaded",
+        "points": [
+          "Season 1 Reloaded is bringing holiday chaos with new content, updates, and more"
+        ]
+      }
+    ]
+  },
+  {
     "id": "official-mw4-2026-11-23-4fb5ba8",
     "game": "MW4",
     "date": "2026-11-23",
