@@ -1,12 +1,12 @@
 {
-  "lastCheckedAt": "2026-12-04T07:51:13+00:00",
-  "lastSuccessfulAt": "2026-12-04T07:51:13+00:00",
+  "lastCheckedAt": "2026-12-04T16:55:42+00:00",
+  "lastSuccessfulAt": "2026-12-04T16:55:42+00:00",
   "activeSourcesHealthy": true,
   "latestPatchDate": "2026-12-03",
   "patchCount": 70,
   "hubChecked": true,
   "discoveredSources": 12,
-  "newEntries": 1,
+  "newEntries": 0,
   "sources": [
     {
       "game": "MW4",
