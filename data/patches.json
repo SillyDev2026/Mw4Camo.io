@@ -1,5 +1,61 @@
 [
   {
+    "id": "official-mw4-2026-12-03-4fb5ba8",
+    "game": "MW4",
+    "date": "2026-12-03",
+    "title": "Official MW4 update · 2026-12-03",
+    "source": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+    "verified": true,
+    "auto": true,
+    "updatedAt": "2026-12-04T07:51:13+00:00",
+    "sections": [
+      {
+        "title": "Ui/Ux",
+        "points": [
+          "Fixed an issue where duplicate reward entries could appear in Battle Pass Tiers 2 and 7",
+          "Fixed an issue where duplicate reward entries could appear in Battle Pass Tiers 2 and 7"
+        ]
+      },
+      {
+        "title": "Weapons",
+        "points": [
+          "Fixed an issue where Gunfight could assign base weapons instead of the intended Weapon Blueprint variants when using Blueprint Loadouts",
+          "Fixed an issue where Gunfight could assign base weapons instead of the intended Weapon Blueprint variants when using Blueprint Loadouts",
+          "Fixed an issue where JAK 12 barrel attachments displayed incorrect pros, cons, and weapon stat values"
+        ]
+      },
+      {
+        "title": "Gameplay",
+        "points": [
+          "Fixed an issue where players could be unable to use Equipment near Domination flags and bomb sites",
+          "Fixed an issue where players could be unable to use Equipment near Domination flags and bomb sites",
+          "Closed an exploit where players could use the Oris 8.6 Razor Apex Attachment before a Search and Destroy round began"
+        ]
+      },
+      {
+        "title": "Gameplay",
+        "points": [
+          "Fixed an issue where using a second Stim after the effects of the first had worn off could cause an active Argonaut to instantly lose most of its…",
+          "Fixed an issue where using a second Stim after the effects of the first had worn off could cause an active Argonaut to instantly lose most of its…"
+        ]
+      },
+      {
+        "title": "Ui/Ux",
+        "points": [
+          "Fixed an issue where players could be unable to claim Survival Kits from the FOB station",
+          "Fixed an issue where players could be unable to claim Survival Kits from the FOB station",
+          "Weapon loot cards now display Apex Attachments alongside standard Attachments and Weapon Augments"
+        ]
+      },
+      {
+        "title": "Live Issues",
+        "points": [
+          "Track live issues on our official Trello board and follow CODUpdates for the latest news"
+        ]
+      }
+    ]
+  },
+  {
     "id": "official-warzone-2026-12-02-ca032c6",
     "game": "Warzone",
     "date": "2026-12-02",
