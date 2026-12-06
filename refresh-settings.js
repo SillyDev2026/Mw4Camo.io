@@ -74,7 +74,8 @@ async function checkNow(manual=false){
     const results = await Promise.allSettled([
       freshJson('./data/patches.json'),
       freshJson('./data/update-status.json'),
-      freshJson('./data/attachments-community.json')
+      freshJson('./data/attachments-community.json'),
+      freshJson('./data/content-intel.json')
     ]);
     const guard=window.MW4_FEED_GUARD;
     const validPatch=results[0].status==='fulfilled' && guard?.patchArchive(results[0].value)===true;
@@ -97,8 +98,9 @@ async function checkNow(manual=false){
     if(results[2].status==='fulfilled' && typeof window.MW4_ApplyCommunityCatalog==='function' && window.MW4_ApplyCommunityCatalog(results[2].value)){
       success++;
     }
+    if(results[3].status==='fulfilled'&&window.MW4ContentFeed?.apply(results[3].value))success++;
     lastChecked=Date.now();
-    outcome=success===2?'ok':success===1?'partial':'error';
+    outcome=success===3?'ok':success>0?'partial':'error';
     const lastPublished = Date.parse(window.MW4CamoFeed?.current()?.status?.lastSuccessfulAt||'');
     const delayed = !Number.isFinite(lastPublished) || Date.now()-lastPublished>3*3600000;
     detail=!consistent?'Publisher snapshots are temporarily out of sync. Try again shortly; saved data was kept.':validPatch&&!archiveSafe?'Published patch archive appears incomplete; existing verified notes were kept.':outcome==='ok'?(changes?(added?added+' new patch record(s) loaded.':'Revised patch information loaded.'):delayed?'No newer published notes. Publisher sync is delayed; latest verified: '+readableTime(lastPublished)+'.':'No changes since the last published patch sync.'):outcome==='partial'?'One source could not be refreshed. Existing saved data was kept.':'Could not verify the published sources. Existing saved data was kept.';
@@ -134,7 +136,7 @@ function mount(){
   card.innerHTML=`<header class="refresh-settings-head">
   <div>
     <h2 class="card-title">UPDATE REFRESH</h2>
-    <p class="lede">Choose when this browser checks the latest published MW4 and Warzone patches and community attachment data.</p>
+    <p class="lede">Choose when this browser checks published patch notes, content intelligence and community attachment data.</p>
   </div>
   <span class="refresh-pill">PERSONAL SCHEDULE</span>
 </header>

@@ -44,7 +44,7 @@ def test_search_covers_whole_patch_catalog():
 
 def test_expected_data_files_and_workflow_preserved():
     assert (ROOT/'.github/workflows/sync-patches.yml').exists()
-    assert len(json.loads((ROOT/'data/weapons.json').read_text()))==35
+    assert len(json.loads((ROOT/'data/weapons.json').read_text()))>=37
     assert len(json.loads((ROOT/'data/patches.json').read_text()))>=6
 
 

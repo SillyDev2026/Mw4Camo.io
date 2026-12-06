@@ -146,7 +146,7 @@ def convert_reader_markdown(source, body):
         raise ValueError('Public reader returned no Markdown Content marker')
     head, markdown_text = body.split('Markdown Content:', 1)
     match = re.search(r'^URL Source:\s*(https?://\S+)', head, re.M | re.I)
-    if not match or valid_url(match.group(1)) != valid_url(source) and source != HUB:
+    if not match or (source != HUB and (urllib.parse.urlparse(match.group(1)).hostname not in ('www.callofduty.com','callofduty.com') or urllib.parse.urlparse(match.group(1)).path.rstrip('/') != urllib.parse.urlparse(source).path.rstrip('/'))):
         raise ValueError('Public reader URL Source did not match official request')
     if source == HUB and urllib.parse.urlparse(match.group(1)).hostname not in ('www.callofduty.com', 'callofduty.com'):
         raise ValueError('Public reader index origin not official')

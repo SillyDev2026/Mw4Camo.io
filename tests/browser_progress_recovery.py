@@ -60,6 +60,15 @@ def run():
   page.locator('#assistantWeapon').wait_for()
   for wid in ('jak-12','zlr-talonhawk'):
    assert page.locator('#assistantWeapon option[value="'+wid+'"]').count()==1
+  page.evaluate("location.hash='#/intel'")
+  page.locator('#contentSearch').wait_for()
+  assert page.locator('#contentResults article').count()>0
+  page.locator('[data-action="intel-category"][data-filter="Maps"]').click()
+  page.locator('#contentSearch').fill('Ministry')
+  assert page.locator('#contentResults').inner_text().find('Ministry')>=0
+  page.locator('#contentSearch').fill('no match zz123')
+  assert 'No matching updates' in page.locator('#contentResults').inner_text()
+  assert page.evaluate("window.MW4ContentFeed.apply({schema:1,entries:[],weapons:[],sources:[],checkedAt:'invalid'})") is False
   assert not errors,errors
   print('PASS progress rollback, retry, undo and favorites')
   browser.close()

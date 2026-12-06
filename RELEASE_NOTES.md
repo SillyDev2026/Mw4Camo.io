@@ -1,3 +1,10 @@
+# v2.6.0 — Content Intelligence
+
+- New searchable content page with categories, pagination and official links.
+- Hourly publisher workflow now discovers official season announcements and weapon-guide entries, categorizes patch sections, and preserves previous discoveries when sources fail.
+- Untracked weapon discoveries are shown separately until roster data and availability are verified; no fabricated camo requirements.
+- Fix remaining legacy roster-count regression and refresh the offline cache.
+
 # v2.5.3 — Visible seasonal grind roster
 
 - Grind Planner defaults to All incomplete weapons rather than nine recommendations; newest midseason weapons appear first, with a Seasonal filter.
