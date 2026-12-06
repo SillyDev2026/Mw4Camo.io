@@ -1,3 +1,7 @@
+# MW4Camo.io v3.0.0 — Unified Command Center
+
+New routes: `#/command`, `#/smart`, `#/competitive`, `#/maps`, `#/events`, `#/settings-lab`. Personal estimates and settings are local, included in JSON backups. Official content monitoring runs independently through GitHub Actions. Global live rankings, automatic account synchronization, interactive map geometry and push notifications require additional services or licensed data. Weapon discoveries remain separate until released roster details are reviewed. Add approved records to data/approved-weapons.json (approved, releasedOn, releaseSource, weapon and gunsmith fields); the hourly publisher imports eligible entries and synchronizes the runtime snapshots. Unknown requirements may remain null.
+
 # MW4Camo.io — MW4 + Warzone Camo Tracker & Gunsmith
 
 [![Hourly patch refresh](https://github.com/SillyDev2026/Mw4Camo.io/actions/workflows/sync-patches.yml/badge.svg)](https://github.com/SillyDev2026/Mw4Camo.io/actions/workflows/sync-patches.yml)

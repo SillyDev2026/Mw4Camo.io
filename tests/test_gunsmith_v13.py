@@ -3,7 +3,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/'data/attachments.json').read_text());WEAPONS=json.loads((ROOT/'data/weapons.json').read_text());BUILDS=json.loads((ROOT/'data/builds.json').read_text())
 class GunsmithTest(unittest.TestCase):
  def test_weapon_coverage(self):
-  self.assertEqual(len(DATA['specs']),37);self.assertEqual(sum(bool(x['types']) for x in DATA['specs'].values()),31)
+  self.assertEqual(set(DATA['specs']),{w['id'] for w in WEAPONS});self.assertGreaterEqual(sum(bool(x['types']) for x in DATA['specs'].values()),31)
  def test_catalog(self):
   self.assertGreaterEqual(len(DATA['items']),190);self.assertEqual(len({(x['type'],x['name'].lower()) for x in DATA['items']}),len(DATA['items']))
  def test_attachment_compatibility(self):

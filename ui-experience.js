@@ -21,6 +21,7 @@ quickSearch.setAttribute('aria-expanded','false');
 const backTop=document.getElementById('backTop');
 const pageLinks=[
   ['Overview','dashboard','Command center and progress'],
+  ['Command Center','command','Unified workspace'],['Smart Grind','smart','Sessions and goals'],['Competitive Lab','competitive','TTK and history'],['Maps & Playlists','maps','Official map updates'],['Seasons & Events','events','Countdowns and rewards'],['Settings Lab','settings-lab','Personal profiles'],['Content Intelligence','intel','Publisher discovery'],
   ['Weapons & Camos','weapons','Search your weapons'],
   ['Grind Planner','planner','Choose your next objective'],
   ['Mastery Roadmap','mastery','Mastery camo progress'],

@@ -7,6 +7,8 @@ on:
     paths:
       - 'scripts/sync_patches.py'
       - 'scripts/sync_content.py'
+      - 'scripts/publish_weapons.py'
+      - 'data/approved-weapons.json'
       - 'tests/test_content_sync.py'
       - '.github/workflows/sync-patches.yml'
 permissions:
@@ -29,17 +31,23 @@ jobs:
         run: python -m pip install beautifulsoup4==4.12.3 markdown==3.9
       - name: Fetch official index, discover articles and record changes
         run: python scripts/sync_patches.py
+      - name: Publish reviewed released weapons
+        run: python scripts/publish_weapons.py
       - name: Discover season news and weapon guides
         run: python scripts/sync_content.py
       - name: Validate content discovery
         run: python -m unittest discover -s tests -p 'test_content_sync.py' -v
+      - name: Validate roster and publication
+        run: |
+          python -m unittest discover -s tests -p 'test_data.py' -v
+          python -m unittest discover -s tests -p 'test_publish_weapons.py' -v
       - name: Validate official patch feed only
         run: python -m unittest discover -s tests -p 'test_sync.py' -v
       - name: Commit updated intelligence, if different
         run: |
           git config user.name 'mw4camo-patch-bot'
           git config user.email 'actions@users.noreply.github.com'
-          git add data/patches.json data/patches.js data/update-status.json data/update-status.js data/source-state.json data/content-intel.json data/content-intel.js
+          git add data/patches.json data/patches.js data/update-status.json data/update-status.js data/source-state.json data/content-intel.json data/content-intel.js data/weapons.json data/weapons.js data/attachments.json data/attachments.js
           if ! git diff --cached --quiet; then
             git commit -m 'chore: hourly official MW4 and Warzone intel refresh'
             git push origin HEAD:"${GITHUB_REF_NAME}"

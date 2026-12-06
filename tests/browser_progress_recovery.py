@@ -47,11 +47,12 @@ def run():
   page.locator('[data-action="favorite"]').first.click()
   assert page.evaluate("(key)=>JSON.parse(localStorage.getItem(key)).favorites.length",KEY)==1
   page.evaluate("location.hash='#/planner'")
-  assert page.locator('.mission-card').count()==37
+  page.locator('.mission-card').first.wait_for()
+  assert page.locator('.mission-card').count()==page.evaluate('window.MW4_WEAPONS.length')
   for wid in ('jak-12','zlr-talonhawk'):
-   assert page.locator('.mission-card a[href="#/weapon/'+wid+'"]').count()==1
+   assert page.locator(f'.mission-card a[href="#/weapon/{wid}"]').count()==1
   page.locator('[data-action="mission-filter"][data-filter="Seasonal"]').click()
-  assert page.locator('.mission-card').count()==4
+  assert page.locator('.mission-card').count()==page.evaluate("window.MW4_WEAPONS.filter(w=>w.season!=='Launch').length")
   for wid in ('jak-12','zlr-talonhawk'):
    page.evaluate("(wid)=>location.hash='#/weapon/'+wid,wid)
    page.locator('[data-action="camo"]').first.wait_for()
@@ -59,7 +60,7 @@ def run():
   page.evaluate("location.hash='#/assistant'")
   page.locator('#assistantWeapon').wait_for()
   for wid in ('jak-12','zlr-talonhawk'):
-   assert page.locator('#assistantWeapon option[value="'+wid+'"]').count()==1
+   assert page.locator(f'#assistantWeapon option[value="{wid}"]').count()==1
   page.evaluate("location.hash='#/intel'")
   page.locator('#contentSearch').wait_for()
   assert page.locator('#contentResults article').count()>0
@@ -69,6 +70,24 @@ def run():
   page.locator('#contentSearch').fill('no match zz123')
   assert 'No matching updates' in page.locator('#contentResults').inner_text()
   assert page.evaluate("window.MW4ContentFeed.apply({schema:1,entries:[],weapons:[],sources:[],checkedAt:'invalid'})") is False
+  page.evaluate("location.hash='#/smart'")
+  page.locator('#v3Minutes').wait_for()
+  page.locator('#v3Camos').fill('2')
+  page.locator('[data-action="v3-log"]').click()
+  assert page.evaluate("(key)=>JSON.parse(localStorage.getItem(key)).companion.sessions.length",KEY)==1
+  page.evaluate("location.hash='#/competitive'")
+  page.locator('#v3Damage').fill('25')
+  page.locator('#v3RPM').fill('600')
+  page.locator('[data-action="v3-ttk"]').click()
+  assert '300.0 ms' in page.locator('#v3TTKResult').inner_text()
+  page.evaluate("location.hash='#/settings-lab'")
+  page.locator('#v3Horizontal').fill('1.5')
+  page.locator('[data-action="v3-profile"]').click()
+  assert page.evaluate("(key)=>JSON.parse(localStorage.getItem(key)).companion.profiles.Warzone.horizontal",KEY)=='1.5'
+  for route in ('command','maps','events'):
+   page.evaluate("(route)=>location.hash='#/'+route",route)
+   page.wait_for_timeout(70)
+   assert page.locator('#app h1').count()==1
   assert not errors,errors
   print('PASS progress rollback, retry, undo and favorites')
   browser.close()

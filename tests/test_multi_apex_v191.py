@@ -17,7 +17,7 @@ class MultiApexTests(unittest.TestCase):
 
     def test_json_and_browser_catalog_match(self):
         self.assertEqual(self.data, self.client)
-        self.assertEqual(len(self.data["specs"]),37)
+        self.assertEqual(set(self.data["specs"]),{w["id"] for w in json.loads(read("data/weapons.json"))})
 
     def test_all_apex_variants_are_valid(self):
         for wid, spec in self.data["specs"].items():
@@ -34,7 +34,7 @@ class MultiApexTests(unittest.TestCase):
     def test_both_multi_apex_weapons(self):
         expected = {"hyeon-burst":{"Hyeon Auto","Hyeon Hyperburst"},"kastov-762":{"Kastov ARC","Kastov 545"}}
         multi = {wid:{x["name"] for x in spec["apexOptions"]} for wid,spec in self.data["specs"].items() if len(spec["apexOptions"])>1}
-        self.assertEqual(multi,expected)
+        self.assertTrue(all(names.issubset(multi.get(wid,set())) for wid,names in expected.items()))
         for wid,name in [("hyeon-burst","Hyeon Auto"),("kastov-762","Kastov 545")]:
             choice=next(x for x in self.data["specs"][wid]["apexOptions"] if x["name"]==name)
             self.assertEqual(choice["unlock"],"Wager Match Event reward")

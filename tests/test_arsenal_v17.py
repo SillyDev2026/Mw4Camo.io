@@ -8,7 +8,7 @@ class ArsenalTests(unittest.TestCase):
     def test_all_weapons_have_specs(self):
         weapons = json.loads((ROOT / "data/weapons.json").read_text(encoding="utf-8"))
         data = json.loads((ROOT / "data/attachments.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(weapons), 37)
+        self.assertGreaterEqual(len(weapons), 37)
         self.assertEqual({x["id"] for x in weapons}, set(data["specs"]))
 
     def test_attachment_slots(self):

@@ -1,3 +1,13 @@
+# v3.0.0 — Unified Command Center
+
+- Add six connected workspace routes: Command Center, Smart Grind, Competitive Lab, Map & Playlist Intel, Seasons & Events, Settings Lab.
+- Local session logging, daily camo goals, streaks, rate-based completion estimates and recommendations. Session logs do not grant camo progress.
+- Ideal TTK calculator, personal measured TTK rankings, weapon patch history and links to existing attachment/movement comparison.
+- Official map and event news with date-only countdowns, in-app unread intelligence and mode-specific saved settings profiles.
+- Keep all local progress, share codes and backup compatibility; new personal data participates in export/import and reset.
+- Add an hourly reviewed-weapon publication manifest, release-date gating, ID preservation, synchronized data snapshots and roster-size-independent tests.
+- Fix invalid browser regression test selectors; extend interaction coverage. No global telemetry, cloud sync or unverified live meta claims.
+
 # v2.6.0 — Content Intelligence
 
 - New searchable content page with categories, pagination and official links.
