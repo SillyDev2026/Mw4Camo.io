@@ -1,10 +1,10 @@
-/* MW4Camo v2.5.2: bounded offline shell; live publisher snapshots bypass cache. */
-const CACHE = 'mw4camo-v2.5.2-offline';
+/* MW4Camo v2.5.3: bounded offline shell; live publisher snapshots bypass cache. */
+const CACHE = 'mw4camo-v2.5.3-offline';
 const ASSETS = ['./','./index.html','./styles.css','./ui-v2.css','./ui-v3.css','./ui-v4.css','./ui-v5.css','./ui-v6.css','./ui-v7.css','./ui-v8.css','./ui-v9.css','./ui-v10.css','./ui-v11.css','./share-codes.js','./app.js','./refresh-settings.js','./feed-guard.js','./ui-experience.js','./data/intel-v15.js','./data/weapons.js','./data/patches.js','./data/attachments.js','./data/attachment-expansion.js','./data/update-status.js','./manifest.webmanifest','./assets/favicon.svg'];
 const STATIC_PATHS = new Set(ASSETS.map(path=>new URL(path,self.registration.scope).pathname));
 const SCOPE_PATH = new URL('./',self.registration.scope).pathname;
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',event=>{
   event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('mw4camo-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
@@ -18,7 +18,7 @@ self.addEventListener('fetch',event=>{
   const inShell=STATIC_PATHS.has(requestUrl.pathname);
   if(!inShell)return;
   if(requestUrl.search && !navigation)return;
-  event.respondWith(fetch(event.request).then(response=>{
+  event.respondWith(fetch(event.request,{cache:'no-cache'}).then(response=>{
     if(response.ok && response.type!=='opaque' && !requestUrl.search){
       const copy=response.clone();
       event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,copy)).catch(()=>{}));

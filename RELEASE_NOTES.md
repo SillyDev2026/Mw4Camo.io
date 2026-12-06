@@ -1,3 +1,10 @@
+# v2.5.3 — Visible seasonal grind roster
+
+- Grind Planner defaults to All incomplete weapons rather than nine recommendations; newest midseason weapons appear first, with a Seasonal filter.
+- Show real season labels and retain Recommended as a separate filter.
+- Revalidate shell network requests and bypass browser HTTP cache when installing updated offline assets; preserve offline fallback and saved data.
+- Remove brittle hard-coded version test and extend browser coverage for both Reloaded weapon routes and the assistant.
+
 # v2.5.2 — Season 1 Reloaded weapons
 
 - Add JAK 12 and ZLR Talonhawk (37 weapons total), military levels, all six Special camos, mode-specific completionist and prestige requirements.

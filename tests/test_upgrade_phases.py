@@ -1,5 +1,6 @@
 """Phased MW4Camo regression checks."""
 import unittest
+import re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def read(name): return (ROOT/name).read_text(encoding="utf8")
@@ -33,8 +34,9 @@ class UpgradePhaseTests(unittest.TestCase):
         self.assertIn("if(requestUrl.search && !navigation)return;",worker)
         self.assertIn("x.setAttribute('aria-current','page')",app)
     def test_cache_and_assets(self):
-        self.assertIn("mw4camo-v2.5.0",read("service-worker.js"))
-        self.assertIn("No login required · v2.5.0",read("index.html"))
+        version=re.search(r"No login required · v(\d+\.\d+\.\d+)",read("index.html"))
+        self.assertIsNotNone(version)
+        self.assertIn("mw4camo-v"+version.group(1)+"-offline",read("service-worker.js"))
         for name in ("data/weapons.js","data/patches.js","data/attachments.js","share-codes.js","ui-v9.css"):
             self.assertIn("./"+name,read("service-worker.js"))
 if __name__=="__main__": unittest.main()

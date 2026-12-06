@@ -46,6 +46,20 @@ def run():
   page.evaluate("localStorage.setItem=window.__originalSet")
   page.locator('[data-action="favorite"]').first.click()
   assert page.evaluate("(key)=>JSON.parse(localStorage.getItem(key)).favorites.length",KEY)==1
+  page.evaluate("location.hash='#/planner'")
+  assert page.locator('.mission-card').count()==37
+  for wid in ('jak-12','zlr-talonhawk'):
+   assert page.locator('.mission-card a[href="#/weapon/'+wid+'"]').count()==1
+  page.locator('[data-action="mission-filter"][data-filter="Seasonal"]').click()
+  assert page.locator('.mission-card').count()==4
+  for wid in ('jak-12','zlr-talonhawk'):
+   page.evaluate("(wid)=>location.hash='#/weapon/'+wid,wid)
+   page.locator('[data-action="camo"]').first.wait_for()
+   assert page.locator('[data-action="camo"]').count()==18
+  page.evaluate("location.hash='#/assistant'")
+  page.locator('#assistantWeapon').wait_for()
+  for wid in ('jak-12','zlr-talonhawk'):
+   assert page.locator('#assistantWeapon option[value="'+wid+'"]').count()==1
   assert not errors,errors
   print('PASS progress rollback, retry, undo and favorites')
   browser.close()

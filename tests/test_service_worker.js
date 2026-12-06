@@ -10,9 +10,12 @@ const cache={addAll:async()=>{},put:async(req)=>{writes.push(req.url);}};
 const self={location:{origin:'https://example.test'},registration:{scope},addEventListener:(key,fn)=>handlers[key]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}};
 const caches={open:async()=>cache,keys:async()=>[],delete:async()=>true,match:async()=>null};
 const result={ok:true,type:'basic',clone(){return this;}};
-let network=0;
-vm.runInNewContext(source,{self,caches,URL,Set,fetch:async()=>{network++;return result;},Response:{error:()=>({offline:true})}});
-assert.match(source,/mw4camo-v2\.5\.2/);
+let network=0;const fetchOptions=[];
+vm.runInNewContext(source,{self,caches,URL,Set,fetch:async(req,opts)=>{network++;fetchOptions.push(opts);return result;},Response:{error:()=>({offline:true})}});
+const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const version=html.match(/No login required · v(\d+\.\d+\.\d+)/)[1];
+assert.ok(source.includes('mw4camo-v'+version+'-offline'));
+assert.ok(source.includes("{cache:'reload'}"));
 assert.match(source,/ui-v10\.css/);
 function request(url,{mode='same-origin',method='GET'}={}){
   let response;const tasks=[];
@@ -29,5 +32,6 @@ function request(url,{mode='same-origin',method='GET'}={}){
   x=request(scope+'?share=MW4C2-EXAMPLE',{mode:'navigate'});assert.ok(x.response,'offline share link navigation remains intercepted');await x.response;await Promise.all(x.tasks);
   assert.equal(writes.length,1,'share URL never creates a new cache entry');
   assert.equal(network,3);
+  assert.equal(fetchOptions[1].cache,'no-cache');
   console.log('Service worker verified: bounded caching, same-origin guard, fresh publisher bypass and offline share navigation.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
