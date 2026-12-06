@@ -15,6 +15,30 @@ def run():
   assert page.evaluate("(key)=>Object.values(JSON.parse(localStorage.getItem(key)).completed).some(Boolean)",KEY)
   page.locator('.toast-undo').click()
   assert not page.evaluate("(key)=>Object.values(JSON.parse(localStorage.getItem(key)).completed).some(Boolean)",KEY)
+  def click_camo(id):
+   page.locator('[data-action="camo"][data-camo="'+id+'"]').click()
+  def completed():
+   return page.evaluate("(key)=>Object.keys(JSON.parse(localStorage.getItem(key)).completed).filter(k=>JSON.parse(localStorage.getItem(key)).completed[k]).sort()",KEY)
+  click_camo('military-2')
+  assert completed()==['han-86|military-1','han-86|military-2']
+  click_camo('gold')
+  assert len(completed())==12 and 'han-86|gold' in completed()
+  assert all(k.startswith('han-86|') for k in completed())
+  page.locator('.toast-undo').click()
+  assert completed()==['han-86|military-1','han-86|military-2']
+  click_camo('harmonic-break')
+  assert len(completed())==14 and 'han-86|platinum' in completed()
+  click_camo('harmonic-break')
+  assert len(completed())==13 and 'han-86|gold' in completed()
+  click_camo('pyroclast-terminus')
+  assert len(completed())==15 and 'han-86|pyroclast' in completed()
+  page.locator('.toast-undo').click()
+  assert len(completed())==13
+  page.evaluate("""(key)=>{window.__originalSet=localStorage.setItem;localStorage.setItem=(k,v)=>{if(k===key)throw Error('Quota exceeded');return window.__originalSet(k,v);};}""",KEY)
+  click_camo('harmonic-break')
+  assert len(completed())==13
+  assert page.locator('[data-action="camo"][data-camo="harmonic-break"]').get_attribute('aria-pressed')=='false'
+  page.evaluate("localStorage.setItem=window.__originalSet")
   page.evaluate("location.hash='#/weapons'")
   page.evaluate("""(key)=>{window.__originalSet=localStorage.setItem;localStorage.setItem=(k,v)=>{if(k===key)throw Error('Quota exceeded');return window.__originalSet(k,v);};}""",KEY)
   page.locator('[data-action="favorite"]').first.click()

@@ -1,3 +1,10 @@
+# v2.5.1 — Camo checklist cascade
+
+- Mark a weapon camo to check earlier milestones in the same ordered track. Prestige is separate; other weapons and account-wide mastery are unaffected.
+- Uncheck only the selected milestone; Undo restores the changed checklist entries. Failed storage writes roll back the entire action. Existing saves and manual challenge counters remain unchanged.
+- The weapon checklist and Camo Assistant share one completion path. Roster totals in navigation, search and Gunsmith are computed from the current dataset.
+- Extended browser regression coverage for cascades, undo and storage failures.
+
 # v2.5.0 — Cross-Tab Draft Recovery and Mobile Accessibility (2026-11-16)
 
 Patch 3 of the third sequential upgrade. Another browser tab's storage updates no longer erase unsaved Gunsmith draft changes, Complete Loadout class edits, or personal weapon comparison drafts. The currently edited Gunsmith form is compared to the prior selected build so unmodified pages do not create false dirty drafts. Saved blueprints have larger touch targets and responsive 2-column/1-column action buttons on phone screens. The keyboard Quick Jump now exposes combobox/listbox semantics, selection to screen readers and correct open/close state. Added CSS v11 to HTML and offline cache, responsive browser tests at 320px and 390px, cross-tab sync tests and accessibility assertions.
