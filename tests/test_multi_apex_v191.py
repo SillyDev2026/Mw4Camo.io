@@ -17,7 +17,7 @@ class MultiApexTests(unittest.TestCase):
 
     def test_json_and_browser_catalog_match(self):
         self.assertEqual(self.data, self.client)
-        self.assertEqual(len(self.data["specs"]),35)
+        self.assertEqual(len(self.data["specs"]),37)
 
     def test_all_apex_variants_are_valid(self):
         for wid, spec in self.data["specs"].items():

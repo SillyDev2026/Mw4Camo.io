@@ -1,6 +1,6 @@
 {
   "version": "1.9.1",
-  "updated": "2026-11-14",
+  "updated": "2026-12-05",
   "officialSource": "https://www.callofduty.com/blog/2026/10/call-of-duty-modern-warfare-4-launch-multiplayer-operators-weapons-equipment-create-a-class",
   "communitySource": "https://codloadout.gitlab.io/mw4/attachments/",
   "maxStandard": 5,
@@ -958,6 +958,43 @@
       "apexOptions": []
     },
     "fss-carbon-edge-1095": {
+      "types": [],
+      "source": "official",
+      "apex": null,
+      "blocked": [],
+      "apexOptions": []
+    },
+    "jak-12": {
+      "types": [
+        "Optic",
+        "Muzzle",
+        "Barrel",
+        "Underbarrel",
+        "Magazine",
+        "Rear Grip",
+        "Stock",
+        "Laser",
+        "Ammunition"
+      ],
+      "source": "official",
+      "apex": "JAK Barrage",
+      "blocked": [
+        "Laser"
+      ],
+      "apexOptions": [
+        {
+          "name": "JAK Barrage",
+          "blocked": [
+            "Laser"
+          ],
+          "blockedVerified": true,
+          "unlock": "Max weapon level",
+          "availability": "Season 1 Reloaded",
+          "source": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement"
+        }
+      ]
+    },
+    "zlr-talonhawk": {
       "types": [],
       "source": "official",
       "apex": null,

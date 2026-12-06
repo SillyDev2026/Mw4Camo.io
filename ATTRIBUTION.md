@@ -44,3 +44,8 @@ Official game client text supersedes any community data. When adding new changes
 - Warzone Season 1 perk slot names, tactical equipment and lethal equipment: https://www.callofduty.com/patchnotes/2026/11/call-of-duty-mw4-warzone-season-1-patch-notes (Activision/Raven Software, November 2026).
 - Rezi 12 post-patch damage and range figures: https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes (Activision/Infinity Ward, November 2026).
 - Data does not include measured per-attachment ADS/recoil or verified weapon-wide TTK values.
+
+## Season 1 Reloaded weapon additions (December 5, 2026)
+- [Official Reloaded announcement](https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement): roster, weapon levels, attachment slots and Apex restrictions.
+- [Official JAK 12 guide](https://www.callofduty.com/guides/modernwarfare4/weapons/shotgun/s1/jak-12) and [official ZLR Talonhawk guide](https://www.callofduty.com/guides/modernwarfare4/weapons/knife/s1/zlr-talonhawk): Special camo names and published MP counts.
+- [JAK 12 community challenge report](https://dotesports.com/call-of-duty/guides/jak-12-camo-challenges-mw4-warzone) and [ZLR Talonhawk community challenge report](https://dotesports.com/call-of-duty/guides/zlr-talonhawk-camo-challenges-mw4-warzone): reported military levels, mode-specific requirements and prestige milestones. Conflicts are explicitly labeled; no unverified individual attachments or Special unlock levels were inferred.

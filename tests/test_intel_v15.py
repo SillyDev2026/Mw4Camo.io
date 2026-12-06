@@ -41,8 +41,8 @@ class TestV15(unittest.TestCase):
         self.assertIn("const STORE_KEY = 'mw4camo-io-v1'",app)
     def test_existing_catalog_integrity(self):
         catalog=json.loads((ROOT/'data/attachments.json').read_text())
-        self.assertEqual(len(WEAPONS),35)
-        self.assertEqual(len(catalog['specs']),35)
+        self.assertEqual(len(WEAPONS),37)
+        self.assertEqual(len(catalog['specs']),37)
         self.assertGreaterEqual(len(catalog['items']),190)
-        self.assertEqual(len({w['id'] for w in WEAPONS}),35)
+        self.assertEqual(len({w['id'] for w in WEAPONS}),37)
 if __name__=='__main__':unittest.main()

@@ -801,6 +801,77 @@
     "source": "official-roster"
   },
   {
+    "id": "jak-12",
+    "name": "JAK 12",
+    "category": "Shotguns",
+    "military": [
+      10,
+      17,
+      24,
+      31,
+      38,
+      44,
+      51,
+      57
+    ],
+    "maxLevel": 60,
+    "season": "Season 1 Reloaded",
+    "specials": [
+      {
+        "id": "landfall",
+        "name": "Landfall",
+        "level": null,
+        "mp": "20 jumping player kills",
+        "dmz": "75 jumping enemy kills",
+        "warzone": "15 jumping player kills",
+        "confidence": "community"
+      },
+      {
+        "id": "high-woods",
+        "name": "High Woods",
+        "level": null,
+        "mp": "30 stationary player kills",
+        "dmz": "150 stationary enemy kills",
+        "warzone": "15 stationary player kills",
+        "confidence": "community"
+      },
+      {
+        "id": "lowtac",
+        "name": "Lowtac",
+        "level": null,
+        "mp": "40 sliding player kills (reported; official guide: 50)",
+        "dmz": "100 sliding enemy kills",
+        "warzone": "20 sliding player kills",
+        "confidence": "community",
+        "note": "Conflicting Multiplayer counts: Dec 4 community report 40; Nov 19 official guide 50. Confirm in-game."
+      }
+    ],
+    "completionist": {
+      "gold": {
+        "mp": "15 player kills in one match",
+        "dmz": "100 enemy kills in one deployment",
+        "warzone": "8 player kills in one match"
+      },
+      "platinum": {
+        "mp": "50 player hipfire kills",
+        "dmz": "125 enemy hipfire kills",
+        "warzone": "25 player hipfire kills"
+      },
+      "harmonic-break": {
+        "mp": "25 sets of 2 player kills without reloading",
+        "dmz": "50 sets of 2 enemy kills without reloading",
+        "warzone": "15 sets of 2 player kills without reloading"
+      },
+      "prestigeTerminus": 62
+    },
+    "source": "official-roster",
+    "sourceUrls": [
+      "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement",
+      "https://www.callofduty.com/guides/modernwarfare4/weapons/shotgun/s1/jak-12",
+      "https://dotesports.com/call-of-duty/guides/jak-12-camo-challenges-mw4-warzone"
+    ]
+  },
+  {
     "id": "finn-lmg",
     "name": "FiNN LMG",
     "category": "Light Machine Guns",
@@ -1647,5 +1718,76 @@
       }
     ],
     "source": "official-roster"
+  },
+  {
+    "id": "zlr-talonhawk",
+    "name": "ZLR Talonhawk",
+    "category": "Melee",
+    "military": [
+      6,
+      11,
+      16,
+      21,
+      26,
+      31,
+      36,
+      41
+    ],
+    "maxLevel": 46,
+    "season": "Season 1 Reloaded",
+    "specials": [
+      {
+        "id": "chemical-remix",
+        "name": "Chemical Remix",
+        "level": null,
+        "mp": "25 jumping player kills",
+        "dmz": "100 jumping enemy kills",
+        "warzone": "15 jumping player kills",
+        "confidence": "community"
+      },
+      {
+        "id": "peat",
+        "name": "Peat",
+        "level": null,
+        "mp": "25 heavy melee finisher player kills (reported; official guide: 30)",
+        "dmz": "75 heavy melee finisher enemy kills",
+        "warzone": "15 heavy melee finisher player kills",
+        "confidence": "community",
+        "note": "Conflicting Multiplayer counts: Dec 4 community report 25; Nov 19 official guide 30. Confirm in-game."
+      },
+      {
+        "id": "reef-wash",
+        "name": "Reef Wash",
+        "level": null,
+        "mp": "25 sets of 2 player kills within 5 seconds",
+        "dmz": "50 sets of 2 enemy kills within 5 seconds",
+        "warzone": "15 sets of 2 player kills within 5 seconds",
+        "confidence": "community"
+      }
+    ],
+    "completionist": {
+      "gold": {
+        "mp": "15 player kills in one match",
+        "dmz": "100 enemy kills in one deployment",
+        "warzone": "8 player kills in one match"
+      },
+      "platinum": {
+        "mp": "15 sets of 3 player kills without dying",
+        "dmz": "50 sets of 3 enemy kills without taking damage",
+        "warzone": "10 sets of 3 player kills without dying"
+      },
+      "harmonic-break": {
+        "mp": "25 player kills from behind",
+        "dmz": "75 enemy kills from behind",
+        "warzone": "15 player kills from behind"
+      },
+      "prestigeTerminus": 47
+    },
+    "source": "official-roster",
+    "sourceUrls": [
+      "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement",
+      "https://www.callofduty.com/guides/modernwarfare4/weapons/knife/s1/zlr-talonhawk",
+      "https://dotesports.com/call-of-duty/guides/zlr-talonhawk-camo-challenges-mw4-warzone"
+    ]
   }
 ]

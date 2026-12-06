@@ -1,3 +1,10 @@
+# v2.5.2 — Season 1 Reloaded weapons
+
+- Add JAK 12 and ZLR Talonhawk (37 weapons total), military levels, all six Special camos, mode-specific completionist and prestige requirements.
+- Label community-reported requirements and conflicting MP counts; keep unknown Special unlock levels blank.
+- Add official JAK Barrage Apex and Gunsmith slot metadata; no unverified attachment names. Talonhawk has no Gunsmith.
+- Preserve existing IDs, saves and cascade behavior. Update roster regression checks and offline cache.
+
 # v2.5.1 — Camo checklist cascade
 
 - Mark a weapon camo to check earlier milestones in the same ordered track. Prestige is separate; other weapons and account-wide mastery are unaffected.
