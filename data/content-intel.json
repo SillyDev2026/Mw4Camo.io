@@ -1,7 +1,152 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-07T15:06:14+00:00",
+  "checkedAt": "2026-12-08T04:17:22+00:00",
   "entries": [
+    {
+      "id": "e08e16363464269bfca6",
+      "date": "2026-12-07",
+      "title": "Weapons",
+      "game": "MW4",
+      "categories": [
+        "Weapons & balance",
+        "Gameplay & fixes"
+      ],
+      "source": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "kind": "Patch",
+      "detail": "Official MW4 update · 2026-12-07",
+      "patchId": "official-mw4-2026-12-07-4fb5ba8"
+    },
+    {
+      "id": "d9382f5d17946eed546b",
+      "date": "2026-12-07",
+      "title": "Progression",
+      "game": "MW4",
+      "categories": [
+        "Seasons & events",
+        "Modes & playlists",
+        "Gameplay & fixes"
+      ],
+      "source": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "kind": "Patch",
+      "detail": "Official MW4 update · 2026-12-07",
+      "patchId": "official-mw4-2026-12-07-4fb5ba8"
+    },
+    {
+      "id": "d19729b5b812ae0821e3",
+      "date": "2026-12-07",
+      "title": "Ui/Ux",
+      "game": "MW4",
+      "categories": [
+        "Seasons & events",
+        "Modes & playlists",
+        "Settings & interface",
+        "Gameplay & fixes"
+      ],
+      "source": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "kind": "Patch",
+      "detail": "Official MW4 update · 2026-12-07",
+      "patchId": "official-mw4-2026-12-07-4fb5ba8"
+    },
+    {
+      "id": "6274ea87b1a0977e8c24",
+      "date": "2026-12-07",
+      "title": "Gameplay",
+      "game": "MW4",
+      "categories": [
+        "Seasons & events",
+        "Gameplay & fixes"
+      ],
+      "source": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "kind": "Patch",
+      "detail": "Official MW4 update · 2026-12-07",
+      "patchId": "official-mw4-2026-12-07-4fb5ba8"
+    },
+    {
+      "id": "497860f89920e6351e86",
+      "date": "2026-12-07",
+      "title": "Events",
+      "game": "MW4",
+      "categories": [
+        "Weapons & balance",
+        "Seasons & events",
+        "Modes & playlists"
+      ],
+      "source": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "kind": "Patch",
+      "detail": "Official MW4 update · 2026-12-07",
+      "patchId": "official-mw4-2026-12-07-4fb5ba8"
+    },
+    {
+      "id": "449e75c4a898a13483c1",
+      "date": "2026-12-07",
+      "title": "Audio",
+      "game": "MW4",
+      "categories": [
+        "Seasons & events",
+        "Settings & interface",
+        "Gameplay & fixes"
+      ],
+      "source": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "kind": "Patch",
+      "detail": "Official MW4 update · 2026-12-07",
+      "patchId": "official-mw4-2026-12-07-4fb5ba8"
+    },
+    {
+      "id": "35aaec1d856a8aea74a3",
+      "date": "2026-12-07",
+      "title": "Audio",
+      "game": "Warzone",
+      "categories": [
+        "Maps",
+        "Settings & interface",
+        "Gameplay & fixes"
+      ],
+      "source": "https://www.callofduty.com/patchnotes/2026/12/call-of-duty-mw4-warzone-season-1-reloaded-patch-notes",
+      "kind": "Patch",
+      "detail": "Official Warzone update · 2026-12-07",
+      "patchId": "official-warzone-2026-12-07-ca032c6"
+    },
+    {
+      "id": "20977628a65e66af7dc2",
+      "date": "2026-12-07",
+      "title": "Live Issues",
+      "game": "MW4",
+      "categories": [
+        "General"
+      ],
+      "source": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "kind": "Patch",
+      "detail": "Official MW4 update · 2026-12-07",
+      "patchId": "official-mw4-2026-12-07-4fb5ba8"
+    },
+    {
+      "id": "189e413f1d9531383d06",
+      "date": "2026-12-07",
+      "title": "Bug Fixes",
+      "game": "Warzone",
+      "categories": [
+        "Modes & playlists",
+        "Gameplay & fixes"
+      ],
+      "source": "https://www.callofduty.com/patchnotes/2026/12/call-of-duty-mw4-warzone-season-1-reloaded-patch-notes",
+      "kind": "Patch",
+      "detail": "Official Warzone update · 2026-12-07",
+      "patchId": "official-warzone-2026-12-07-ca032c6"
+    },
+    {
+      "id": "0c03145d48e0fe2bdabb",
+      "date": "2026-12-07",
+      "title": "Ranked Preseason Playlist",
+      "game": "MW4",
+      "categories": [
+        "Seasons & events",
+        "Modes & playlists"
+      ],
+      "source": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "kind": "Patch",
+      "detail": "Official MW4 update · 2026-12-07",
+      "patchId": "official-mw4-2026-12-07-4fb5ba8"
+    },
     {
       "id": "9a83f0daa65fcfd5c632",
       "date": "2026-12-03",

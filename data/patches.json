@@ -1,5 +1,119 @@
 [
   {
+    "id": "official-warzone-2026-12-07-ca032c6",
+    "game": "Warzone",
+    "date": "2026-12-07",
+    "title": "Official Warzone update · 2026-12-07",
+    "source": "https://www.callofduty.com/patchnotes/2026/12/call-of-duty-mw4-warzone-season-1-reloaded-patch-notes",
+    "verified": true,
+    "auto": true,
+    "updatedAt": "2026-12-08T04:17:14+00:00",
+    "sections": [
+      {
+        "title": "Audio",
+        "points": [
+          "Adjusted audio occlusion settings to improve audio consistency across maps",
+          "Slightly increased friendly and enemy movement audio, including footsteps, ascenders, and parachutes",
+          "Slightly decreased your own movement audio to make friendly and enemy audio easier to distinguish"
+        ]
+      },
+      {
+        "title": "Bug Fixes",
+        "points": [
+          "Fixed an issue where trying to drag a downed enemy as they were eliminated could leave players unable to use Armor Plates until they respawned",
+          "Fixed an issue where Buy Stations showed the wrong discount when buying back a teammate with the Wingman perk in Resurgence",
+          "Fixed an issue where Buy Back discounts could stack, making Buy Backs cheaper than intended"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "official-mw4-2026-12-07-4fb5ba8",
+    "game": "MW4",
+    "date": "2026-12-07",
+    "title": "Official MW4 update · 2026-12-07",
+    "source": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+    "verified": true,
+    "auto": true,
+    "updatedAt": "2026-12-08T04:17:14+00:00",
+    "sections": [
+      {
+        "title": "Events",
+        "points": [
+          "Christmas Truce - DMZ (New) Exfil with an enemy squad on the same chopper in DMZ PvP while both carrying a Lieutenant Dog Tag case, both squads r…",
+          "Exfil with an enemy squad on the same chopper in DMZ PvP while both carrying a Lieutenant Dog Tag case, both squads receive the Printed Weapon Ca…",
+          "Christmas Truce is in effect for the remainder of Season 1 Reloaded"
+        ]
+      },
+      {
+        "title": "Ui/Ux",
+        "points": [
+          "Fixed an issue where Shared Camo Challenges could fail to display the associated Weapon name",
+          "Fixed an issue where the Containment Breach Weapon Sticker appeared stretched in previews"
+        ]
+      },
+      {
+        "title": "Weapons",
+        "points": [
+          "Fixed a visual issue where the missile on the Cronen Squall’s “Cronen Maelstrom” Apex Attachment could disappear during the reload animation when…"
+        ]
+      },
+      {
+        "title": "Ranked Preseason Playlist",
+        "points": [
+          "We’re making some updates to make this feel a bit closer to what players want ahead of Ranked Play’s launch in Season 2",
+          "Ranked Play is still in active development, and the custom Create-a-Class is currently not ready to deploy. As a step towards that, we have disab…",
+          "Players will spawn with CDL Operators"
+        ]
+      },
+      {
+        "title": "Ui/Ux",
+        "points": [
+          "Fixed an issue where selecting Join in the Inspect Player menu could hide the UI instead",
+          "Fixed several issues where Perk and Killstreak information could display incorrectly in Create-a-Class",
+          "Fixed an issue where the purchase prompt and Daily Challenges buttons could interfere with one another in the Multiplayer lobby"
+        ]
+      },
+      {
+        "title": "Gameplay",
+        "points": [
+          "Fixed several issues with Random Story Mission objectives, including missing progression, incorrect reward information, and menu navigation",
+          "Fixed an issue where the Printer could not use materials stored on other Active Duty Operators",
+          "Fixed an issue where some Backpacks could not be stowed inside an equipped Backpack"
+        ]
+      },
+      {
+        "title": "Progression",
+        "points": [
+          "Fixed an issue where completed DMZ Mastery Rewards could be missing their completion checkmark",
+          "Fixed an issue where completed DMZ Mastery Rewards could be missing their completion checkmark"
+        ]
+      },
+      {
+        "title": "Audio",
+        "points": [
+          "Fixed an issue where the FOB pet dog could be heard from too far away",
+          "Fixed an issue where Proximity Chat audio could not be heard at the intended distance",
+          "Fixed an issue where pinging Fortress locations did not trigger the intended Operator voiceover"
+        ]
+      },
+      {
+        "title": "Ui/Ux",
+        "points": [
+          "Fixed an issue where the Philanthropist Order was blank",
+          "Fixed an issue where some DMZ Bundle items could not be equipped using Quick Equip",
+          "Fixed an issue where sorting items in the Backpack could cause the menu to shift or close unexpectedly"
+        ]
+      },
+      {
+        "title": "Live Issues",
+        "points": [
+          "Track live issues on our official Trello board and follow CODUpdates for the latest news"
+        ]
+      }
+    ]
+  },
+  {
     "id": "official-mw4-2026-12-03-4fb5ba8",
     "game": "MW4",
     "date": "2026-12-03",
