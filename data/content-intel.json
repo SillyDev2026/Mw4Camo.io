@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-09T16:27:35+00:00",
+  "checkedAt": "2026-12-10T06:48:43+00:00",
   "entries": [
     {
       "id": "e08e16363464269bfca6",
@@ -1049,6 +1049,18 @@
         "Modes & playlists"
       ],
       "source": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement",
+      "kind": "Announcement",
+      "detail": "Official announcement heading; check source for release timing and full details."
+    },
+    {
+      "id": "3b16e21361cbd6fb23c5",
+      "date": "2026-12",
+      "title": "Thank You for Showing Up for Veterans in 2026",
+      "game": "MW4 / Warzone",
+      "categories": [
+        "General"
+      ],
+      "source": "https://www.callofduty.com/blog/2026/12/call-of-duty-endowment-modern-warfare-4-warzone-2026-thank-you",
       "kind": "Announcement",
       "detail": "Official announcement heading; check source for release timing and full details."
     },
@@ -7797,15 +7809,15 @@
       "status": "ok"
     },
     {
+      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-endowment-modern-warfare-4-warzone-2026-thank-you",
+      "status": "ok"
+    },
+    {
       "url": "https://www.callofduty.com/blog/2026/11/call-of-duty-modern-warfare-4-warzone-season-1",
       "status": "ok"
     },
     {
       "url": "https://www.callofduty.com/blog/2026/11/call-of-duty-modern-warfare-4-season-1-battle-pass-blackcell-store-bundles",
-      "status": "ok"
-    },
-    {
-      "url": "https://www.callofduty.com/blog/2026/11/call-of-duty-modern-warfare-4-cod-intel-billboard",
       "status": "ok"
     }
   ]
