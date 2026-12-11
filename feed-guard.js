@@ -9,7 +9,7 @@ function patchArchive(items) {
     if(typeof item.id!=='string'||!item.id||item.id.length>160||ids.has(item.id))return false;
     ids.add(item.id);
     if(!['MW4','Warzone'].includes(item.game)||typeof item.title!=='string'||!item.title.trim()||item.title.length>600)return false;
-    if(typeof item.date!=='string'||!/^(20\d{2})-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(item.date)||!Number.isFinite(Date.parse(item.date+'T12:00:00Z')))return false;
+    if(typeof item.date!=='string'||!/^(20\d{2})-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(item.date)||!Number.isFinite(Date.parse(item.date+'T12:00:00Z'))||new Date(item.date+'T12:00:00Z').toISOString().slice(0,10)!==item.date)return false;
     if(typeof item.source!=='string'||!/^https:\/\/www\.callofduty\.com\/patchnotes(?:\/|$)/.test(item.source))return false;
     if(!Array.isArray(item.sections)||!item.sections.length||item.sections.length>200)return false;
     return item.sections.every(section=>section&&typeof section.title==='string'&&section.title.length<=700&&Array.isArray(section.points)&&section.points.length<=1000&&section.points.every(point=>typeof point==='string'&&point.length<=15000));

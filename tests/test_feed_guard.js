@@ -21,4 +21,6 @@ assert.equal(guard.status({...status,patchCount:6},revised),false);
 assert.equal(guard.status({...status,lastCheckedAt:'not-a-date'},revised),false);
 assert.equal(guard.status({...status,lastSuccessfulAt:'2027-01-01T00:00:00Z'},revised),false);
 assert.equal(guard.preservesArchive(revised,old),false,'truncated source cannot delete known notes');
+for(const date of ['2026-02-29','2026-04-31','2026-01-00'])assert.equal(guard.patchArchive([{...record,date}]),false,'invalid calendar date '+date);
+assert.equal(guard.patchArchive([{...record,date:'2024-02-29'}]),true,'leap day');
 console.log('Patch snapshot guard passed: structure, sources, timestamps, duplicates, counts, and archive preservation.');

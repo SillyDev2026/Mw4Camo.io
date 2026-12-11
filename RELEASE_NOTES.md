@@ -1,3 +1,12 @@
+# v3.1.2 — Validation & Loadout Optimization
+
+- Reject impossible calendar dates in publisher feeds.
+- Recover cached index on root navigation HTTP 5xx when the root cache entry is missing.
+- Clear coverage filters when adding a weapon; show an accurate empty-filter message.
+- Avoid repeated source build signature calculations using a game/mode/weapon/configuration-scoped index.
+- Avoid redundant workspace refresh and case-insensitive collisions between imported custom camo names and preset IDs/labels.
+- Retain save schema, share codes, and sourced datasets unchanged.
+
 # v3.1.1 — Reliability & Search Optimization
 
 - Cache filtered and sorted arsenal rows across pagination, coalesce search renders per animation frame, prioritize cheap name/class matches and filter before searching attachment data.

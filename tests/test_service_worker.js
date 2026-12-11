@@ -6,7 +6,7 @@ const path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'..','service-worker.js'),'utf8');
 const handlers={};const writes=[];
 const scope='https://example.test/project/';
-let failCache=false,failNetwork=false;const cache={addAll:async()=>{},put:async(req)=>{writes.push(req.url);},match:async()=>{if(failCache)throw Error("cache unavailable");return fallback;}};
+let failCache=false,failNetwork=false;const cache={addAll:async()=>{},put:async(req)=>{writes.push(req.url);},match:async(req)=>{if(failCache)throw Error("cache unavailable");return typeof fallback==='function'?fallback(req):fallback;}};
 const self={location:{origin:'https://example.test'},registration:{scope},addEventListener:(key,fn)=>handlers[key]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}};
 let fallback=null;const caches={open:async()=>cache,keys:async()=>[],delete:async()=>true,match:async()=>fallback};
 const result={ok:true,type:'basic',clone(){return this;}};
@@ -34,6 +34,9 @@ function request(url,{mode='same-origin',method='GET'}={}){
   assert.equal(network,3);
   assert.equal(fetchOptions[1].cache,'no-cache');
   const cached={cached:true};fallback=cached;networkResult={ok:false,status:503};x=request(scope+'app.js');assert.equal(await x.response,cached);networkResult={ok:false,status:404};x=request(scope+'app.js');assert.equal(await x.response,networkResult);x=request(scope+'app.js?_fresh=1');networkResult={ok:false,status:503};assert.notEqual(await x.response,cached,'fresh source never falls back');
+  fallback=req=>(typeof req==='string'?req:req.url)===scope+'index.html'?cached:null;
+  networkResult={ok:false,status:503};x=request(scope+'?share=example',{mode:'navigate'});assert.equal(await x.response,cached,'root 503 recovers from cached index');
+  fallback=cached;
   failNetwork=true;x=request(scope+'app.js');assert.equal(await x.response,cached);failCache=true;x=request(scope+'app.js');assert.equal((await x.response).offline,true);failNetwork=false;networkResult={ok:false,status:503};x=request(scope+'app.js');assert.equal(await x.response,networkResult);
   console.log('Service worker verified: bounded caching, same-origin guard, fresh publisher bypass and offline share navigation.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
