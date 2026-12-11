@@ -51,3 +51,5 @@ Added 15 missing MWII weapons to the MWII, MWIII carry-forward multiplayer and p
 ## Loadout refinement
 
 19 dated or source-reported complete weapon examples across 9 titles. Exact configurations are scoped to original game/mode/weapon; no arbitrary attachment mixing, no measured statistics inferred. Replaced the older MORS and MWII M4 examples with directly checked published sets. Legacy Pick 10 examples cover weapon attachments only, not complete class budget. Added goal chips, structured attachment lists, saved-build review status and collapsible tracking details. Saves are keyed by goal and name within weapon/mode; old records remain compatible. Source lookup indexed by scope. Missing combinations remain manual/unverified. No Warzone transfer is implied.
+
+COD Mobile now has separate build-only Multiplayer and Battle Royale scopes with source-reported CBR4 examples; existing shared camo tracks are untouched. Build cards display source coverage and saved counts, source attachment lists can be copied, and searches match source attachment names. Level updates refresh card metadata without rebuilding the arsenal. The browser suite covers CODM mode isolation.

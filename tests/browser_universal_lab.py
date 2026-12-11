@@ -92,6 +92,16 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator("#weapon-detail .camo-tile").first.get_by_role("checkbox").uncheck()
             assert page.evaluate("localStorage.getItem('codcamo-universal-v1')")==latest
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.locator("#game").select_option("codm")
+            page.locator("#mode").select_option("Multiplayer (builds only)")
+            page.locator("#search").fill("CBR4")
+            page.locator("#cards .weapon-card").first.get_by_role("button",name="Build for CBR4",exact=True).click()
+            expect(page.locator(".uc-source-build")).to_contain_text("MIP Light Flash Guard")
+            expect(page.locator("#cards .uc-camos-button").first).to_be_disabled()
+            page.locator("#mode").select_option("Battle Royale (builds only)")
+            page.locator("#search").fill("CBR4")
+            page.locator("#cards .weapon-card").first.get_by_role("button",name="Build for CBR4",exact=True).click()
+            expect(page.locator(".uc-source-build")).to_contain_text("Monolithic Suppressor")
             assert not errors,errors
             browser.close()
     finally:
