@@ -1154,6 +1154,54 @@ const UNIVERSAL_BUILD_SEEDS=[
       "Magazine": "40 Round Mag"
     },
     "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-reclaimer18",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "Reclaimer 18",
+    "name": "Season 4 Reloaded handling",
+    "goals": [
+      "Balanced",
+      "Aggressive",
+      "Long Range",
+      "Speed + Control"
+    ],
+    "date": "2024-06-27",
+    "source": "https://www.destructoid.com/best-reclaimer-18-loadout-for-mw3-attachments-and-class-setup/",
+    "configuration": "Standard",
+    "slots": {
+      "Barrel": "Ironbrand Long Barrel",
+      "Laser": "VLK LZR 7MW",
+      "Stock": "Hinge LAF Light Stock",
+      "Underbarrel": "DR-6 Handstop",
+      "Rear Grip": "Retort 90 Grip Tape"
+    },
+    "notes": "Historical published example; check current in-game restrictions."
+  },
+  {
+    "id": "mw3-kastov-lsw",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "Kastov LSW",
+    "name": "Season 6 hip-fire mobility",
+    "goals": [
+      "Balanced",
+      "Hipfire",
+      "Aggressive",
+      "Max Speed"
+    ],
+    "date": "2024-10-03",
+    "source": "https://www.dexerto.com/call-of-duty/best-kastov-lsw-mw3-loadout-2904172/",
+    "configuration": "Standard",
+    "slots": {
+      "Barrel": "Bombast T54 Short Barrel",
+      "Laser": "Verdant Hook Box Laser",
+      "Stock": "Broadside Stock",
+      "Underbarrel": "Bracefire-HC Grip",
+      "Rear Grip": "State50 Grip"
+    },
+    "notes": "Bracefire-HC Grip disables Tac Stance in the cited October 2024 patch context. Not a Tac Stance build."
   }
 ];
 function cleanAttachment(s){return s.trim().toLowerCase().replace(/[“”″]/g,'"').replace(/\s*:\s*/g,": ").replace(/\s+/g," ");}
@@ -1162,7 +1210,7 @@ function buildSignature(lines){return JSON.stringify(lines.map(cleanAttachment).
 const BUILD_INDEX=new Map();for(const seed of UNIVERSAL_BUILD_SEEDS){const key=JSON.stringify([seed.game,seed.mode,labKey(seed.weapon)]);if(!BUILD_INDEX.has(key))BUILD_INDEX.set(key,[]);BUILD_INDEX.get(key).push(seed);}
 function sourceBuilds(game,mode,weapon,goal){const rows=BUILD_INDEX.get(JSON.stringify([game,mode,labKey(weapon)]))??[];return goal?rows.filter(s=>s.goals.includes(goal)):rows.slice();}
 function matchingSource(game,mode,weapon,attachments,configuration){return sourceBuilds(game,mode,weapon).find(s=>s.configuration===configuration&&buildSignature(buildLines(s))===buildSignature(attachments))??null;}
-function buildLimit(game,mode,configuration){if(configuration==="Gunfighter")return game==="bo6"&&mode==="Multiplayer"?8:null;if(configuration!=="Standard")return null;if(game==="vg"&&mode==="Multiplayer")return 10;if(game==="codm"&&["Multiplayer (builds only)","Battle Royale (builds only)"].includes(mode))return 5;if(["mw19","bo7","bocw"].includes(game)&&mode==="Multiplayer")return 5;if(game==="mw3-2023"&&["MWIII Multiplayer","MWII Multiplayer (carry-forward)"].includes(mode)||game==="mw2-2022"&&mode==="Multiplayer"||game==="bo6"&&mode==="Multiplayer")return 5;return null;}
+function buildLimit(game,mode,configuration){if(configuration==="Gunfighter")return game==="bo6"&&mode==="Multiplayer"?8:null;if(configuration!=="Standard")return null;if(game==="vg"&&mode==="Multiplayer")return 10;if(game==="codm"&&["Multiplayer (builds only)","Battle Royale (builds only)"].includes(mode))return 5;if(["mw19","bo7","bocw"].includes(game)&&mode==="Multiplayer")return 5;if(game==="mw3-2023"&&["MWIII Multiplayer","MWII Multiplayer (carry-forward)","MWIII Zombies","MWII Zombies (carry-forward)"].includes(mode)||game==="mw2-2022"&&mode==="Multiplayer"||game==="bo6"&&mode==="Multiplayer")return 5;return null;}
 function validateBuildDraft(game,mode,attachments,configuration){if(!Array.isArray(attachments)||attachments.length>30)throw Error("Too many attachment entries");if(!["Standard","Gunfighter","Pick 10","Manual / unknown"].includes(configuration))throw Error("Unknown attachment configuration");if(configuration==="Pick 10"&&!(["bo3","bo4","bo2"].includes(game)&&mode==="Multiplayer"))throw Error("Pick 10 rules not established for this mode");const clean=attachments.map(x=>labText(x,160));for(const x of clean){if(x.includes(":")){const [slot,...rest]=x.split(":");if(!slot.trim()||!rest.join(":").trim())throw Error("Enter both slot and attachment");}}if(new Set(clean.map(cleanAttachment)).size!==clean.length)throw Error("Duplicate attachment");const slots=clean.filter(x=>x.includes(":")).map(x=>cleanAttachment(x.slice(0,x.indexOf(":"))));const items=clean.map(x=>cleanAttachment(x.includes(":")?x.slice(x.indexOf(":")+1):x));if(new Set(items).size!==items.length)throw Error("Same attachment selected twice");if(new Set(slots).size!==slots.length)throw Error("Duplicate attachment slot");if(configuration==="Gunfighter"&&!(game==="bo6"&&mode==="Multiplayer"))throw Error("Gunfighter is not verified for this game and mode");const max=buildLimit(game,mode,configuration);if(max!==null&&clean.length>max)throw Error("Maximum "+max+" attachments for this configuration");return clean;}
 function theoreticalTTK(shots,rpm){if(!Number.isSafeInteger(shots)||shots<1||shots>1000||!Number.isFinite(rpm)||rpm<=0||rpm>100000)throw Error("Enter valid shots to kill and RPM");return (shots-1)*60000/rpm;}
 
