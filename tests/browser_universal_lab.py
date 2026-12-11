@@ -40,6 +40,8 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator("#search").clear()
             build=page.get_by_role("textbox",name="Build name",exact=True)
             build.fill("Unsaved draft")
+            page.get_by_role("combobox",name="Build goal",exact=True).select_option("Fast TTK")
+            expect(page.get_by_text("No source-backed build for this exact weapon, mode and goal.",exact=False)).to_be_visible()
             page.locator("#search").fill("MORS")
             expect(build).to_have_value("Unsaved draft")
             page.locator("#search").clear()

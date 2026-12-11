@@ -137,7 +137,7 @@ document.addEventListener('keydown',event=>{
 function syncScroll(){backTop.hidden=window.scrollY<540;}
 backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduced.matches||effectiveQuality()==='lite'?'instant':'smooth'}));
 window.addEventListener('scroll',syncScroll,{passive:true});
-function onRender(){rememberRoute();settingsControl();syncScroll();if(!quickOverlay.hidden)closeQuick();}
+function onRender(){rememberRoute();settingsControl();syncScroll();if(!quickOverlay.hidden)drawResults();}
 window.addEventListener('mw4:render',onRender);
 window.addEventListener('mw4:patches-updated',()=>{if(!quickOverlay.hidden)drawResults();});
 window.addEventListener('hashchange',()=>{if(!quickOverlay.hidden)closeQuick();});

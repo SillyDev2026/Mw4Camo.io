@@ -43,3 +43,7 @@ MWIII source expansion: 58 weapons, 410 named base entries across Multiplayer an
 BO6 Nebula data: 177 weapon/mode records with 256 named special and 1611 military rows.
 
 Added 15 missing MWII weapons to the MWII, MWIII carry-forward multiplayer and prestige rosters; 15 missing BO6 weapons added to its supported mode rosters. Added shared legacy camo names for BO3, BO4, COD4, MW2 (2009), MW3 (2011) and BO3 class-based challenge details where documented. Legacy shared rows are not a complete weapon-specific or seasonal catalog.
+
+## Universal Loadout Lab
+
+12 goal profiles (11 MW4 goals plus Meta), complete source examples for selected weapons in MWII, MWIII, BO6, BO7 and Cold War, with date and source. Source examples never transfer across game/mode/weapon and are not asserted to be current meta. Edited configurations become manual/unverified. Standard five-slot guard for MWII/MWIII/BO6 Multiplayer; BO6 Multiplayer Gunfighter supports eight (official launch guide https://www.callofduty.com/blog/2024/10/call-of-duty-black-ops-6-launch-comms-weapons-attachments-intel). Unknown rules are explicitly manual, not verified. User-entered theoretical TTK uses (shots-1)*60000/RPM, not a measured result. Drafts are retained in memory by scope and weapon. Legacy saved builds preserved. Quick Jump stays open during same-route refreshes; route changes still close it. Camo progression cache bounded at 2500 entries.
