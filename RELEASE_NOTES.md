@@ -1,3 +1,9 @@
+# Expanded QA — v3.2.2 maintenance
+
+- Add 27 million-iteration suites covering main application helpers, all roster scopes, rankings, statistics, attachment handling, backup merge policies, publisher feed checks and game/share-code separation.
+- 27 million additional iterations passed in the execution environment; prior 17 million suites and all browser regressions passed in GitHub Actions run 48865407735.
+- Run the new stress suites as a separate CI job. Production code and save format unchanged. Stress checks are not exhaustive browser interactions or independent source verification.
+
 # v3.2.2 — Million-Iteration QA & Responsive Reliability
 
 - Add deterministic million-iteration tests for 16 core logic areas plus native share-code round trips in CI.

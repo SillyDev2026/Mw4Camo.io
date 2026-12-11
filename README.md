@@ -208,3 +208,8 @@ python tests/browser_v15_smoke.py
 ```
 
 The browser smoke harness injects local assets into a sandboxed page to run without external network dependencies. Production use is through HTTPS/GitHub Pages.
+
+
+### Expanded quality assurance
+
+Run `node tests/stress_million.js` and `node tests/stress_expanded_loader.js` from the repository root for 44 million targeted iterations (1 million per suite). Set `STRESS_ITERATIONS` to a smaller positive integer for a quick smoke run. Existing browser, persistence, feed, offline-cache and Python regression tests run separately. This is deterministic stress coverage, not a guarantee of bug-free operation or verification of every external weapon record.

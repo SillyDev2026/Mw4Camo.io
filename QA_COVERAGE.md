@@ -1,0 +1,16 @@
+# QA coverage — expanded v3.2.2
+
+Prior CI run: https://github.com/SillyDev2026/Mw4Camo.io/actions/runs/48865407735 — all three jobs passed (17 million core iterations, regression, browser). Additional 27 million iterations passed on the same production source using deterministic generated inputs. Combined total: 44 million iterations across 44 named suites. New CI job not yet verified.
+
+## Coverage boundaries
+- 2,897 game/mode/weapon catalog records tested for classification and attachment count consistency, not individual source accuracy.
+- Existing browser tests exercise 320, 390, 768 and 1440px primary routes, 360px universal tracker, transactional saves, class recovery, feed recovery, mobile accessibility, import/export and drafts.
+- Existing service worker tests exercise cached/offline behavior; not a million network requests.
+- Main app helper extraction executes actual function bodies; no DOM simulation in these stress suites.
+- Full browser exhaustive state-space coverage, live publisher availability, real-device performance, external attachment accuracy and every possible user action remain outside million-iteration claims.
+
+## Reproduce
+`node tests/stress_million.js`
+`node tests/stress_expanded_loader.js`
+
+Set `STRESS_ITERATIONS=1000` for a quick check on Unix shells.

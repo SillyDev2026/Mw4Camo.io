@@ -7,6 +7,7 @@ on:
       - 'universal-camo.css'
       - 'tests/test_universal_*.js'
       - 'tests/stress_million*.js'
+      - 'tests/stress_expanded*.js'
       - 'tests/browser_universal_lab.py'
       - 'share-codes.js'
       - 'app.js'
@@ -50,6 +51,7 @@ on:
       - 'universal-camo.css'
       - 'tests/test_universal_*.js'
       - 'tests/stress_million*.js'
+      - 'tests/stress_expanded*.js'
       - 'tests/browser_universal_lab.py'
       - 'share-codes.js'
       - 'app.js'
@@ -169,3 +171,16 @@ jobs:
         env:
           STRESS_ITERATIONS: '1000000'
         run: node tests/stress_million.js
+
+  expanded-million-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run expanded catalog and app logic stress suite
+        env:
+          STRESS_ITERATIONS: '1000000'
+        run: node tests/stress_expanded_loader.js
