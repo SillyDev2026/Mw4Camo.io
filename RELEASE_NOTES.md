@@ -1,3 +1,11 @@
+# v3.2.0 — Clearer UI & Catalog Integrity
+
+- Reorganized all main navigation routes by task; added direct game switching and a three-action home screen.
+- Shared readable visual styles, responsive cards, accessible labels and clearer universal tracker steps.
+- Added ten publisher-confirmed BO6 Season 4–6 weapons in MP, Zombies and Warzone, with class mappings. Missing per-weapon challenges and attachment options remain labeled rather than fabricated.
+- Fixed seasonal weapon detail label and Apex coverage wording.
+- Existing local save keys and weapon IDs remain unchanged. See CATALOG_AUDIT.md for measured source coverage and limitations.
+
 # v3.1.2 — Validation & Loadout Optimization
 
 - Reject impossible calendar dates in publisher feeds.

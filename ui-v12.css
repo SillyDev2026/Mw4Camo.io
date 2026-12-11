@@ -1,0 +1,51 @@
+/* v3.2: shared readable interface, existing route and control contracts. */
+:root{--bg:#10151d;--panel:#171e28;--panel2:#202a36;--line:#354252;--sub:#b0bdca;--header:system-ui,sans-serif;font-size:15px}
+html{scroll-padding-top:82px}
+body:not(.universal-ui) .main-panel{background:var(--bg)}
+body:not(.universal-ui) .sidebar{background:#141b24;overflow-y:auto;overscroll-behavior:contain}
+.side-nav{gap:3px}
+.side-nav a{font-size:13px;min-height:40px;height:auto;padding:9px 12px;line-height:1.25}
+.nav-group-title{font-size:11px;font-weight:700;letter-spacing:.04em;color:#aebac8;padding:13px 12px 5px;text-transform:uppercase}
+.game-switch-link{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 12px 12px;padding:12px;border:1px solid #405064;border-radius:9px;background:#202a36;color:#e8edf0;font-weight:700;line-height:1.3;font-size:13px}
+.game-switch-link:hover{border-color:var(--lime)}
+.side-bottom{margin-top:auto}
+body:not(.universal-ui) .topbar{background:#171e28;backdrop-filter:none}
+body:not(.universal-ui) .hero{min-height:0;background:#171e28;padding:clamp(18px,3vw,30px);border-color:var(--line)}
+.hero:before{display:none}
+body:not(.universal-ui) .page-title{font:750 clamp(26px,3.6vw,43px)/1.15 system-ui,sans-serif;letter-spacing:-.04em;text-transform:none}
+body:not(.universal-ui) .lede{font-size:14px;line-height:1.65;color:#c0cbd5}
+body:not(.universal-ui) :is(.card,.weapon-card,.stat,.milestone){border-radius:12px;min-width:0}
+body:not(.universal-ui) :is(.card-title,.section-title,.weapon-name){font-family:system-ui,sans-serif;letter-spacing:-.02em;line-height:1.25}
+body:not(.universal-ui) .weapon-name{font-size:clamp(17px,2vw,23px);overflow-wrap:anywhere}
+body:not(.universal-ui) .card-title{font-size:17px}
+body:not(.universal-ui) .section-title{font-size:20px}
+body:not(.universal-ui) :is(.btn,.chip,.select,.search,.field){font-size:13px;min-height:40px}
+body:not(.universal-ui) .btn.small{font-size:12px;min-height:40px}
+body:not(.universal-ui) .stat-value{font-family:system-ui,sans-serif;font-size:clamp(22px,3vw,34px)}
+.start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.start-card{display:flex;flex-direction:column;gap:9px;min-width:0;padding:16px;border:1px solid #405064;border-radius:10px;background:#202a36;color:#eef2f6;line-height:1.4}
+.start-card:hover{border-color:var(--lime)}
+.start-card strong{font-size:17px}
+.start-card span{color:#bdc9d4;font-size:13px}
+.start-card b{font-size:13px;color:var(--lime);margin-top:auto}
+html:has(.universal-ui){--uc-bg:#10151d;--uc-panel:#171e28;--uc-line:#354252;--uc-sub:#b0bdca;background:#10151d}
+.universal-ui{max-width:1280px;font-family:system-ui,sans-serif}
+.universal-ui :is(header,.toolbar,.card){border-radius:12px;background:#171e28;box-shadow:none}
+.universal-ui header h1{font-size:clamp(27px,4vw,43px);font-weight:750;text-transform:none;line-height:1.15;letter-spacing:-.035em}
+.universal-ui :is(.uc-arsenal-title,#weapon-lab h2,.uc-weapon-head h2){font-family:system-ui,sans-serif;text-transform:none;letter-spacing:-.025em;line-height:1.2}
+.uc-step-title{font-size:18px;line-height:1.3;margin:0 0 14px}
+.uc-start-links{margin-top:14px;gap:10px}
+.uc-start-links a{padding:10px 12px;background:#202a36;border:1px solid #405064;border-radius:8px;text-decoration:none;font-weight:650;font-size:13px}
+.universal-ui :is(button,select,input:not([type=checkbox]),textarea){border-radius:8px;min-height:42px}
+.universal-ui :is(.uc-eyebrow,.camo-meta){font-size:12px;letter-spacing:0;line-height:1.45}
+.universal-ui .camo-title{font-size:15px;line-height:1.3}
+.universal-ui .camo-tile{background:#202a36;border-radius:8px}
+.universal-ui .camo-tile.done{background:#25313b;border-color:var(--uc-accent)}
+.universal-ui .uc-build-coverage{font-size:12px;line-height:1.45;color:#c0cbd5}
+.universal-ui .uc-workspace-stats{gap:10px}
+.universal-ui .uc-workspace-stats>div{min-width:0;border-radius:8px;overflow-wrap:anywhere}
+.universal-ui .uc-backup{scroll-margin-top:12px}
+:is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--uc-accent,var(--lime,#d4ff5b));outline-offset:3px}
+@media(max-width:760px){.start-grid{grid-template-columns:1fr}.start-card{padding:14px}.universal-ui .uc-start-links a{flex:1 1 135px;text-align:center}.universal-ui .uc-step-title{font-size:17px}}
+@media(max-width:390px){.universal-ui .camo-grid{grid-template-columns:1fr}.universal-ui .uc-start-links a{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.start-card,.game-switch-link{transition:none!important}}

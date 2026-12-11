@@ -1,6 +1,6 @@
-# MW4Camo.io v3.1.2 — Validation & Loadout Optimization
+# MW4Camo.io v3.2.0 — Clearer UI & Catalog Integrity
 
-See RELEASE_NOTES.md for the v3.1.2 bug fixes and performance changes. Existing local data and share codes are preserved.
+See RELEASE_NOTES.md for the v3.2.0 bug fixes and performance changes. Existing local data and share codes are preserved.
 
 # MW4Camo.io v3.1.0 — Arsenal & Reliability Update
 
