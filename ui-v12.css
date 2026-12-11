@@ -49,3 +49,14 @@ html:has(.universal-ui){--uc-bg:#10151d;--uc-panel:#171e28;--uc-line:#354252;--u
 @media(max-width:760px){.start-grid{grid-template-columns:1fr}.start-card{padding:14px}.universal-ui .uc-start-links a{flex:1 1 135px;text-align:center}.universal-ui .uc-step-title{font-size:17px}}
 @media(max-width:390px){.universal-ui .camo-grid{grid-template-columns:1fr}.universal-ui .uc-start-links a{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.start-card,.game-switch-link{transition:none!important}}
+
+/* v3.2.2: contain intrinsic control and text widths, not page overflow. */
+.universal-ui :is(header,.toolbar,.card,section,form,.controls,.row,.uc-weapon-head,.uc-workspace,.uc-start-links){min-width:0;max-width:100%}
+.universal-ui :is(label,button,a,p,summary,h2,h3,h4){overflow-wrap:anywhere;min-width:0}
+.universal-ui :is(input,select,textarea,button){max-width:100%;box-sizing:border-box}
+.universal-ui .controls>*{min-width:0;max-width:100%}
+.universal-ui .row>label{flex:1 1 160px;min-width:0;max-width:100%}
+.universal-ui #file{display:block;width:100%;min-width:0;max-width:100%}
+.universal-ui .uc-weapon-head>div{flex:1 1 140px;min-width:0}
+.universal-ui .uc-weapon-head .uc-lab-button{flex-shrink:1;white-space:normal}
+@media(max-width:480px){.universal-ui .uc-weapon-head{flex-wrap:wrap}.universal-ui .uc-detail .camo-grid{grid-template-columns:minmax(0,1fr)}.universal-ui .uc-workspace-actions button{flex:1 1 140px;white-space:normal}.universal-ui .uc-start-links a{min-width:0;max-width:100%}.universal-ui .lab-form .controls{grid-template-columns:minmax(0,1fr)}.universal-ui .uc-backup .row>label{flex-basis:100%}}

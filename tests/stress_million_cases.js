@@ -1,0 +1,28 @@
+'use strict';
+{
+let total=0;
+function test(name,fn){const start=performance.now();for(let i=0;i<N;i++)if(!fn(i))throw Error(name+' failed at iteration '+i);total+=N;console.log(JSON.stringify({suite:name,passed:N,elapsedMs:Math.round(performance.now()-start)}));}
+test("TTK arithmetic",i=>{const shots=1+i%1000,rpm=1+(i*7919)%100000;return Math.abs(theoreticalTTK(shots,rpm)*rpm-(shots-1)*60000)<0.00001;});
+test("Progress filters",i=>{const total=i%63,count=(i>>>6)%(total+1),r={count,total},f=["all","complete","progress","not-started"][i%4],expected=f==="all"||total>0&&(f==="complete"?count===total:f==="progress"?count>0&&count<total:count===0);return workspaceProgressMatches(r,f)===expected;});
+test("Coverage filters",i=>{const r={options:i%13,examples:(i>>>4)%3,unverified:(i>>>6)%5,saved:(i>>>9)%7},f=["all","attachments","missing-attachments","examples","missing-camos","saved"][i%6];return workspaceMatches(r,f)===({all:true,attachments:r.options>0,"missing-attachments":r.options===0,examples:r.examples>0,"missing-camos":r.unverified>0,saved:r.saved>0}[f]);});
+test("Personal search",i=>{const v="entry-"+i.toString(36),r={custom:[v],lab:{personalAttachments:[{slot:"Optic",name:v}],builds:[{name:v,attachments:["Muzzle: "+v]}]}};return workspacePersonalSearch(r,i%2?v:"missing-"+v)===(i%2===1);});
+test("CSV safety",i=>{const v=["=","+","-","@","\t","\n","safe"][i%7]+i+' "x"';return csvCell(v)==='"'+(i%7===6?"":"'")+v.replace(/"/g,'""')+'"';});
+const tiers=GAMES.find(g=>g[0]==="mw3-2023")[2]["MWIII Multiplayer"],groups=camoGroups("mw3-2023","MWIII Multiplayer","MORS",tiers),ids=trackIds(groups);
+test("Camo transitions",i=>{const id=ids[i%ids.length],initial=i%3?[]:[tiers[i%tiers.length]],on=toggleCamo(initial,groups,id,true),off=toggleCamo(on,groups,id,false);return effectiveCamos(on,groups).includes(id)&&!effectiveCamos(off,groups).includes(id)&&new Set(on).size===on.length;});
+test("Lab normalization",i=>{const a=normalizeLab({level:i%1000,maxLevel:1000,builds:[{name:"B"+i,attachments:["A","A"]}],challenges:[{name:"Kills",current:i%100,target:100}]});return a.level===i%1000&&a.builds[0].attachments.length===1&&a.challenges[0].current===i%100;});
+test("Backup merge",i=>{const a={game:"bo6",mode:"Multiplayer",name:"XM4",done:["Gold"],custom:["A"+i]},b={...a,name:"xm4",done:["Diamond"]},z={...a,mode:"Zombies",done:[]};const n=normalize({version:1,records:[a,b,z]});return n.records.length===2&&n.records[0].done.length===2&&n.records[1].done.length===0;});
+test("Progress metadata",i=>{const a=workspaceGroupMetadata([{items:[{id:"C"+i,label:"Label"+i,detail:i%2?"confirm in-game":"10 kills"}]}]);return a.ids[0]==="C"+i&&a.used.has("label"+i)&&a.unverified===i%2;});
+const seeds=UNIVERSAL_BUILD_SEEDS.map(b=>({b,lines:buildLines(b),reverse:buildLines(b).reverse()}));
+test("Published build matching",i=>{const {b,lines,reverse}=seeds[i%seeds.length];return matchingSource(b.game,b.mode,b.weapon,i%2?lines:reverse,b.configuration)===b&&matchingSource(b.game,b.mode,b.weapon,lines,"invalid")===null;});
+const catalog=sourceCatalog("mw2-2022","Multiplayer","M4"),options=catalog.flatMap(r=>r.options.map(a=>({slot:r.slot,name:a.name,source:a.source})));
+test("Attachment evidence",i=>{const a=options[i%options.length];return attachmentEvidence(catalog,a.slot+": "+a.name).source===a.source&&attachmentEvidence(catalog,a.slot+": Missing "+i).source===null;});
+test("Build draft validation",i=>{const lines=["Optic: O"+i,"Muzzle: M"+i];if(i%2===0)return validateBuildDraft("mw2-2022","Multiplayer",lines,"Standard").length===2;try{validateBuildDraft("mw2-2022","Multiplayer",[...lines,"optic: X"+i],"Standard");return false;}catch{return true;}});
+const guard=window.MW4_FEED_GUARD,record={id:"official",date:"2024-02-29",game:"MW4",title:"Test",source:"https://www.callofduty.com/patchnotes/example",sections:[{title:"Weapons",points:["Test"]}]};
+test("Publisher feed validation",i=>{const n=i%4,rec={...record,id:"r"+i,date:n===1?"2026-02-29":record.date,source:n===2?"https://invalid.test/patchnotes":record.source};return guard.patchArchive(n===3?[rec,rec]:[rec])===(n===0);});
+const share=window.MW4_SHARE,cat=window.MW4_ATTACHMENTS,fixtures=window.MW4_WEAPONS.filter(w=>cat.specs[w.id]?.types?.length).map(w=>{const item=cat.items.find(a=>a.weapons.includes(w.id)&&cat.specs[w.id].types.includes(a.type));return {weapon:w.id,mode:"MW4",goal:"Balanced",apex:false,slots:item?{[item.type]:item.name}:{}};});
+test("Share-code normalization",i=>{const f=fixtures[i%fixtures.length],mode=["MW4","Warzone","DMZ"][i%3],b=share.normalize({...f,mode});return b.weapon===f.weapon&&b.mode===mode&&JSON.stringify(b.slots)===JSON.stringify(f.slots);});
+test("Measurement comparison",i=>{const a={metrics:[{name:"ADS",unit:"ms",context:"stock",value:i}]},b={metrics:[{name:"ADS",unit:"ms",context:"stock",value:i+1},{name:"ADS",unit:"ms",context:"build",value:i+2}]};const r=compareLab(a,b);return r.length===2&&r[0].left===i&&r[0].right===i+1&&r[1].left===null;});
+test("Undo protection",i=>{const a=["Gold","C"+i];return workspaceUndoMatches({after:a},i%2?a:["Gold","C"+(i+1)])===(i%2===1);});
+test("Share-code round trip",i=>{const f=fixtures[i%fixtures.length],mode=["MW4","Warzone","DMZ"][Math.floor(i/fixtures.length)%3],goal=["Balanced","Fast TTK","Long Range","Low Recoil"][Math.floor(i/(fixtures.length*3))%4],input={...f,mode,goal};const code=share.encode(input),b=share.decode(code);return share.encode(b)===code&&b.weapon===f.weapon&&b.mode===mode&&b.goal===goal&&JSON.stringify(b.slots)===JSON.stringify(f.slots);});
+console.log(JSON.stringify({totalPassed:total,iterationsPerSuite:N,suites:17}));
+}

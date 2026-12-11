@@ -1,3 +1,10 @@
+# v3.2.2 — Million-Iteration QA & Responsive Reliability
+
+- Add deterministic million-iteration tests for 16 core logic areas plus native share-code round trips in CI.
+- Address the universal tracker 360px horizontal overflow regression with intrinsic sizing, wrapped controls and responsive detail grids. No overflow-hiding workaround.
+- Preserve all existing browser assertions and add overflow diagnostics to aid debugging.
+- Separate stress tests from actual browser regressions; repeated iterations do not establish absence of bugs or full external catalog accuracy.
+
 # v3.2.1 — Search & Rendering Reliability
 
 - Clear search synchronously to prevent stale weapon cards being targeted after input reset; retain frame coalescing while typing.

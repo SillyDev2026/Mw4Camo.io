@@ -1,6 +1,6 @@
-# MW4Camo.io v3.2.1 — Search & Rendering Reliability
+# MW4Camo.io v3.2.2 — Million-Iteration QA & Responsive Reliability
 
-See RELEASE_NOTES.md for the v3.2.1 bug fixes and performance changes. Existing local data and share codes are preserved.
+See RELEASE_NOTES.md for the v3.2.2 bug fixes and performance changes. Existing local data and share codes are preserved.
 
 # MW4Camo.io v3.1.0 — Arsenal & Reliability Update
 

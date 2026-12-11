@@ -114,7 +114,7 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator("#cards .weapon-card").first.locator(".uc-camos-button").click()
             page.locator("#weapon-detail .camo-tile").first.get_by_role("checkbox").uncheck()
             assert page.evaluate("localStorage.getItem('codcamo-universal-v1')")==latest
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),page.evaluate("Array.from(document.querySelectorAll('body *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,15).map(e=>[e.tagName,e.id,e.className,e.getBoundingClientRect().right])")
             page.locator("#game").select_option("mw2-2022")
             page.locator("#search").fill("M4")
             page.get_by_role("button",name="Build for M4",exact=True).click()

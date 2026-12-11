@@ -6,6 +6,7 @@ on:
       - 'universal-camo.html'
       - 'universal-camo.css'
       - 'tests/test_universal_*.js'
+      - 'tests/stress_million*.js'
       - 'tests/browser_universal_lab.py'
       - 'share-codes.js'
       - 'app.js'
@@ -48,6 +49,7 @@ on:
       - 'universal-camo.html'
       - 'universal-camo.css'
       - 'tests/test_universal_*.js'
+      - 'tests/stress_million*.js'
       - 'tests/browser_universal_lab.py'
       - 'share-codes.js'
       - 'app.js'
@@ -154,3 +156,16 @@ jobs:
           python tests/browser_vault_import_v24.py
           python tests/browser_mobile_v25.py
           python tests/browser_universal_lab.py
+
+  million-iteration-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run million iterations per core logic suite
+        env:
+          STRESS_ITERATIONS: '1000000'
+        run: node tests/stress_million.js
