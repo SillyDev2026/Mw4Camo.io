@@ -92,3 +92,23 @@ progress::-moz-progress-bar{background:var(--uc-accent)}
 @media(max-width:340px){.uc-detail .camo-grid{grid-template-columns:1fr}.weapon-info{flex-wrap:wrap}}
 
 .camo-tile[data-kind=prestige] .uc-camo-stripe,.camo-tile[data-kind=military] .uc-camo-stripe,.camo-tile[data-kind=base] .uc-camo-stripe,.camo-tile[data-kind=special] .uc-camo-stripe{background:var(--uc-camo-accent,var(--uc-accent))}.camo-tile[data-kind=prestige] .camo-title{color:var(--uc-camo-accent,var(--uc-accent))}.camo-tile[data-kind=category] .uc-camo-stripe{background:#93a5a9}
+
+/* Shared MW4-style picker controls, scoped to the universal arsenal. */
+#arsenal-heading .uc-eyebrow{color:var(--uc-accent);letter-spacing:.12em}
+#arsenal-heading .uc-arsenal-title{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:12px 0}
+.uc-arsenal-title em{font-style:normal;color:var(--uc-accent)}
+.uc-picker{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px;margin:20px 0 14px}
+.uc-picker>*{min-width:0;width:100%;min-height:46px;border-radius:8px!important}
+.uc-picker input[type=search],.uc-picker select{font-size:14px}
+.uc-picker .uc-fav-filter{position:relative;margin:0;justify-content:center;padding:9px;border:1px solid #43545b;background:#203137;color:#e8edf0;font-size:12px;font-weight:800;cursor:pointer}
+.uc-fav-filter input{width:18px;height:18px;flex-shrink:0}
+.uc-fav-filter:has(input:checked){border-color:var(--uc-accent);color:var(--uc-accent)}
+.uc-class-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.uc-class-chip{padding:9px 12px;border-radius:8px;border:1px solid #43545b;background:#17272d;font-size:12px;color:#c9d7d9}
+.uc-class-chip.active{color:var(--uc-accent);border-color:var(--uc-accent);background:#28383b;background:color-mix(in srgb,var(--uc-accent) 15%,#17272d)}
+.uc-results{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;color:var(--uc-sub);font-size:10px}
+.uc-results h3{font-size:22px;font-weight:900;color:#e8edf0;margin:0}
+.uc-results small{font-size:10px}
+#cards .weapon-card{border-radius:14px}
+@media(min-width:800px){.uc-picker{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr)}}
+@media(max-width:340px){.uc-picker{grid-template-columns:1fr}.uc-results{flex-wrap:wrap}}
