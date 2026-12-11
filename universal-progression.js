@@ -167,7 +167,7 @@ const NAMED_BASE={
 
 const ONE_BASE=new Set(["pila","jokr","strela-p","rpg-7","riot shield","combat knife","rgl-80","stormender","gutter knife","karambit","soulrender","gladiator","sledgehammer","spear","torque 35","dual kodachis","dual kamas","pickaxe","tonfa"]);
 const BO_MILITARY={
- bo6:{Multiplayer:["Granite","Woodland","Savanna","Splinter","Moss","Shade","Digital","Tide","Red Tiger"],Zombies:["Slate","Desert","Evergreen","Rugged","Grim","Stripe","Oceanic","Whiteout","Purple Tiger"],Warzone:["Quartz","Tundra","Canyon","Pine","Undergrowth","Snakeskin","Siberia","Smolder","Blue Tiger"]},
+ bo6:{Multiplayer:["Granite","Woodland","Savanna","Splinter","Moss","Saboteur","Digital","Tide","Red Tiger"],Zombies:["Slate","Desert","Evergreen","Rugged","Grim","Stripe","Oceanic","Whiteout","Purple Tiger"],Warzone:["Quartz","Tundra","Canyon","Pine","Undergrowth","Snakeskin","Siberia","Smolder","Blue Tiger"]},
  bo7:{Multiplayer:["Underbrush","Woodland","Slate Digital","Redwood","Poison","Toxic","Mountain","Stalker","Ruby Snake"],Zombies:["Char","Tundra","Flood Digital","Cedar","Marshland","Mire","Ravine","Skulk","Emerald Snake"],Endgame:["Foliage","Desert","City Digital","Pine","Forest","Sludge","Plateau","Nocturne","Topaz Snake"],Warzone:["Autumn","Arctic","Forest Digital","Balsam","Arid","Oil","Snowcap","Hunter","Sapphire Snake"]}
 };
 const BO7_SPECIAL={Multiplayer:["Diamondback","Raptor","Mainframe"],Zombies:["Mutilate","Slither","Pathfinder"],Endgame:["Cinder","Caiman","Network"],Warzone:["Shimmer","Tyrant","Trace"]};
@@ -194,26 +194,26 @@ const MASTERY_DATA={
 };
 
 function camoGroups(id,mode,name,tiers){
- const groups=[],key=id+"|"+mode+"|"+weaponKey(name),seeded=(SEEDS[id]?.[mode]||"").split("|").some(x=>weaponKey(x)===weaponKey(name));
+ const groups=[],key=id+"|"+mode+"|"+weaponKey(name),catalog=typeof catalogEntry==="function"?catalogEntry(id,mode,name):null,seeded=(SEEDS[id]?.[mode]||"").split("|").some(x=>weaponKey(x)===weaponKey(name));
  const slot=(id,label,detail,source)=>({id,label,detail,source});
  const group=(kind,title,items)=>{if(items.length)groups.push({kind,title,items});};
  if(mode==="Weapon Prestige"){
   const xp=[150000,200000,250000,300000];group("prestige","WEAPON PRESTIGE",tiers.map((t,i)=>slot(t,t,id==="mw3-2023"?xp[i].toLocaleString("en-US")+" additional weapon XP"+(i===0?" after max level":" after previous prestige camo"):["Complete Weapon Prestige 1","Complete Weapon Prestige 2","Reach Weapon Prestige Master level 250"][i],PROGRESSION_SOURCES[id==="mw3-2023"?"prestige":"bo7"])));return groups;
  }
  if((id==="mw2-2022"||id==="mw3-2023")&&tiers.length){
-  const named=NAMED_BASE[key],count=named?.length??(seeded?(ONE_BASE.has(weaponKey(name))?1:4):0),source=id==="mw2-2022"?PROGRESSION_SOURCES.mw2:PROGRESSION_SOURCES.mw3;
-  group("base","BASE CAMOS",Array.from({length:count},(_,i)=>slot("Base Camo "+(i+1),named?.[i]?.[0]??"Base Camo "+(i+1),named?.[i]?.[1]??"Challenge slot · name, count and level unverified; check in-game",key.endsWith("|mors")?PROGRESSION_SOURCES[mode.includes("Zombies")?"morsZM":"morsMP"]:source)));
+  const named=catalog?.base??NAMED_BASE[key],count=named?.length??(seeded?(ONE_BASE.has(weaponKey(name))?1:4):0),source=id==="mw2-2022"?PROGRESSION_SOURCES.mw2:PROGRESSION_SOURCES.mw3;
+  group("base","BASE CAMOS",Array.from({length:count},(_,i)=>slot("Base Camo "+(i+1),named?.[i]?.[0]??"Base Camo "+(i+1),named?.[i]?.[1]??"Challenge slot · name, count and level unverified; check in-game",catalog?.source??(key.endsWith("|mors")?PROGRESSION_SOURCES[mode.includes("Zombies")?"morsZM":"morsMP"]:source))));
  }
  if((id==="bo6"||id==="bo7")&&tiers.length){
-  const military=BO_MILITARY[id]?.[mode]??[],special=id==="bo7"?BO7_SPECIAL[mode]??[]:[],specific=SPECIAL_DATA[key]??[],source=PROGRESSION_SOURCES[id];
-  group("military","MILITARY CAMOS",Array.from({length:9},(_,i)=>slot("Military Camo "+(i+1),military[i]??"Military Camo "+(i+1),"Milestone "+(i+1)+" · confirm weapon-specific requirement",source)));
-  group("special","SPECIAL CAMOS",Array.from({length:id==="bo7"?3:2},(_,i)=>slot("Special Camo "+(i+1),specific[i]?.[0]??special[i]??"Special Camo "+(i+1),specific[i]?.[1]??"Weapon-specific challenge · confirm in-game",source)));
+  const military=BO_MILITARY[id]?.[mode]??[],special=[],specific=catalog?.special?.length?catalog.special:SPECIAL_DATA[key]??[],source=PROGRESSION_SOURCES[id];
+  group("military","MILITARY CAMOS",Array.from({length:9},(_,i)=>slot("Military Camo "+(i+1),catalog?.military?.[i]?.[0]??military[i]??"Military Camo "+(i+1),catalog?.military?.[i]?.[1]??"Milestone "+(i+1)+" · confirm weapon-specific requirement",catalog?.military?.[i]?catalog.source:source)));
+  group("special","SPECIAL CAMOS",Array.from({length:id==="bo7"?3:2},(_,i)=>slot("Special Camo "+(i+1),specific[i]?.[0]??special[i]??"Special Camo "+(i+1),specific[i]?.[1]??"Weapon-specific challenge · confirm in-game",catalog?.special?.length?catalog.source:source)));
  }
  if(CATEGORY_TRACKS[id+"|"+mode]&&seeded&&!ONE_BASE.has(weaponKey(name))){
   group("category","BASE CAMO CATEGORY CHECKLIST",CATEGORY_TRACKS[id+"|"+mode].map(t=>slot("Category: "+t,t,"Check when all camos in this category are earned; not an individual camo",PROGRESSION_SOURCES[id])));
  }
  if(LEGACY_BASE[id+"|"+mode]&&seeded&&!ONE_BASE.has(weaponKey(name)))group("base","BASE CAMOS",LEGACY_BASE[id+"|"+mode].map(t=>slot(t,t,"Weapon-specific requirement · verify in-game","https://codmunity.gg/camo-tracker/guide/bo2")));
- group("mastery","MASTERY CAMOS",tiers.map((t,i)=>slot(t,t,MASTERY_DATA[key]?.[i]??(i===0&&groups.length?"Complete applicable base challenges, then this mastery challenge":"Verify in-game mastery requirement"),null)));
+ group("mastery","MASTERY CAMOS",tiers.map((t,i)=>slot(t,t,catalog?.mastery?.[t]??MASTERY_DATA[key]?.[i]??(i===0&&groups.length?"Complete applicable base challenges, then this mastery challenge":"Verify in-game mastery requirement"),catalog?.mastery?.[t]?catalog.source:null)));
  return groups;
 }
 function trackIds(groups){return groups.flatMap(g=>g.items.map(x=>x.id));}

@@ -33,3 +33,7 @@ Additional named data: BO6 Zombies and Warzone military camo names, selected XM4
 ## MW4-style weapon picker
 
 The universal arsenal has synchronized class chips and dropdown, live result count, search by weapon or class, completion/favorite filters and class badges. Classes are curated starter metadata, scoped by title and carry-forward mode; unknown/custom entries remain Unclassified. Category labels are normalized across titles where appropriate. No progress keys changed.
+
+## Named camo catalog
+
+MWII community-derived named camo challenges (Orion MIT data, pinned snapshot and attribution in THIRD_PARTY_CAMO_DATA.md) and STG44 Multiplayer/Zombies named challenges take precedence over placeholders. Slot IDs are preserved; imported base names are sorted by unlock level. Search includes names and requirements. BO7 special camo names are no longer copied from MXR-17 to unrelated weapons. Missing entries remain unverified.
