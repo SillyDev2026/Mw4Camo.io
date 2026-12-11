@@ -19,3 +19,7 @@ All universal game/mode catalogs now share dark tactical weapon cards, lime comp
 ## Game-specific visual themes
 
 All 24 catalog entries have a title-inspired accent. The accent controls header, navigation, focus, progress and earned indicators, including Weapon Lab controls. Named mastery tiles retain their own decorative color whether checked or unchecked; custom entries remain neutral. Palettes are editorial approximations, not official camouflage samples. No save data or progression rules changed.
+
+## MW4-style compact arsenal cards
+
+Every non-MW4 catalog uses compact weapon cards with a mode badge (weapon class and release season are not yet verified), saved level, camo count/progress, favorite and single focus pin per game/mode, and separate CAMOS and BUILD actions. CAMOS opens a full-width detail view; BUILD opens the selected Weapon Lab. Status and favorites filters apply to the arsenal. Favorites and pins are optional fields in existing v1 records and included in backups; local favorite choices win conflicts and only one pin survives per scope. The original MW4 workspace is untouched.

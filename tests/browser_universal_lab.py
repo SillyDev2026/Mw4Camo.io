@@ -39,7 +39,19 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.locator("#next-page").click()
                 expect(build).to_have_value("Unsaved draft")
                 page.locator("#prev-page").click()
-            card=page.locator("#cards .card").first
+            arsenal=page.locator("#cards .weapon-card").first
+            name=arsenal.locator(".weapon-name").inner_text()
+            expect(arsenal.locator(".weapon-bottom button")).to_have_count(2)
+            assert arsenal.get_by_role("checkbox").count()==0
+            arsenal.get_by_role("button",name="Add favorite: "+name,exact=True).click()
+            expect(page.locator("#cards .weapon-card").first.get_by_role("button",name="Remove favorite: "+name,exact=True)).to_have_attribute("aria-pressed","true")
+            page.locator("#cards .weapon-card").first.get_by_role("button",name="Pin focus: "+name,exact=True).click()
+            page.locator("#favorites-only").check()
+            expect(page.locator("#cards .weapon-card")).to_have_count(1)
+            page.locator("#favorites-only").uncheck()
+            page.locator("#cards .weapon-card").first.locator(".uc-camos-button").click()
+            expect(page.locator("#cards")).to_be_hidden()
+            card=page.locator("#weapon-detail .uc-detail")
             checks=card.get_by_role("checkbox")
             stripe=card.locator(".uc-camo-stripe").last
             before=stripe.evaluate("(e)=>getComputedStyle(e).backgroundColor")
@@ -52,8 +64,11 @@ with tempfile.TemporaryDirectory() as tmp:
             expect(card.locator('.camo-group-head h4').first).to_have_text('MASTERY CAMOS')
             page.get_by_role("button",name="Save build",exact=True).click()
             expect(page.get_by_text("Unsaved draft · No attachments",exact=True)).to_be_visible()
+            page.get_by_role("button",name="← Back to arsenal",exact=True).click()
+            expect(page.locator("#cards")).to_be_visible()
             page.reload()
             expect(page.get_by_text("Unsaved draft · No attachments",exact=True)).to_be_visible()
+            expect(page.locator("#cards .weapon-card").first.get_by_role("button",name="Remove favorite: "+name,exact=True)).to_have_attribute("aria-pressed","true")
             old=page.evaluate("localStorage.getItem('codcamo-universal-v1')")
             other=context.new_page()
             other.goto(url)
@@ -62,7 +77,8 @@ with tempfile.TemporaryDirectory() as tmp:
             expect(page.locator("#status")).to_contain_text("Another tab")
             latest=other.evaluate("localStorage.getItem('codcamo-universal-v1')")
             assert latest!=old
-            page.locator("#cards .card").first.get_by_role("checkbox").first.uncheck()
+            page.locator("#cards .weapon-card").first.locator(".uc-camos-button").click()
+            page.locator("#weapon-detail .camo-tile").first.get_by_role("checkbox").uncheck()
             assert page.evaluate("localStorage.getItem('codcamo-universal-v1')")==latest
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert not errors,errors
