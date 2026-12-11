@@ -1,4 +1,4 @@
-# MW4Camo.io v3.2.3 — Seeded Fuzz QA & Input Hardening
+# MW4Camo.io v3.3.0 — Catalog Evidence & Performance QA
 
 See RELEASE_NOTES.md for the v3.2.2 bug fixes and performance changes. Existing local data and share codes are preserved.
 
@@ -222,3 +222,7 @@ Run `node tests/stress_advanced_loader.js 1` through `node tests/stress_advanced
 
 ### Seeded fuzz QA
 Run `node tests/fuzz_million_loader.js 1` through phase 6. `FUZZ_SEED` selects a reproducible seed and `STRESS_ITERATIONS` selects the iteration count. Failure output records seed, phase, iteration, RNG state and input/action sequence. Six new million-iteration jobs target 100 million total across deterministic and fuzz suites.
+
+
+### Quality profiling
+Run `node tests/test_mutation_quality.js` and `python tests/browser_quality_profile.py` (Playwright Chromium required). CI uploads the browser profile JSON containing heap, DOM, named-function coverage and interaction timings. The complete 100M stress suite remains enabled.

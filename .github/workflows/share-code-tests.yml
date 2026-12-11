@@ -10,6 +10,8 @@ on:
       - 'tests/stress_expanded*.js'
       - 'tests/stress_advanced*.js'
       - 'tests/fuzz_million*.js'
+      - 'tests/test_mutation_quality.js'
+      - 'tests/browser_quality_profile.py'
       - 'tests/browser_universal_lab.py'
       - 'share-codes.js'
       - 'app.js'
@@ -56,6 +58,8 @@ on:
       - 'tests/stress_expanded*.js'
       - 'tests/stress_advanced*.js'
       - 'tests/fuzz_million*.js'
+      - 'tests/test_mutation_quality.js'
+      - 'tests/browser_quality_profile.py'
       - 'tests/browser_universal_lab.py'
       - 'share-codes.js'
       - 'app.js'
@@ -223,3 +227,30 @@ jobs:
           STRESS_ITERATIONS: '1000000'
           FUZZ_SEED: '1831565813'
         run: node tests/fuzz_million_loader.js ${{ matrix.phase }}
+
+  quality-profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - run: python tests/browser_quality_profile.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-quality-profile
+          path: qa-profile.json
+
+  targeted-mutation-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/test_mutation_quality.js

@@ -1,3 +1,11 @@
+# v3.3.0 — Catalog Evidence & Performance QA
+
+- Add 20 publisher-listed BO6 attachment associations across 15 weapons and three modes; source-backed roster coverage rises from 8 to 19 weapons per mode.
+- Index normalized attachment names and exact slot evidence using immutable-catalog WeakMap caches; mutable personal catalogs are not cached.
+- Avoid repeated query normalization and wholesale progression/search cache clears.
+- Add actual Chromium memory/DOM retention profiling, named-function coverage, runner timing metrics and targeted mutation checks. No external dataset completeness claim.
+- Retain 100M stress tests and legacy saves.
+
 # v3.2.3 — Seeded fuzz QA and input hardening
 
 - Reject non-string game/mode identities in universal backup records and non-string weapon/mode/goal identities in share codes.

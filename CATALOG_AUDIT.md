@@ -1,4 +1,4 @@
-# Catalog audit — v3.2.0
+# Catalog audit — v3.3.0
 
 MW4: 37 roster records, 37 weapon specifications, 265 attachment records, 6 published build records. JSON and browser snapshots agree; no orphan attachment weapon IDs or missing specs were found. This is a structural check, not in-game verification.
 
@@ -11,9 +11,9 @@ Universal rows count game/mode records, not unique weapons across modes. Sourced
 | bo7 | Endgame | 57 | 0 | 0 | 56 |
 | bo7 | Warzone | 57 | 0 | 0 | 57 |
 | bo7 | Weapon Prestige | 57 | 0 | 0 | 0 |
-| bo6 | Multiplayer | 69 | 8 | 0 | 11 |
-| bo6 | Zombies | 69 | 8 | 0 | 11 |
-| bo6 | Warzone | 69 | 8 | 0 | 58 |
+| bo6 | Multiplayer | 69 | 19 | 0 | 11 |
+| bo6 | Zombies | 69 | 19 | 0 | 11 |
+| bo6 | Warzone | 69 | 19 | 0 | 58 |
 | mw3-2023 | MWIII Multiplayer | 60 | 51 | 0 | 0 |
 | mw3-2023 | MWIII Zombies | 60 | 51 | 0 | 0 |
 | mw3-2023 | MWII Multiplayer (carry-forward) | 77 | 67 | 0 | 77 |
@@ -66,3 +66,6 @@ Universal rows count game/mode records, not unique weapons across modes. Sourced
 - [Season 6](https://www.callofduty.com/blog/2025/10/call-of-duty-black-ops-6-warzone-zombies-season-06/)
 
 The ten additions have verified names and classes, not verified weapon-specific camo or attachment lists. No external compatibility, numerical stats, or meta rankings are inferred from this audit.
+
+## v3.3.0 publisher attachment update
+20 publisher-listed weapon/attachment associations spanning 15 BO6 weapons; 19/69 weapons per mode now have at least one sourced attachment. Seasonal source links are embedded with each option. Exact slot labels and conversion compatibility should still be checked in-game; the published list is not exhaustive. Sources: official BO6 Season 2, 2 Reloaded, 3, 5 and 6 announcements/patch notes. No fabricated statistics or complete coverage claims.

@@ -22,3 +22,6 @@ Five phases of ten suites each, one million iterations per suite. Run `node test
 ## Seeded fuzz QA — v3.2.3
 
 Six phases at one million iterations each: backup/import, share codes, progression sequences, attachment constraints, simulated save/undo conflicts, and publisher feeds. Uses seeded xorshift32 with per-phase streams, replay details on failure and case-frequency reporting. The storage test exercises production save and undo functions with localStorage/DOM mocks; not actual browser concurrency. The seeded corpus is not exhaustive or external data verification. All 94M deterministic suites remain in CI.
+
+## v3.3.0 quality profiling
+Chromium CDP collects post-GC heap, DOM nodes, document counts, listeners and named-function execution coverage after repeated mobile/desktop navigation. Timings are runner-specific interaction/load observations, not real-user Core Web Vitals. Thresholds are coarse regression safeguards rather than proof of zero leaks. Targeted mutation checks run the real regression files against individually modified production source, with baseline and syntax guards. They are a selected mutation set, not exhaustive mutation coverage.
