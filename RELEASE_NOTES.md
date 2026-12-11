@@ -1,3 +1,10 @@
+# Advanced deterministic QA — v3.2.2 maintenance
+
+- Add 50 deterministic stress suites in five independent CI phases (50 million additional target iterations; fuzz excluded).
+- Preserve production UI, weapon data and saved progress.
+- Cover generated builds, scoped weapon data, progression, invalid imports, mock storage failures, route parsing and publisher archive guards.
+- Distinguish fixture checks and simulated browser/storage behavior from real browser, heap, network and source verification. See QA_COVERAGE.md.
+
 # Expanded QA — v3.2.2 maintenance
 
 - Add 27 million-iteration suites covering main application helpers, all roster scopes, rankings, statistics, attachment handling, backup merge policies, publisher feed checks and game/share-code separation.

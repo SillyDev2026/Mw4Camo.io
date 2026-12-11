@@ -14,3 +14,7 @@ Prior CI run: https://github.com/SillyDev2026/Mw4Camo.io/actions/runs/4886540773
 `node tests/stress_expanded_loader.js`
 
 Set `STRESS_ITERATIONS=1000` for a quick check on Unix shells.
+
+## Advanced deterministic QA (50 additional suites)
+
+Five phases of ten suites each, one million iterations per suite. Run `node tests/stress_advanced_loader.js 1` through phase 5. The short smoke run executed 50,000 iterations on staged code; full run is separately tracked by CI. The checks use actual production helpers, deterministic fixture sweeps and explicit mocks. The pagination boundary model is a model, not DOM rendering. Sidebar, storage, preference and mode failure tests use mocks. Cache identity/retention tests do not prove memory release, bounded eviction or heap consumption. Feed guards test rejected and truncated snapshots; actual network/service worker behavior remains covered by the existing separate regression harness. Loadout goals are source-listed constraints, not claims of measured recoil, range or meta. No fuzz testing included.

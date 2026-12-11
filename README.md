@@ -213,3 +213,8 @@ The browser smoke harness injects local assets into a sandboxed page to run with
 ### Expanded quality assurance
 
 Run `node tests/stress_million.js` and `node tests/stress_expanded_loader.js` from the repository root for 44 million targeted iterations (1 million per suite). Set `STRESS_ITERATIONS` to a smaller positive integer for a quick smoke run. Existing browser, persistence, feed, offline-cache and Python regression tests run separately. This is deterministic stress coverage, not a guarantee of bug-free operation or verification of every external weapon record.
+
+
+### Advanced deterministic QA (phases 1–5)
+
+Run `node tests/stress_advanced_loader.js 1` through `node tests/stress_advanced_loader.js 5`. The default is one million iterations per suite (50 million additional targeted checks). Set STRESS_ITERATIONS to 1000 for smoke checks. GitHub Actions executes all five phases independently. This adds up to 94 million scheduled deterministic iterations including the original 44 million; results must be checked separately. Browser and offline regressions remain independent. Fuzz testing is deferred.
