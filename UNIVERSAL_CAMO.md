@@ -41,3 +41,5 @@ MWII community-derived named camo challenges (Orion MIT data, pinned snapshot an
 MWIII source expansion: 58 weapons, 410 named base entries across Multiplayer and Zombies, 405 matched requirement definitions. Source-reported requirements are not publisher-certified; unmatched entries are explicitly labeled.
 
 BO6 Nebula data: 177 weapon/mode records with 256 named special and 1611 military rows.
+
+Added 15 missing MWII weapons to the MWII, MWIII carry-forward multiplayer and prestige rosters; 15 missing BO6 weapons added to its supported mode rosters. Added shared legacy camo names for BO3, BO4, COD4, MW2 (2009), MW3 (2011) and BO3 class-based challenge details where documented. Legacy shared rows are not a complete weapon-specific or seasonal catalog.
