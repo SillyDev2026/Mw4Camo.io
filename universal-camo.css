@@ -120,3 +120,5 @@ progress::-moz-progress-bar{background:var(--uc-accent)}
 .uc-build-coverage{font-size:11px;color:var(--uc-sub);margin:2px 0 8px;overflow-wrap:anywhere}.uc-source-build button+button{background:transparent}.uc-detail .uc-build-coverage{margin-top:10px}.uc-lab-scope{position:sticky;top:0;background:#172329;padding:8px 0;z-index:2;border-bottom:1px solid var(--uc-line)}
 
 .uc-armory select{display:block;width:100%;margin:6px 0 12px}.uc-armory>button{display:block;width:100%;margin:12px 0;min-height:44px;color:var(--uc-accent)}.uc-armory details{border-top:1px solid var(--uc-line);padding-top:12px;overflow-wrap:anywhere}.uc-armory details summary{cursor:pointer;font-weight:700}.uc-armory details p{font-size:12px}
+
+.uc-equipped{border-top:1px solid var(--uc-line);padding-top:10px;margin-top:10px}.uc-equipped .row,.uc-armory details .row{justify-content:space-between;overflow-wrap:anywhere;gap:8px}.uc-equipped .row span,.uc-armory details .row span{flex:1;min-width:0}.uc-armory details input{display:block;width:100%;margin:6px 0}.uc-armory details button{min-height:44px}.uc-armory a{display:inline-block;margin:5px 10px 5px 0;font-size:12px}
