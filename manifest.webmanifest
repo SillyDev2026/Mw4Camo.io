@@ -1,12 +1,12 @@
 {
-  "name": "MW4Camo.io \u2014 Camo Tracker",
+  "name": "MW4Camo.io | Call of Duty Camo Tracker & Gunsmith",
   "short_name": "MW4Camo",
   "start_url": "./#/dashboard",
   "scope": "./",
   "display": "standalone",
   "background_color": "#080c0e",
   "theme_color": "#080c0e",
-  "description": "MW4 camo progression, verified Gunsmith attachment categories, selectable loadout builder and official patch tracker",
+  "description": "Track your Call of Duty camo grind, build and compare loadouts, explore attachments, mastery and prestige challenges, and follow patch updates. Free, local-first, no login required.",
   "icons": [
     {
       "src": "assets/favicon.svg",
