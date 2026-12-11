@@ -15,3 +15,7 @@ The roster uses a game/mode index and cached sorted names; checklist rendering i
 ## MW4-style camo presentation
 
 All universal game/mode catalogs now share dark tactical weapon cards, lime completion states, mastery and custom camo tile groups, per-weapon percentages and native keyboard-accessible checkboxes. MW4 continues to use its existing workspace and save keys. Tile accents are decorative UI, not official camouflage textures. Unverified individual requirements remain unverified.
+
+## Game-specific visual themes
+
+All 24 catalog entries have a title-inspired accent. The accent controls header, navigation, focus, progress and earned indicators, including Weapon Lab controls. Named mastery tiles retain their own decorative color whether checked or unchecked; custom entries remain neutral. Palettes are editorial approximations, not official camouflage samples. No save data or progression rules changed.

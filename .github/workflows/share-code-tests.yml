@@ -104,6 +104,7 @@ jobs:
           for file in universal-*.js; do node --check "$file"; done
           node tests/test_universal_camo.js
           node tests/test_universal_lab.js
+          node tests/test_universal_theme.js
       - name: Full Python regression suite
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Verify earlier reliability checks

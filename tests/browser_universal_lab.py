@@ -21,6 +21,15 @@ with tempfile.TemporaryDirectory() as tmp:
             page.goto(url)
             expect(page.locator("#cards .card").first).to_be_visible()
             assert page.locator("#cards .card").count()<=24
+            root=page.locator("html")
+            expect(root).to_have_attribute("data-game","mw3-2023")
+            page.locator("#game").select_option("bo6")
+            expect(root).to_have_attribute("data-game","bo6")
+            assert root.evaluate("(e)=>getComputedStyle(e).getPropertyValue('--uc-accent').trim()")=="#ff9b52"
+            page.locator("#game").select_option("mw2-2022")
+            expect(root).to_have_attribute("data-game","mw2-2022")
+            assert root.evaluate("(e)=>getComputedStyle(e).getPropertyValue('--uc-accent').trim()")=="#a6e65b"
+            page.locator("#game").select_option("mw3-2023")
             build=page.get_by_role("textbox",name="Build name",exact=True)
             build.fill("Unsaved draft")
             page.locator("#search").fill("MORS")
@@ -32,7 +41,10 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.locator("#prev-page").click()
             card=page.locator("#cards .card").first
             checks=card.get_by_role("checkbox")
+            stripe=card.locator(".uc-camo-stripe").last
+            before=stripe.evaluate("(e)=>getComputedStyle(e).backgroundColor")
             checks.last.check()
+            assert stripe.evaluate("(e)=>getComputedStyle(e).backgroundColor")==before
             expect(build).to_have_value("Unsaved draft")
             assert checks.first.is_checked()
             expect(card.locator('.camo-tile.done').first).to_be_visible()

@@ -1,33 +1,33 @@
 /* MW4-inspired shared visual language for all universal catalogs.
    No camo texture is represented as an official game asset. */
-:root{--uc-bg:#0e161b;--uc-panel:#172329;--uc-line:#344145;--uc-sub:#a0b2b5;--uc-lime:#d2ff62;--uc-gold:#fdc76c;color-scheme:dark;background:var(--uc-bg);color:#e8edf0;font-family:Inter,Arial,system-ui,sans-serif}
+:root{--uc-bg:#0e161b;--uc-panel:#172329;--uc-line:#344145;--uc-sub:#a0b2b5;--uc-accent:#d2ff62;--uc-gold:#fdc76c;color-scheme:dark;background:var(--uc-bg);color:#e8edf0;font-family:Inter,Arial,system-ui,sans-serif}
 body{max-width:1200px}
 header,.toolbar,.card{border-radius:4px;border-color:var(--uc-line);background:linear-gradient(145deg,#1a262b,#11191e);box-shadow:0 4px 14px #0002}
-header{position:relative;border-top:3px solid var(--uc-lime);padding:clamp(18px,4vw,32px)}
+header{position:relative;border-top:3px solid var(--uc-accent);padding:clamp(18px,4vw,32px)}
 header h1{font-size:clamp(28px,5vw,46px);font-weight:900;letter-spacing:-.045em;text-transform:uppercase;line-height:1.05}
 .uc-eyebrow{font-size:10px;letter-spacing:.095em;font-weight:800;color:var(--uc-sub);display:block}
-header .uc-eyebrow{margin:16px 0 6px;color:var(--uc-lime)}
+header .uc-eyebrow{margin:16px 0 6px;color:var(--uc-accent)}
 header h1{margin:0 0 10px}
-a{color:var(--uc-lime)}
+a{color:var(--uc-accent)}
 p{color:var(--uc-sub)}
 button,select,input:not([type=checkbox]),textarea{background:#17242b;border-color:#43545b;border-radius:4px}
 button{font-weight:700}
 button:disabled{opacity:.45;cursor:not-allowed}
-button:hover:not(:disabled){border-color:var(--uc-lime)}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--uc-lime);outline-offset:3px}
-progress{accent-color:var(--uc-lime);height:8px;border:0;border-radius:2px;overflow:hidden;background:#29363b}
+button:hover:not(:disabled){border-color:var(--uc-accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--uc-accent);outline-offset:3px}
+progress{accent-color:var(--uc-accent);height:8px;border:0;border-radius:2px;overflow:hidden;background:#29363b}
 progress::-webkit-progress-bar{background:#29363b}
-progress::-webkit-progress-value{background:var(--uc-lime)}
-progress::-moz-progress-bar{background:var(--uc-lime)}
+progress::-webkit-progress-value{background:var(--uc-accent)}
+progress::-moz-progress-bar{background:var(--uc-accent)}
 #cards.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
 .uc-weapon{padding:clamp(12px,2.5vw,22px);min-width:0}
-.uc-weapon.uc-complete{border-color:#839c51}
+.uc-weapon.uc-complete{border-color:var(--uc-accent)}
 .uc-weapon-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px}
 .uc-weapon-head>div{min-width:0}
 .uc-weapon-head h3{font-size:clamp(20px,3vw,27px);letter-spacing:-.025em;text-transform:uppercase;font-weight:900;margin:5px 0 0;overflow-wrap:anywhere}
-.uc-lab-button{font-size:11px;text-transform:uppercase;padding:8px;flex-shrink:0;color:var(--uc-lime)}
+.uc-lab-button{font-size:11px;text-transform:uppercase;padding:8px;flex-shrink:0;color:var(--uc-accent)}
 .uc-progress-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;letter-spacing:.035em;color:var(--uc-sub)}
-.uc-progress-label strong{font-size:15px;color:var(--uc-lime)}
+.uc-progress-label strong{font-size:15px;color:var(--uc-accent)}
 .uc-meter{display:block;width:100%;margin:6px 0 16px}
 .camo-group{margin:16px 0}
 .camo-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -35,24 +35,28 @@ progress::-moz-progress-bar{background:var(--uc-lime)}
 .camo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .camo-tile{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0;min-height:126px;cursor:pointer;margin:0;padding:14px 10px 10px;background:linear-gradient(145deg,#1b2930,#17232a);border:1px solid #3b4b51;border-radius:4px;overflow:hidden}
 .uc-camo-stripe{position:absolute;top:0;left:0;right:0;height:3px;background:#72858e}
-.camo-tile[data-kind=mastery] .uc-camo-stripe{background:linear-gradient(90deg,#ae8540,var(--uc-gold),#ae8540)}
+.camo-tile[data-kind=mastery] .uc-camo-stripe{background:var(--uc-camo-accent,var(--uc-accent))}
+.camo-tile[data-kind=mastery] .camo-title{color:var(--uc-camo-accent,var(--uc-accent))}
 .camo-tile .uc-eyebrow{padding-right:26px;font-size:9px}
 .camo-title{font-weight:800;font-size:14px;line-height:1.25;overflow-wrap:anywhere;padding-right:19px;color:#edf3f5}
 .camo-meta{font-size:10px;line-height:1.4;color:var(--uc-sub);overflow-wrap:anywhere}
 .uc-state{margin-top:auto;font-weight:800;letter-spacing:.025em;padding-top:5px}
-.camo-tile .uc-camo-check{position:absolute;right:9px;top:12px;margin:0;width:20px;height:20px;accent-color:var(--uc-lime);cursor:pointer}
-.camo-tile.done{background:linear-gradient(140deg,#283b27,#1b2b22);border-color:#8eaa58}
-.camo-tile.done .uc-state{color:var(--uc-lime)}
-.camo-tile.done .uc-camo-stripe{background:var(--uc-lime)}
-.camo-tile:focus-within{outline:2px solid var(--uc-lime);outline-offset:2px}
+.camo-tile .uc-camo-check{position:absolute;right:9px;top:12px;margin:0;width:20px;height:20px;accent-color:var(--uc-accent);cursor:pointer}
+.camo-tile.done{background:#202e31;border-color:var(--uc-accent);background:linear-gradient(140deg,color-mix(in srgb,var(--uc-accent) 13%,#172329),#172329)}
+.camo-tile.done .uc-state{color:var(--uc-accent)}
+.camo-tile.done[data-kind=custom] .uc-camo-stripe{background:#72858e}
+.camo-tile:focus-within{outline:2px solid var(--uc-accent);outline-offset:2px}
 .uc-custom-form{border-top:1px solid var(--uc-line);padding-top:12px;margin-top:14px}
-.uc-custom-form button{font-size:12px;color:var(--uc-lime)}
+.uc-custom-form button{font-size:12px;color:var(--uc-accent)}
 .uc-empty{border:1px dashed var(--uc-line);padding:12px}
 #weapon-lab h2{text-transform:uppercase;font-size:clamp(20px,3vw,30px);letter-spacing:-.025em}
 #weapon-lab h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-#weapon-lab .lab-form button{color:var(--uc-lime)}
+#weapon-lab .lab-form button{color:var(--uc-accent)}
 .uc-nav{display:flex;gap:8px;margin-bottom:14px}
 .uc-nav a{padding:10px 12px;text-decoration:none;border:1px solid var(--uc-line);border-radius:4px;background:var(--uc-panel);font-size:12px;font-weight:800;text-transform:uppercase}
-@media(hover:hover){.camo-tile:hover{border-color:#9ab26d;box-shadow:0 3px 12px #0003}}
+@media(hover:hover){.camo-tile:hover{border-color:var(--uc-accent);box-shadow:0 3px 12px #0003}}
 @media(max-width:340px){.camo-grid{grid-template-columns:1fr}.uc-weapon-head{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+.uc-active-game{display:inline-block;margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.035em;color:var(--uc-accent);border-left:3px solid var(--uc-accent);padding-left:9px;overflow-wrap:anywhere}
+.uc-weapon-head .uc-eyebrow{color:var(--uc-accent)}
