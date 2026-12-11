@@ -1,0 +1,5 @@
+# Universal camo tracker (preview)
+
+Open `universal-camo.html` from the existing navigation. 24 game/catalog entries including MW4 (links to original tracker), with named mastery presets where available, custom camo and weapon entry, offline local storage, and separate game/mode progress. Starter weapons are intentionally partial, not a complete or validated arsenal; all other games support manual weapon entry. The Warzone and Warzone Mobile standalone catalogs are custom only; BO6/BO7 Warzone presets live under their source games. Earlier games with no verified preset are custom-only, not claims of a native camo system. Custom entries do not cascade. Preset tiers cascade within their own ladder only and are self-reported, not unlock eligibility calculations. Existing MW4 storage/share codes are unchanged. Export and merge universal JSON separately. No account sync. Sources are linked per game.
+
+Run `node tests/test_universal_camo.js` from repository root. Browser end-to-end coverage and roster verification are outstanding.
