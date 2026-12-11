@@ -23,3 +23,5 @@ assert(camoGroups("bo6","Multiplayer","XM4",["Gold"])[1].items.length===2,"BO6 s
 assert(camoGroups("codm","Completionist","M4",["Gold"])[0].items.length===6,"category summary");
 `,ctx);
 console.log("Universal progression checks passed");
+
+vm.runInContext(`if(camoGroups("bo6","Zombies","XM4",["Mystic Gold"])[0].items[8].label!=="Purple Tiger")throw Error("BO6 Zombies names");if(camoGroups("bo6","Warzone","XM4",["Gold Tiger"])[1].items[0].label!=="Emulsion")throw Error("BO6 special names");if(camoGroups("bo2","Multiplayer","MTAR",["Gold","Diamond"])[0].items.length!==14)throw Error("BO2 base");`,ctx);

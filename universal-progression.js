@@ -167,7 +167,7 @@ const NAMED_BASE={
 
 const ONE_BASE=new Set(["pila","jokr","strela-p","rpg-7","riot shield","combat knife","rgl-80","stormender","gutter knife","karambit","soulrender","gladiator","sledgehammer","spear","torque 35","dual kodachis","dual kamas","pickaxe","tonfa"]);
 const BO_MILITARY={
- bo6:{Multiplayer:["Granite","Woodland","Savanna","Splinter","Moss","Shade","Digital","Tide","Red Tiger"]},
+ bo6:{Multiplayer:["Granite","Woodland","Savanna","Splinter","Moss","Shade","Digital","Tide","Red Tiger"],Zombies:["Slate","Desert","Evergreen","Rugged","Grim","Stripe","Oceanic","Whiteout","Purple Tiger"],Warzone:["Quartz","Tundra","Canyon","Pine","Undergrowth","Snakeskin","Siberia","Smolder","Blue Tiger"]},
  bo7:{Multiplayer:["Underbrush","Woodland","Slate Digital","Redwood","Poison","Toxic","Mountain","Stalker","Ruby Snake"],Zombies:["Char","Tundra","Flood Digital","Cedar","Marshland","Mire","Ravine","Skulk","Emerald Snake"],Endgame:["Foliage","Desert","City Digital","Pine","Forest","Sludge","Plateau","Nocturne","Topaz Snake"],Warzone:["Autumn","Arctic","Forest Digital","Balsam","Arid","Oil","Snowcap","Hunter","Sapphire Snake"]}
 };
 const BO7_SPECIAL={Multiplayer:["Diamondback","Raptor","Mainframe"],Zombies:["Mutilate","Slither","Pathfinder"],Endgame:["Cinder","Caiman","Network"],Warzone:["Shimmer","Tyrant","Trace"]};
@@ -175,8 +175,24 @@ const CATEGORY_TRACKS={
  "mw19|Multiplayer":["Spray Paint","Woodland","Digital","Dragon","Splinter","Topo","Tiger","Stripes","Reptile","Skulls"],
  "vg|Multiplayer":["Pack Tactics","Surgical","Predatory Ambition","Reptilian","Deadeye","Berserker","Wildcat","Survivalist","Mindgames","Death Artist"],
  "bocw|Multiplayer":["Spray","Stripes","Classic","Geometric","Flora","Science","Psychedelic"],
+ "bocw|Zombies":["Grunge","Liquid","Brushstroke","Vintage","Fauna","Topography","Infection"],
  "codm|Completionist":["Sand","Dragon","Splinter","Tiger","Jungle","Reptile"]
 };
+
+const LEGACY_BASE={"bo2|Multiplayer":["DEVGRU","A-TACS AU","ERDL","Siberia","Choco","Blue Tiger","Bloodshot","Ghostex: Delta 6","Kryptek: Typhon","Carbon Fiber","Cherry Blossom","Art of War","Ronin","Skulls"]};
+const SPECIAL_DATA={
+ "bo6|Zombies|xm4":[["Liquify","300 eliminations with Napalm Burst"],["Mainframe","30 Vermin eliminations"]],
+ "bo6|Warzone|xm4":[["Emulsion","5 kills while under an enemy UAV"],["Artificial","10 kills while moving"]],
+ "bo7|Multiplayer|mxr-17":[["Diamondback","50 eliminations with 5+ attachments"],["Raptor","30 kills during or just after sprinting"],["Mainframe","20 kills using an underbarrel launcher"]],
+ "bo7|Zombies|mxr-17":[["Mutilate","5 rapid critical kills, 15 times"],["Slither","10 kills without reloading, 15 times"],["Pathfinder","300 kills with Cryo Freeze"]],
+ "bo7|Endgame|mxr-17":[["Cinder","150 eliminations with 8 attachments"],["Caiman","150 eliminations at Rare rarity or higher"],["Network","3 rapid kills, 10 times"]],
+ "bo7|Warzone|mxr-17":[["Shimmer","5 headshot kills"],["Tyrant","5 eliminations using a suppressor"],["Trace","5 eliminations without damage"]]
+};
+const MASTERY_DATA={
+ "mw3-2023|MWIII Multiplayer|mors":["50 kills using a magnified optic","15 headshots with MORS Dot Sight","2 headshots in one life, 10 times","Complete 36 Priceless challenges"],
+ "mw3-2023|MWIII Multiplayer|mcw":["3 kills in one magazine, 10 times","3 kills without dying, 10 times"]
+};
+
 function camoGroups(id,mode,name,tiers){
  const groups=[],key=id+"|"+mode+"|"+weaponKey(name),seeded=(SEEDS[id]?.[mode]||"").split("|").some(x=>weaponKey(x)===weaponKey(name));
  const slot=(id,label,detail,source)=>({id,label,detail,source});
@@ -189,14 +205,15 @@ function camoGroups(id,mode,name,tiers){
   group("base","BASE CAMOS",Array.from({length:count},(_,i)=>slot("Base Camo "+(i+1),named?.[i]?.[0]??"Base Camo "+(i+1),named?.[i]?.[1]??"Challenge slot · name, count and level unverified; check in-game",key.endsWith("|mors")?PROGRESSION_SOURCES[mode.includes("Zombies")?"morsZM":"morsMP"]:source)));
  }
  if((id==="bo6"||id==="bo7")&&tiers.length){
-  const military=BO_MILITARY[id]?.[mode]??[],special=id==="bo7"?BO7_SPECIAL[mode]??[]:[],source=PROGRESSION_SOURCES[id];
+  const military=BO_MILITARY[id]?.[mode]??[],special=id==="bo7"?BO7_SPECIAL[mode]??[]:[],specific=SPECIAL_DATA[key]??[],source=PROGRESSION_SOURCES[id];
   group("military","MILITARY CAMOS",Array.from({length:9},(_,i)=>slot("Military Camo "+(i+1),military[i]??"Military Camo "+(i+1),"Milestone "+(i+1)+" · confirm weapon-specific requirement",source)));
-  group("special","SPECIAL CAMOS",Array.from({length:id==="bo7"?3:2},(_,i)=>slot("Special Camo "+(i+1),special[i]??"Special Camo "+(i+1),"Weapon-specific challenge · confirm in-game",source)));
+  group("special","SPECIAL CAMOS",Array.from({length:id==="bo7"?3:2},(_,i)=>slot("Special Camo "+(i+1),specific[i]?.[0]??special[i]??"Special Camo "+(i+1),specific[i]?.[1]??"Weapon-specific challenge · confirm in-game",source)));
  }
  if(CATEGORY_TRACKS[id+"|"+mode]&&seeded&&!ONE_BASE.has(weaponKey(name))){
   group("category","BASE CAMO CATEGORY CHECKLIST",CATEGORY_TRACKS[id+"|"+mode].map(t=>slot("Category: "+t,t,"Check when all camos in this category are earned; not an individual camo",PROGRESSION_SOURCES[id])));
  }
- group("mastery","MASTERY CAMOS",tiers.map((t,i)=>slot(t,t,i===0&&groups.length?"Complete applicable base challenges, then this mastery challenge":"Verify in-game mastery requirement",null)));
+ if(LEGACY_BASE[id+"|"+mode]&&seeded&&!ONE_BASE.has(weaponKey(name)))group("base","BASE CAMOS",LEGACY_BASE[id+"|"+mode].map(t=>slot(t,t,"Weapon-specific requirement · verify in-game","https://codmunity.gg/camo-tracker/guide/bo2")));
+ group("mastery","MASTERY CAMOS",tiers.map((t,i)=>slot(t,t,MASTERY_DATA[key]?.[i]??(i===0&&groups.length?"Complete applicable base challenges, then this mastery challenge":"Verify in-game mastery requirement"),null)));
  return groups;
 }
 function trackIds(groups){return groups.flatMap(g=>g.items.map(x=>x.id));}
