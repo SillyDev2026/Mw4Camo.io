@@ -240,9 +240,9 @@ function camoGroups(id,mode,name,tiers){
  return groups;
 }
 function trackIds(groups){return groups.flatMap(g=>g.items.map(x=>x.id));}
-function effectiveCamos(done,groups){const result=new Set(done);const mastery=groups.find(g=>g.kind==="mastery"),military=groups.find(g=>g.kind==="military"),special=groups.find(g=>g.kind==="special");
- for(const g of groups){for(const x of g.items)if(x.id!==x.label&&done.includes(x.label))result.add(x.id);}
- for(const g of groups.filter(g=>g.ordered||["mastery","military","prestige"].includes(g.kind))){let last=-1;g.items.forEach((x,i)=>{if(result.has(x.id))last=i;});g.items.slice(0,last+1).forEach(x=>result.add(x.id));}
+function effectiveCamos(done,groups){const result=new Set(done),original=new Set(done);const mastery=groups.find(g=>g.kind==="mastery"),military=groups.find(g=>g.kind==="military"),special=groups.find(g=>g.kind==="special");
+ for(const g of groups){for(const x of g.items)if(x.id!==x.label&&original.has(x.label))result.add(x.id);}
+ for(const g of groups.filter(g=>g.ordered||["mastery","military","prestige"].includes(g.kind))){let last=-1;g.items.forEach((x,i)=>{if(result.has(x.id))last=i;});for(let i=0;i<=last;i++)result.add(g.items[i].id);}
  if(mastery?.items.some(x=>result.has(x.id)))for(const g of groups.filter(g=>["base","military","special","category"].includes(g.kind)))for(const x of g.items)result.add(x.id);
  if(special?.items.some(x=>result.has(x.id)))for(const x of military?.items??[])result.add(x.id);
  return [...result];}

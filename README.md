@@ -1,3 +1,7 @@
+# MW4Camo.io v3.1.1 — Reliability & Search Optimization
+
+See RELEASE_NOTES.md for the v3.1.1 bug fixes and performance changes. Existing local data and share codes are preserved.
+
 # MW4Camo.io v3.1.0 — Arsenal & Reliability Update
 
 New: coverage overview, sortable arsenal, attachment/camo data filters, compact 48-card view (default 24), next unfinished weapon, one-step camo undo, safe CSV export and historical max-level hints. Existing save keys and share codes are unchanged. Coverage means source-listed records, not complete verification. Offline shell now includes the social preview and falls back to cached content on server 5xx responses. See RELEASE_NOTES.md.

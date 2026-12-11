@@ -1,3 +1,12 @@
+# v3.1.1 — Reliability & Search Optimization
+
+- Cache filtered and sorted arsenal rows across pagination, coalesce search renders per animation frame, prioritize cheap name/class matches and filter before searching attachment data.
+- Refresh arsenal filters after build saves and update weapon detail level immediately.
+- Exclude empty camo tracks from not-started/completed filters; correct reward-mode attachment coverage and protect cached source catalogs from mutation.
+- Optimize camo alias lookup with sets and avoid intermediate slices during prerequisite expansion.
+- Restrict offline fallback to the active version cache, recover gracefully from cache failures, preserve fresh-data bypass and 404 responses.
+- Preserve original save formats and add regression coverage. No measured browser speedup claimed.
+
 # v3.1.0 — Arsenal & Reliability Update
 
 - Add per-mode source coverage, progression and saved-build counts, sortable arsenal and coverage filters.
