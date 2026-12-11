@@ -54,7 +54,7 @@ def run():
   page.locator('[data-action="mission-filter"][data-filter="Seasonal"]').click()
   assert page.locator('.mission-card').count()==page.evaluate("window.MW4_WEAPONS.filter(w=>w.season!=='Launch').length")
   for wid in ('jak-12','zlr-talonhawk'):
-   page.evaluate("(wid)=>location.hash='#/weapon/'+wid,wid)
+   page.evaluate("(wid)=>location.hash='#/weapon/'+wid",wid)
    page.locator('[data-action="camo"]').first.wait_for()
    assert page.locator('[data-action="camo"]').count()==18
   page.evaluate("location.hash='#/assistant'")

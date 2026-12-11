@@ -4,6 +4,7 @@ on:
     paths:
       - 'universal-*.js'
       - 'universal-camo.html'
+      - 'universal-camo.css'
       - 'tests/test_universal_*.js'
       - 'tests/browser_universal_lab.py'
       - 'share-codes.js'
@@ -43,6 +44,7 @@ on:
     paths:
       - 'universal-*.js'
       - 'universal-camo.html'
+      - 'universal-camo.css'
       - 'tests/test_universal_*.js'
       - 'tests/browser_universal_lab.py'
       - 'share-codes.js'
