@@ -6,7 +6,7 @@
   "display": "standalone",
   "background_color": "#080c0e",
   "theme_color": "#080c0e",
-  "description": "Track your Call of Duty camo grind, build and compare loadouts, explore attachments, mastery and prestige challenges, and follow patch updates. Free, local-first, no login required.",
+  "description": "Track your Call of Duty camo grind, build and compare loadouts, explore attachments, mastery and prestige challenges, and follow patch updates. Free, local-first, no login required. Includes v3.1 arsenal coverage reports, compact view and camo undo.",
   "icons": [
     {
       "src": "assets/favicon.svg",

@@ -1,3 +1,7 @@
+# MW4Camo.io v3.1.0 — Arsenal & Reliability Update
+
+New: coverage overview, sortable arsenal, attachment/camo data filters, compact 48-card view (default 24), next unfinished weapon, one-step camo undo, safe CSV export and historical max-level hints. Existing save keys and share codes are unchanged. Coverage means source-listed records, not complete verification. Offline shell now includes the social preview and falls back to cached content on server 5xx responses. See RELEASE_NOTES.md.
+
 # MW4Camo.io v3.0.0 — Unified Command Center
 
 New routes: `#/command`, `#/smart`, `#/competitive`, `#/maps`, `#/events`, `#/settings-lab`. Personal estimates and settings are local, included in JSON backups. Official content monitoring runs independently through GitHub Actions. Global live rankings, automatic account synchronization, interactive map geometry and push notifications require additional services or licensed data. Weapon discoveries remain separate until released roster details are reviewed. Add approved records to data/approved-weapons.json (approved, releasedOn, releaseSource, weapon and gunsmith fields); the hourly publisher imports eligible entries and synchronizes the runtime snapshots. Unknown requirements may remain null.

@@ -1,3 +1,13 @@
+# v3.1.0 — Arsenal & Reliability Update
+
+- Add per-mode source coverage, progression and saved-build counts, sortable arsenal and coverage filters.
+- Add next-unfinished weapon navigation, one-step camo undo and spreadsheet-safe CSV export.
+- Optional compact 48-card view, retaining the default detailed 24-card view; reduced-motion support.
+- Cache per-mode progress/coverage statistics by revision and reuse the same rows for filters and visible cards; avoid rebuilding unchanged class chips.
+- Show historical MWII maximum-level hints without overriding personal levels.
+- Preserve existing local storage, backups, share codes, all original MW4 routes and prior catalog data.
+- Offline shell includes social image; cache fallback for server errors. Added model and browser regressions. No fabricated attachment or camo data.
+
 # v3.0.0 — Unified Command Center
 
 - Add six connected workspace routes: Command Center, Smart Grind, Competitive Lab, Map & Playlist Intel, Seasons & Events, Settings Lab.

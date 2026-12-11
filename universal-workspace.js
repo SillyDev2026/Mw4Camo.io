@@ -1,0 +1,9 @@
+"use strict";
+// Pure workspace helpers. Coverage is a description of available records, not proof of accuracy.
+function workspaceStats(rows){return rows.reduce((s,r)=>{s.weapons++;s.earned+=r.count;s.total+=r.total;s.completed+=Number(r.total>0&&r.count===r.total);s.started+=Number(r.count>0);s.attachments+=Number(r.options>0);s.builds+=Number(r.examples>0);s.missing+=Number(r.unverified>0);s.saved+=r.saved;return s;},{weapons:0,earned:0,total:0,completed:0,started:0,attachments:0,builds:0,missing:0,saved:0});}
+function workspaceMatches(r,filter){return filter==="all"||filter==="attachments"&&r.options>0||filter==="missing-attachments"&&r.options===0||filter==="examples"&&r.examples>0||filter==="missing-camos"&&r.unverified>0||filter==="saved"&&r.saved>0;}
+function workspaceCompare(a,b,sort){const priority=Number(b.pinned)-Number(a.pinned)||Number(b.favorite)-Number(a.favorite);if(priority)return priority;const n=sort==="progress"?b.percent-a.percent:sort==="remaining"?a.remaining-b.remaining:sort==="attachments"?b.options-a.options:sort==="saved"?b.saved-a.saved:0;return n||a.name.localeCompare(b.name);}
+function workspaceNext(rows){return rows.filter(r=>r.total>r.count).sort((a,b)=>Number(b.pinned)-Number(a.pinned)||Number(b.favorite)-Number(a.favorite)||Number(b.count>0)-Number(a.count>0)||b.percent-a.percent||a.name.localeCompare(b.name))[0]??null;}
+function csvCell(v){let s=String(v??"");if(/^[\s\uFEFF]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function workspaceCSV(rows){const keys=["game","mode","name","className","count","total","percent","options","examples","saved","unverified"];return [keys.map(csvCell).join(","),...rows.map(r=>keys.map(k=>csvCell(r[k])).join(","))].join("\r\n")+"\r\n";}
+function workspaceUndoMatches(snapshot,done){return !!snapshot&&JSON.stringify(snapshot.after)===JSON.stringify(done);}
