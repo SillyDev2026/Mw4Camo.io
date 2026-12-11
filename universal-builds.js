@@ -521,6 +521,639 @@ const UNIVERSAL_BUILD_SEEDS=[
       "Rear Grip": "Stippled Grip Tape"
     },
     "notes": "Source publication date unavailable. Original COD Mobile Battle Royale, not Multiplayer."
+  },
+  {
+    "id": "mw3-mcw-range",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "MCW",
+    "name": "Season 6 control",
+    "goals": [
+      "Balanced",
+      "Long Range",
+      "Low Recoil",
+      "Speed + Control"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-modern-warfare-3-ar-class-loadouts-attachments-setups-ranked-2329253/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Quartermaster Suppressor",
+      "Barrel": "16.5\" MCW Cyclone Long Barrel",
+      "Optic": "JAK Glassless Optic",
+      "Stock": "RB Regal Heavy Stock",
+      "Underbarrel": "DR-6 Handstop"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-mcw-launch",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "MCW",
+    "name": "Launch-era handling",
+    "goals": [
+      "Balanced",
+      "Squad Support"
+    ],
+    "date": null,
+    "source": "https://www.gamespot.com/articles/call-of-duty-modern-warfare-3-mp-best-weapon-loadouts-and-perks/1100-6518295/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "L4R Flash Hider",
+      "Barrel": "Second Line Mammoth Heavy Barrel",
+      "Optic": "MK. 23 Reflector",
+      "Magazine": "40 Round Mag",
+      "Rear Grip": "RB Talon-X3 Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-sva-range",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "SVA 545",
+    "name": "Season 6 control",
+    "goals": [
+      "Balanced",
+      "Long Range",
+      "Low Recoil",
+      "Meta",
+      "Speed + Control"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-mw3-weapons-loadouts-gun-tier-list-2379114/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Quartermaster Suppressor",
+      "Barrel": "STV Precision Barrel",
+      "Optic": "JAK Glassless Optic",
+      "Stock": "Mane V6 Stock",
+      "Underbarrel": "DR-6 Handstop"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-sva-launch",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "SVA 545",
+    "name": "Launch-era alternative",
+    "goals": [
+      "Balanced",
+      "Low Recoil"
+    ],
+    "date": null,
+    "source": "https://www.gamespot.com/articles/call-of-duty-modern-warfare-3-mp-best-weapon-loadouts-and-perks/1100-6518295/",
+    "configuration": "Standard",
+    "slots": {
+      "Barrel": "Incursion XII Long Barrel",
+      "Optic": "MK. 23 Reflector",
+      "Stock": "Markeev R7 Stock",
+      "Rear Grip": "Citadel Grip",
+      "Underbarrel": "Bruen Tactical Vertical Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-striker-launch",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "Striker",
+    "name": "Launch-era range",
+    "goals": [
+      "Balanced",
+      "Long Range",
+      "Stealth"
+    ],
+    "date": null,
+    "source": "https://www.gamespot.com/articles/call-of-duty-modern-warfare-3-mp-best-weapon-loadouts-and-perks/1100-6518295/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Monolithic Suppressor",
+      "Barrel": "Striker Recon Long Barrel",
+      "Optic": "MK. 23 Reflector",
+      "Stock": "Lachmann Recon Series",
+      "Underbarrel": "Bruen Tactical Vertical Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-kv-inhibitor",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "KV Inhibitor",
+    "name": "Launch-era handling",
+    "goals": [
+      "Balanced",
+      "Aggressive",
+      "Quickscope"
+    ],
+    "date": null,
+    "source": "https://www.gamespot.com/articles/call-of-duty-modern-warfare-3-mp-best-weapon-loadouts-and-perks/1100-6518295/",
+    "configuration": "Standard",
+    "slots": {
+      "Barrel": "Kastovia GXR-12",
+      "Laser": "SL Razorhawk Laser Sight",
+      "Stock": "Ivanov Wood Stock",
+      "Rear Grip": "Broadside Factory Grip",
+      "Underbarrel": "FTAC SP-10 Angled Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-stg44-s6",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "STG44",
+    "name": "Season 6 control",
+    "goals": [
+      "Balanced",
+      "Long Range",
+      "Low Recoil",
+      "Meta"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-modern-warfare-3-ar-class-loadouts-attachments-setups-ranked-2329253/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Quartermaster Suppressor",
+      "Barrel": "Factory Short Barrel",
+      "Optic": "JAK Glassless Optic",
+      "Stock": "DR79 Combo Stock",
+      "Underbarrel": "DR-6 Handstop"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-bp50-s6",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "BP50",
+    "name": "Season 6 versatile",
+    "goals": [
+      "Balanced",
+      "Long Range",
+      "Fast TTK",
+      "Meta"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-modern-warfare-3-ar-class-loadouts-attachments-setups-ranked-2329253/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Quartermaster Suppressor",
+      "Barrel": "Lore-9 Heavy Barrel",
+      "Optic": "JAK Glassless Optic",
+      "Stock": "MOAT-40 Stock",
+      "Underbarrel": "Paracord Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-holger-backsaw",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "Holger 556",
+    "name": "Season 6 conversion kit",
+    "goals": [
+      "Balanced",
+      "Fast TTK",
+      "Meta",
+      "Squad Support"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-modern-warfare-3-ar-class-loadouts-attachments-setups-ranked-2329253/",
+    "configuration": "Standard",
+    "slots": {
+      "Conversion Kit": "JAK Backsaw Kit",
+      "Laser": "DXS Flash 90",
+      "Optic": "JAK Glassless Optic",
+      "Stock": "RB Addle Assault Stock",
+      "Rear Grip": "Morn-20 Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-rival9-control",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "Rival-9",
+    "name": "Historical competitive control",
+    "goals": [
+      "Balanced",
+      "Low Recoil",
+      "Speed + Control"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-modern-warfare-3-ranked-play-loadouts-for-all-playstyles-2479008/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Purifier Muzzle Brake",
+      "Barrel": "Rival-C Clearshot Barrel",
+      "Stock": "MTZ Marauder Stock",
+      "Underbarrel": "Bruen Pivot Vertical Grip",
+      "Rear Grip": "Rival Vice Assault Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-katt-quick",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "KATT-AMR",
+    "name": "Historical competitive handling",
+    "goals": [
+      "Balanced",
+      "Quickscope"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-modern-warfare-3-ranked-play-loadouts-for-all-playstyles-2479008/",
+    "configuration": "Standard",
+    "slots": {
+      "Barrel": "Perdition 24\" Short Barrel",
+      "Stock": "Tactical Stock Pad",
+      "Ammunition": ".50 Val High Velocity",
+      "Bolt": "Ephemeral Quickbolt",
+      "Rear Grip": "Phantom Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-ram9-s6",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "RAM-9",
+    "name": "Season 6 versatile",
+    "goals": [
+      "Balanced",
+      "Fast TTK",
+      "Low Recoil",
+      "Meta"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-mw3-weapons-loadouts-gun-tier-list-2379114/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Quartermaster Suppressor",
+      "Barrel": "XRK Coremark 40 Heavy Barrel",
+      "Optic": "JAK Glassless Optic",
+      "Stock": "HVS 3.4 Pad",
+      "Underbarrel": "Paracord Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-static-s6",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "Static-HV",
+    "name": "Season 6 range",
+    "goals": [
+      "Balanced",
+      "Fast TTK",
+      "Long Range",
+      "Meta"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-mw3-weapons-loadouts-gun-tier-list-2379114/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Quartermaster Suppressor",
+      "Barrel": "Garrote-8 Long Barrel",
+      "Optic": "JAK Glassless Optic",
+      "Stock": "Spry 34 Light Stock",
+      "Underbarrel": "Kimura Ryn-03 Vertical Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-static-speed",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "Static-HV",
+    "name": "Mobile handling",
+    "goals": [
+      "Balanced",
+      "Aggressive",
+      "Hipfire",
+      "Speed + Control"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-static-hv-mw3-loadout-class-setup-attachments-perks-more-2837937/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Quartermaster Suppressor",
+      "Barrel": "Auger 840 Light Barrel",
+      "Optic": "JAK Glassless Optic",
+      "Underbarrel": "Paracord Grip",
+      "Rear Grip": "Thar-V1.2 Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-superi46",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "Superi 46",
+    "name": "Mobility and control",
+    "goals": [
+      "Balanced",
+      "Aggressive",
+      "Max Speed",
+      "Speed + Control",
+      "Low Recoil"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-superi-46-mw3-loadout-class-setup-attachments-perks-2750369/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Quartermaster Suppressor",
+      "Barrel": "Zulu OP3 Light Barrel",
+      "Stock": "JAK Cutthroat",
+      "Underbarrel": "DR-6 Handstop",
+      "Magazine": "40 Round Mag"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-bal27",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "BAL-27",
+    "name": "Season 6 range",
+    "goals": [
+      "Balanced",
+      "Long Range",
+      "Low Recoil",
+      "Squad Support"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-bal-27-mw3-loadout-class-setup-attachments-perks-2674316/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Quartermaster Suppressor",
+      "Barrel": "Crown-H3 Barrel",
+      "Stock": "Ardent Tac Stock",
+      "Underbarrel": "DR-6 Handstop",
+      "Magazine": "60 Round Mag"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-kar98k",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "Kar98k",
+    "name": "Season 6 handling",
+    "goals": [
+      "Balanced",
+      "Quickscope",
+      "Aggressive",
+      "Meta"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-mw3-weapons-loadouts-gun-tier-list-2379114/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Sonic Suppressor L",
+      "Barrel": "Bryson Carbine-S Barrel",
+      "Optic": "SP-X 6.6X",
+      "Stock": "No Stock",
+      "Underbarrel": "DR-6 Handstop"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-cor45",
+    "game": "mw3-2023",
+    "mode": "MWIII Multiplayer",
+    "weapon": "COR-45",
+    "name": "Season 6 pistol",
+    "goals": [
+      "Balanced",
+      "Fast TTK",
+      "Meta"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-mw3-weapons-loadouts-gun-tier-list-2379114/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Sonic Suppressor XS",
+      "Barrel": "XRK Pyre-9 Heavy Long Barrel",
+      "Ammunition": ".45 Auto High Grain Rounds",
+      "Rear Grip": "Tactical Grip Cover",
+      "Trigger Action": "XRK Lightning Fire"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-cf-m4",
+    "game": "mw3-2023",
+    "mode": "MWII Multiplayer (carry-forward)",
+    "weapon": "M4",
+    "name": "MWIII carry-forward mobility",
+    "goals": [
+      "Balanced",
+      "Low Recoil",
+      "Speed + Control"
+    ],
+    "date": null,
+    "source": "https://www.dexerto.com/call-of-duty/best-m4-modern-warfare-2-loadout-class-setup-attachments-perks-1935225/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "FTac Castle Comp",
+      "Barrel": "Hightower 20\" Barrel",
+      "Optic": "Cronen Mini Pro",
+      "Stock": "Corio Precio Factory",
+      "Rear Grip": "Phantom Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw3-cf-vel46",
+    "game": "mw3-2023",
+    "mode": "MWII Multiplayer (carry-forward)",
+    "weapon": "VEL 46",
+    "name": "MWIII carry-forward handling",
+    "goals": [
+      "Balanced",
+      "Aggressive",
+      "Speed + Control"
+    ],
+    "date": "2024-04-02",
+    "source": "https://www.dexerto.com/call-of-duty/best-vel-46-modern-warfare-2-loadout-class-setup-attachments-perks-1970278/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "L4R Flash Hider",
+      "Optic": "Quarters Classic Reflex",
+      "Stock": "Demo RXT Stock",
+      "Underbarrel": "DR-6 Handstop",
+      "Magazine": "50 Round Mag"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw2-taq56",
+    "game": "mw2-2022",
+    "mode": "Multiplayer",
+    "weapon": "TAQ-56",
+    "name": "2023 competitive example",
+    "goals": [
+      "Balanced",
+      "Long Range",
+      "Low Recoil"
+    ],
+    "date": null,
+    "source": "https://www.gamespot.com/articles/cod-modern-warfare-2-best-loadouts-for-ranked-play/1100-6511818/",
+    "configuration": "Standard",
+    "slots": {
+      "Barrel": "17.5\" Tundra Pro Barrel",
+      "Stock": "TV Xline Pro",
+      "Rear Grip": "Demo Cleanshot Grip",
+      "Ammunition": "5.56 High Velocity",
+      "Underbarrel": "FSS Sharkfin 90"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw2-vaznev-ranked",
+    "game": "mw2-2022",
+    "mode": "Multiplayer",
+    "weapon": "Vaznev-9K",
+    "name": "2023 competitive example",
+    "goals": [
+      "Balanced",
+      "Aggressive",
+      "Speed + Control"
+    ],
+    "date": null,
+    "source": "https://www.gamespot.com/articles/cod-modern-warfare-2-best-loadouts-for-ranked-play/1100-6511818/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "Bruen Pendulum",
+      "Stock": "Otrezat Stock",
+      "Rear Grip": "True-Tac Grip",
+      "Underbarrel": "FSS Sharkfin 90"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw2-vaznev-ttk",
+    "game": "mw2-2022",
+    "mode": "Multiplayer",
+    "weapon": "Vaznev-9K",
+    "name": "Season 2 Reloaded example",
+    "goals": [
+      "Balanced",
+      "Fast TTK",
+      "Aggressive",
+      "Meta"
+    ],
+    "date": "2023-03-18",
+    "source": "https://www.oneesports.gg/call-of-duty/modern-warfare-2-reloaded-best-guns/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "AVR-T90 Comp",
+      "Laser": "FSS OLE-V Laser",
+      "Stock": "Otrezat Stock",
+      "Rear Grip": "DEMO-X2 Grip",
+      "Magazine": "45 Round Mag"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw2-hemlock",
+    "game": "mw2-2022",
+    "mode": "Multiplayer",
+    "weapon": "ISO Hemlock",
+    "name": "Season 2 Reloaded example",
+    "goals": [
+      "Balanced",
+      "Fast TTK",
+      "Meta"
+    ],
+    "date": "2023-03-18",
+    "source": "https://www.oneesports.gg/call-of-duty/modern-warfare-2-reloaded-best-guns/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "FTAC Castle Comp",
+      "Laser": "FSS OLE-V Laser",
+      "Ammunition": ".300 BLK Overpressured +P",
+      "Optic": "Slimline Pro",
+      "Rear Grip": "Sakin ZX Grip"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw2-fennec45",
+    "game": "mw2-2022",
+    "mode": "Multiplayer",
+    "weapon": "Fennec 45",
+    "name": "Season 2 Reloaded example",
+    "goals": [
+      "Balanced",
+      "Fast TTK",
+      "Aggressive",
+      "Stealth"
+    ],
+    "date": "2023-03-18",
+    "source": "https://www.oneesports.gg/call-of-duty/modern-warfare-2-reloaded-best-guns/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "XTEN RR-40",
+      "Underbarrel": "Phase-3 Grip",
+      "Laser": "VLK LZR 7MW",
+      "Optic": "Slimline Pro",
+      "Magazine": "Fennec Mag 45"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw2-kastov762",
+    "game": "mw2-2022",
+    "mode": "Multiplayer",
+    "weapon": "Kastov 762",
+    "name": "Season 2 Reloaded example",
+    "goals": [
+      "Balanced",
+      "Fast TTK",
+      "Long Range"
+    ],
+    "date": "2023-03-18",
+    "source": "https://www.oneesports.gg/call-of-duty/modern-warfare-2-reloaded-best-guns/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "SA Leveler 55",
+      "Laser": "FSS OLE-V Laser",
+      "Ammunition": "7.62 High Velocity",
+      "Rear Grip": "DEMO-X2 Grip",
+      "Magazine": "40 Round Mag"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
+  },
+  {
+    "id": "mw2-lachmann-sub",
+    "game": "mw2-2022",
+    "mode": "Multiplayer",
+    "weapon": "Lachmann Sub",
+    "name": "Season 2 Reloaded example",
+    "goals": [
+      "Balanced",
+      "Aggressive",
+      "Stealth",
+      "Speed + Control"
+    ],
+    "date": "2023-03-18",
+    "source": "https://www.oneesports.gg/call-of-duty/modern-warfare-2-reloaded-best-guns/",
+    "configuration": "Standard",
+    "slots": {
+      "Muzzle": "XTEN RR-40",
+      "Underbarrel": "Phase-3 Grip",
+      "Laser": "VLK LZR 7MW",
+      "Rear Grip": "Lachmann TCG-10",
+      "Magazine": "40 Round Mag"
+    },
+    "notes": "Historical published configuration. Unlocks, current restrictions and individual modifications must be checked in-game."
   }
 ];
 function cleanAttachment(s){return s.trim().toLowerCase().replace(/[“”″]/g,'"').replace(/\s*:\s*/g,": ").replace(/\s+/g," ");}

@@ -109,6 +109,7 @@ jobs:
           node tests/test_universal_classes.js
           node tests/test_universal_catalog.js
           node tests/test_universal_builds.js
+          node tests/test_universal_armory.js
       - name: Full Python regression suite
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Verify earlier reliability checks

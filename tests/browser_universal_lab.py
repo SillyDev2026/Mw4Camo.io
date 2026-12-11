@@ -92,6 +92,13 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator("#weapon-detail .camo-tile").first.get_by_role("checkbox").uncheck()
             assert page.evaluate("localStorage.getItem('codcamo-universal-v1')")==latest
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.locator("#game").select_option("mw2-2022")
+            page.locator("#search").fill("M4")
+            page.get_by_role("button",name="Build for M4",exact=True).click()
+            expect(page.get_by_role("combobox",name="Attachment slot",exact=True)).to_be_visible()
+            page.get_by_role("combobox",name="Attachment slot",exact=True).select_option("Optic")
+            page.get_by_role("button",name="Equip / replace slot",exact=True).click()
+            assert page.locator("#weapon-lab textarea").first.input_value().startswith("Optic: ")
             page.locator("#game").select_option("codm")
             page.locator("#mode").select_option("Multiplayer (builds only)")
             page.locator("#search").fill("CBR4")

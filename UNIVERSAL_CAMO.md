@@ -55,3 +55,7 @@ Added 15 missing MWII weapons to the MWII, MWIII carry-forward multiplayer and p
 COD Mobile now has separate build-only Multiplayer and Battle Royale scopes with source-reported CBR4 examples; existing shared camo tracks are untouched. Build cards display source coverage and saved counts, source attachment lists can be copied, and searches match source attachment names. Level updates refresh card metadata without rebuilding the arsenal. The browser suite covers CODM mode isolation.
 
 Fixed specificity conflict between ui-v10.css and ui-v11.css for 44px saved blueprint action targets. The search hint now indicates weapon, camo and build lookup.
+
+## MWII / MWIII attachment picker
+
+MIT-licensed COD Armory October 14 2023 snapshot: 77 MWII weapon records and 7,116 weapon-to-attachment entries, plus 20 MWIII beta records (632 historical entries, not selectable). Release-era MWIII and MWII published configurations extend the scoped picker. The picker replaces one slot at a time and enforces five standard attachments. Mixed configurations are not certified; conversion kit combinations are guarded. No beta, carry-forward, or Zombies compatibility is inferred. Full final MWIII compatibility data remains incomplete. Source: THIRD_PARTY_CAMO_DATA.md and individual guide links in universal-builds.js.

@@ -1,0 +1,9 @@
+"use strict";
+function armoryKey(name){return name.toLowerCase().replace(/[^a-z0-9]/g,"");}
+function armorySnapshot(game,weapon){const table=ARMORY_WEAPONS[game];const key=armoryKey(weapon);if(!table||!Object.hasOwn(table,key))return null;return Object.fromEntries(Object.entries(table[key]).map(([slot,ids])=>[slot,ids.map(i=>ARMORY_NAMES[i])]));}
+function attachmentCatalog(game,mode,weapon){const map=new Map();function add(slot,name,source,kind){if(!map.has(slot))map.set(slot,new Map());const k=cleanAttachment(name),rows=map.get(slot);if(!rows.has(k))rows.set(k,{name,source,kind});}
+ if(game==="mw2-2022"&&mode==="Multiplayer"){const data=armorySnapshot("mw2",weapon);if(data)for(const [slot,names] of Object.entries(data))for(const name of names)add(slot,name,ARMORY_SOURCE,"MWII Oct 2023 snapshot");}
+ for(const b of sourceBuilds(game,mode,weapon))for(const [slot,name] of Object.entries(b.slots))add(slot,name,b.source,"Published build component");
+ return [...map].map(([slot,rows])=>({slot,options:[...rows.values()].sort((a,b)=>a.name.localeCompare(b.name))}));}
+function betaReference(game,mode,weapon){return game==="mw3-2023"&&mode==="MWIII Multiplayer"?armorySnapshot("mw3",weapon):null;}
+function putCatalogAttachment(game,mode,weapon,lines,slot,name){const row=attachmentCatalog(game,mode,weapon).find(r=>r.slot===slot),item=row?.options.find(x=>cleanAttachment(x.name)===cleanAttachment(name));if(!item)throw Error("Attachment not listed for this weapon and mode");const existing=lines.filter(x=>cleanAttachment(x.split(":")[0])!==cleanAttachment(slot));const hasKit=existing.some(x=>cleanAttachment(x.split(":")[0])==="conversion kit");if(slot==="Conversion Kit"&&existing.length||hasKit)throw Error("Use a complete published conversion-kit build or edit manually; kit restrictions are not verified.");return validateBuildDraft(game,mode,[...existing,slot+": "+item.name],"Standard");}
