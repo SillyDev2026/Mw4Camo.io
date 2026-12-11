@@ -37,3 +37,5 @@ The universal arsenal has synchronized class chips and dropdown, live result cou
 ## Named camo catalog
 
 MWII community-derived named camo challenges (Orion MIT data, pinned snapshot and attribution in THIRD_PARTY_CAMO_DATA.md) and STG44 Multiplayer/Zombies named challenges take precedence over placeholders. Slot IDs are preserved; imported base names are sorted by unlock level. Search includes names and requirements. BO7 special camo names are no longer copied from MXR-17 to unrelated weapons. Missing entries remain unverified.
+
+MWIII source expansion: 58 weapons, 410 named base entries across Multiplayer and Zombies, 405 matched requirement definitions. Source-reported requirements are not publisher-certified; unmatched entries are explicitly labeled.
