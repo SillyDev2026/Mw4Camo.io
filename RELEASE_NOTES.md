@@ -3,6 +3,7 @@
 - Add per-mode source coverage, progression and saved-build counts, sortable arsenal and coverage filters.
 - Add next-unfinished weapon navigation, one-step camo undo and spreadsheet-safe CSV export.
 - Optional compact 48-card view, retaining the default detailed 24-card view; reduced-motion support.
+- Refresh dashboard after saved-build changes; cache static weapon search fields with a 1,000-entry bound and compute next target in one pass.
 - Cache per-mode progress/coverage statistics by revision and reuse the same rows for filters and visible cards; avoid rebuilding unchanged class chips.
 - Show historical MWII maximum-level hints without overriding personal levels.
 - Preserve existing local storage, backups, share codes, all original MW4 routes and prior catalog data.
