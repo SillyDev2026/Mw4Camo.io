@@ -2,6 +2,9 @@ name: Share Code Regression
 on:
   push:
     paths:
+      - 'universal-*.js'
+      - 'universal-camo.html'
+      - 'tests/test_universal_*.js'
       - 'share-codes.js'
       - 'app.js'
       - 'index.html'
@@ -37,6 +40,9 @@ on:
       - '.github/workflows/share-code-tests.yml'
   pull_request:
     paths:
+      - 'universal-*.js'
+      - 'universal-camo.html'
+      - 'tests/test_universal_*.js'
       - 'share-codes.js'
       - 'app.js'
       - 'index.html'
@@ -89,6 +95,11 @@ jobs:
       - name: Check all application JavaScript syntax
         run: |
           for file in app.js share-codes.js refresh-settings.js ui-experience.js service-worker.js; do node --check "$file"; done
+      - name: Universal tracker and Weapon Lab regressions
+        run: |
+          for file in universal-*.js; do node --check "$file"; done
+          node tests/test_universal_camo.js
+          node tests/test_universal_lab.js
       - name: Full Python regression suite
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Verify earlier reliability checks

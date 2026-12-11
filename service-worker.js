@@ -1,6 +1,6 @@
 /* MW4Camo v3.0.0: bounded offline shell; live publisher snapshots bypass cache. */
-const CACHE = 'mw4camo-v3.0.0-universal1-offline';
-const ASSETS = ['./','./index.html','./universal-camo.html','./universal-camo-model.js','./universal-camo.js','./styles.css','./ui-v2.css','./ui-v3.css','./ui-v4.css','./ui-v5.css','./ui-v6.css','./ui-v7.css','./ui-v8.css','./ui-v9.css','./ui-v10.css','./ui-v11.css','./share-codes.js','./data/content-intel.js','./app.js','./refresh-settings.js','./feed-guard.js','./ui-experience.js','./data/intel-v15.js','./data/weapons.js','./data/patches.js','./data/attachments.js','./data/attachment-expansion.js','./data/update-status.js','./manifest.webmanifest','./assets/favicon.svg'];
+const CACHE = 'mw4camo-v3.0.0-universal-lab2-offline';
+const ASSETS = ['./','./index.html','./universal-camo.html','./universal-camo-model.js','./universal-lab-model.js','./universal-lab.js','./universal-camo.js','./styles.css','./ui-v2.css','./ui-v3.css','./ui-v4.css','./ui-v5.css','./ui-v6.css','./ui-v7.css','./ui-v8.css','./ui-v9.css','./ui-v10.css','./ui-v11.css','./share-codes.js','./data/content-intel.js','./app.js','./refresh-settings.js','./feed-guard.js','./ui-experience.js','./data/intel-v15.js','./data/weapons.js','./data/patches.js','./data/attachments.js','./data/attachment-expansion.js','./data/update-status.js','./manifest.webmanifest','./assets/favicon.svg'];
 const STATIC_PATHS = new Set(ASSETS.map(path=>new URL(path,self.registration.scope).pathname));
 const SCOPE_PATH = new URL('./',self.registration.scope).pathname;
 self.addEventListener('install',event=>{
