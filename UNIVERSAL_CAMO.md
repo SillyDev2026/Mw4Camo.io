@@ -7,3 +7,7 @@ Run `node tests/test_universal_camo.js` from repository root. Browser end-to-end
 ## Universal Weapon Lab
 
 Every non-MW4 weapon/mode record supports optional manual level/max level, named attachment builds and notes, challenge counters, and measured metrics with unit and test context. Compare two weapons in the selected game and mode. Unknown values remain unknown; there is no automated game-account sync, universal compatibility database, or invented measurement. Camo checkboxes remain manual and do not unlock automatically from custom counters. MW4 retains its original Loadout Lab and Weapon Compare. Universal backups retain lab records; import merges nonconflicting entries and retains local conflicting levels/builds/challenges/metrics. Existing v1 backups are supported. Run `node tests/test_universal_lab.js`.
+
+## Reliability and performance patch
+
+The roster uses a game/mode index and cached sorted names; checklist rendering is limited to 24 weapons per page. Camo toggles update the active card and summary without rebuilding the lab. Search and pagination preserve lab drafts; mode changes, imports and explicit lab weapon changes rebuild the editor. Another-tab save changes lock the current session against accidental overwrite; export and reload/merge to recover. This is a best-effort stale-save guard, not an atomic multi-tab database. Offline cache revision keeps the release prefix and supports direct universal page visits. Existing data keys remain unchanged.
