@@ -23,3 +23,7 @@ All 24 catalog entries have a title-inspired accent. The accent controls header,
 ## MW4-style compact arsenal cards
 
 Every non-MW4 catalog uses compact weapon cards with a mode badge (weapon class and release season are not yet verified), saved level, camo count/progress, favorite and single focus pin per game/mode, and separate CAMOS and BUILD actions. CAMOS opens a full-width detail view; BUILD opens the selected Weapon Lab. Status and favorites filters apply to the arsenal. Favorites and pins are optional fields in existing v1 records and included in backups; local favorite choices win conflicts and only one pin survives per scope. The original MW4 workspace is untouched.
+
+## Expanded camo progression
+
+MWII/MWIII base slots, BO6/BO7 military and special slots, MWIII/BO7 weapon prestige tracks, and standard firearm category summaries for MW2019, Vanguard MP, Cold War MP and COD Mobile are supported. Selected MWII/MWIII weapons have named source-backed rows. Unverified names, requirements and individual legacy variants remain incomplete; category summaries are not individual camo counts. Stable slot identifiers preserve progression when names are filled in. Existing earned mastery implies known prerequisites only within the same game/mode. Prestige is independent of normal mastery. MW4 retains its original complete structure. Sources are maintained in universal-progression.js.

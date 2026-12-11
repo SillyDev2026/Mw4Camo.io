@@ -1,0 +1,25 @@
+"use strict";
+const fs=require("node:fs"),vm=require("node:vm");
+const ctx=vm.createContext({});
+for(const f of ["universal-camo-model.js","universal-progression.js"])vm.runInContext(fs.readFileSync(f,"utf8"),ctx);
+vm.runInContext(`
+const assert=(x,m)=>{if(!x)throw Error(m);};
+const tiers=["Gilded","Forged","Priceless","Interstellar"],g=camoGroups("mw3-2023","MWIII Multiplayer","MORS",tiers);
+assert(g[0].items.length===4&&g[0].items[2].label==="At Ease","MORS base");
+assert(camoGroups("mw3-2023","MWIII Multiplayer","RGL-80",tiers)[0].items.length===1,"launcher exception");
+assert(camoGroups("mw2-2022","Multiplayer","M4",["Gold"])[0].items[0].label==="Scales","MWII names");
+assert(toggleCamo([],g,"Base Camo 4",true).length===1,"base independence");
+assert(toggleCamo([],g,"Gilded",true).length===5,"Gilded prerequisites");
+assert(toggleCamo(["Interstellar"],g,"Base Camo 1",false).length===3,"uncheck prerequisites");
+assert(effectiveCamos(["Gilded"],g).length===5,"old mastery migration");
+const bo=camoGroups("bo7","Multiplayer","MXR-17",["Shattered Gold"]);
+assert(bo[0].items.length===9&&bo[1].items.length===3,"BO7 military/special");
+assert(toggleCamo([],bo,"Special Camo 3",true).length===10,"special independent");
+assert(toggleCamo([],bo,"Shattered Gold",true).length===13,"BO7 mastery");
+const p=camoGroups("mw3-2023","Weapon Prestige","MORS",["One Trick","Molten Obsidian","Mercury","Constellation's End"]);
+assert(p.length===1&&p[0].kind==="prestige"&&p[0].items[3].detail.includes("300,000"),"prestige XP");
+assert(toggleCamo([],p,"Mercury",true).length===3,"prestige chain");
+assert(camoGroups("bo6","Multiplayer","XM4",["Gold"])[1].items.length===2,"BO6 special");
+assert(camoGroups("codm","Completionist","M4",["Gold"])[0].items.length===6,"category summary");
+`,ctx);
+console.log("Universal progression checks passed");

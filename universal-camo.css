@@ -90,3 +90,5 @@ progress::-moz-progress-bar{background:var(--uc-accent)}
 @media(max-width:940px){#cards.weapon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.uc-detail .camo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){#cards.weapon-grid{grid-template-columns:minmax(0,1fr)}.uc-detail .camo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:340px){.uc-detail .camo-grid{grid-template-columns:1fr}.weapon-info{flex-wrap:wrap}}
+
+.camo-tile[data-kind=prestige] .uc-camo-stripe,.camo-tile[data-kind=military] .uc-camo-stripe,.camo-tile[data-kind=base] .uc-camo-stripe,.camo-tile[data-kind=special] .uc-camo-stripe{background:var(--uc-camo-accent,var(--uc-accent))}.camo-tile[data-kind=prestige] .camo-title{color:var(--uc-camo-accent,var(--uc-accent))}.camo-tile[data-kind=category] .uc-camo-stripe{background:#93a5a9}

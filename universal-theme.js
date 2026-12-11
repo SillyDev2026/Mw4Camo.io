@@ -26,7 +26,7 @@ const GAME_ACCENTS=Object.freeze({
   "wz": "#c0e96c",
   "wzm": "#e9ce67"
 });
-const CAMO_ACCENTS=Object.freeze({
+const CAMO_ACCENTS=Object.freeze({"prestige 1 camo":"#f7ca62","prestige 2 camo":"#c1d2df","prestige master 250 camo":"#c1a0ff",
   "gold": "#f7ca62",
   "gilded": "#f7ca62",
   "shattered gold": "#f7ca62",

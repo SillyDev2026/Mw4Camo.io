@@ -1,0 +1,215 @@
+"use strict";
+const PROGRESSION_SOURCES={"mw2":"https://www.callofduty.com/blog/2022/10/call-of-duty-modern-warfare-II-launch-progression-overview-ranks","mw3":"https://www.callofduty.com/blog/2023/11/call-of-duty-modern-warfare-III-launch-comms-challenges-weapon-camos","prestige":"https://www.callofduty.com/blog/2024/09/call-of-duty-modern-warfare-iii-warzone-wzm-season-6-haunting-returns-maps-modes-zombies-announcement","bo6":"https://www.callofduty.com/blog/2024/10/call-of-duty-black-ops-6-launch-progression-leveling-prestiging-challenges-intel","bo7":"https://www.callofduty.com/blog/2025/11/call-of-duty-black-ops-7-ready-for-launch-progression-prestige","morsMP":"https://dotesports.com/call-of-duty/news/all-camo-challenges-in-modern-warfare-3-multiplayer","morsZM":"https://dotesports.com/call-of-duty/news/all-camo-challenges-in-modern-warfare-3-zombies","mw19":"https://blog.activision.com/call-of-duty/2020-04/Become-a-True-Weapon-Master-with-Obsidian-Camo-Now-in-Call-of-Duty-Modern-Warfare","vg":"https://dotesports.com/call-of-duty/news/how-to-get-gold-diamond-atomic-dark-aether-camos-cod-vanguard","bocw":"https://callofduty.fandom.com/wiki/Weapon_Camouflage/Call_of_Duty%3A_Black_Ops_Cold_War","codm":"https://callofduty.fandom.com/wiki/Weapon_Camouflage/Call_of_Duty%3A_Mobile"};
+const NAMED_BASE={
+  "mw2-2022|Multiplayer|m4": [
+    [
+      "Scales",
+      "50 kills"
+    ],
+    [
+      "Desert Hybrid",
+      "Requirement: confirm in-game"
+    ],
+    [
+      "Dark Leaves",
+      "Requirement: confirm in-game"
+    ],
+    [
+      "New Urban",
+      "Requirement: confirm in-game"
+    ]
+  ],
+  "mw3-2023|MWIII Multiplayer|mcw": [
+    [
+      "Razor Feather",
+      "Confirm count in-game"
+    ],
+    [
+      "Skullflagration",
+      "Confirm count in-game"
+    ],
+    [
+      "Abyssal Fox",
+      "Confirm count in-game"
+    ],
+    [
+      "Menelaus Blue",
+      "Confirm count in-game"
+    ]
+  ],
+  "mw3-2023|MWIII Zombies|mcw": [
+    [
+      "Wyvern",
+      "Confirm in-game"
+    ],
+    [
+      "Vehement Rage",
+      "Confirm in-game"
+    ],
+    [
+      "Tempest Shards",
+      "Confirm in-game"
+    ],
+    [
+      "Toxic Spots",
+      "Confirm in-game"
+    ]
+  ],
+  "mw3-2023|MWIII Multiplayer|mors": [
+    [
+      "What's Your Sign?",
+      "50 operator kills"
+    ],
+    [
+      "Shadow",
+      "50 kills shortly after ADS"
+    ],
+    [
+      "At Ease",
+      "10 longshot kills"
+    ],
+    [
+      "The Horrors",
+      "15 one-shot kills"
+    ]
+  ],
+  "mw3-2023|MWIII Zombies|mors": [
+    [
+      "Necromancy",
+      "250 zombie kills"
+    ],
+    [
+      "Blight Hound",
+      "250 kills with at least 4 perks"
+    ],
+    [
+      "Apocalyptic",
+      "50 mercenary kills"
+    ],
+    [
+      "Apparition",
+      "100 kills on enemies affected by your tactical"
+    ]
+  ],
+  "mw3-2023|MWII Zombies (carry-forward)|m4": [
+    [
+      "Rancid Venom",
+      "Confirm in-game"
+    ],
+    [
+      "Dark Mist",
+      "Confirm in-game"
+    ],
+    [
+      "Nightmare",
+      "Confirm in-game"
+    ],
+    [
+      "Fertilizer",
+      "Confirm in-game"
+    ]
+  ],
+  "mw3-2023|MWIII Zombies|rgl-80": [
+    [
+      "Pathosis",
+      "250 zombie kills"
+    ]
+  ],
+  "mw3-2023|MWIII Zombies|gutter knife": [
+    [
+      "Foam Sands",
+      "250 zombie kills"
+    ]
+  ],
+  "mw3-2023|MWIII Zombies|karambit": [
+    [
+      "Ripped",
+      "250 zombie kills"
+    ]
+  ],
+  "mw3-2023|MWIII Zombies|stormender": [
+    [
+      "Deformed",
+      "250 zombie kills"
+    ]
+  ],
+  "mw3-2023|MWIII Zombies|soulrender": [
+    [
+      "Neuronic",
+      "250 zombie kills"
+    ]
+  ],
+  "mw3-2023|MWIII Zombies|gladiator": [
+    [
+      "Caliber",
+      "250 zombie kills"
+    ]
+  ],
+  "mw3-2023|MWII Multiplayer (carry-forward)|m4": [
+    [
+      "Scales",
+      "50 kills"
+    ],
+    [
+      "Desert Hybrid",
+      "Requirement: confirm in-game"
+    ],
+    [
+      "Dark Leaves",
+      "Requirement: confirm in-game"
+    ],
+    [
+      "New Urban",
+      "Requirement: confirm in-game"
+    ]
+  ]
+};
+
+const ONE_BASE=new Set(["pila","jokr","strela-p","rpg-7","riot shield","combat knife","rgl-80","stormender","gutter knife","karambit","soulrender","gladiator","sledgehammer","spear","torque 35","dual kodachis","dual kamas","pickaxe","tonfa"]);
+const BO_MILITARY={
+ bo6:{Multiplayer:["Granite","Woodland","Savanna","Splinter","Moss","Shade","Digital","Tide","Red Tiger"]},
+ bo7:{Multiplayer:["Underbrush","Woodland","Slate Digital","Redwood","Poison","Toxic","Mountain","Stalker","Ruby Snake"],Zombies:["Char","Tundra","Flood Digital","Cedar","Marshland","Mire","Ravine","Skulk","Emerald Snake"],Endgame:["Foliage","Desert","City Digital","Pine","Forest","Sludge","Plateau","Nocturne","Topaz Snake"],Warzone:["Autumn","Arctic","Forest Digital","Balsam","Arid","Oil","Snowcap","Hunter","Sapphire Snake"]}
+};
+const BO7_SPECIAL={Multiplayer:["Diamondback","Raptor","Mainframe"],Zombies:["Mutilate","Slither","Pathfinder"],Endgame:["Cinder","Caiman","Network"],Warzone:["Shimmer","Tyrant","Trace"]};
+const CATEGORY_TRACKS={
+ "mw19|Multiplayer":["Spray Paint","Woodland","Digital","Dragon","Splinter","Topo","Tiger","Stripes","Reptile","Skulls"],
+ "vg|Multiplayer":["Pack Tactics","Surgical","Predatory Ambition","Reptilian","Deadeye","Berserker","Wildcat","Survivalist","Mindgames","Death Artist"],
+ "bocw|Multiplayer":["Spray","Stripes","Classic","Geometric","Flora","Science","Psychedelic"],
+ "codm|Completionist":["Sand","Dragon","Splinter","Tiger","Jungle","Reptile"]
+};
+function camoGroups(id,mode,name,tiers){
+ const groups=[],key=id+"|"+mode+"|"+weaponKey(name),seeded=(SEEDS[id]?.[mode]||"").split("|").some(x=>weaponKey(x)===weaponKey(name));
+ const slot=(id,label,detail,source)=>({id,label,detail,source});
+ const group=(kind,title,items)=>{if(items.length)groups.push({kind,title,items});};
+ if(mode==="Weapon Prestige"){
+  const xp=[150000,200000,250000,300000];group("prestige","WEAPON PRESTIGE",tiers.map((t,i)=>slot(t,t,id==="mw3-2023"?xp[i].toLocaleString("en-US")+" additional weapon XP"+(i===0?" after max level":" after previous prestige camo"):["Complete Weapon Prestige 1","Complete Weapon Prestige 2","Reach Weapon Prestige Master level 250"][i],PROGRESSION_SOURCES[id==="mw3-2023"?"prestige":"bo7"])));return groups;
+ }
+ if((id==="mw2-2022"||id==="mw3-2023")&&tiers.length){
+  const named=NAMED_BASE[key],count=named?.length??(seeded?(ONE_BASE.has(weaponKey(name))?1:4):0),source=id==="mw2-2022"?PROGRESSION_SOURCES.mw2:PROGRESSION_SOURCES.mw3;
+  group("base","BASE CAMOS",Array.from({length:count},(_,i)=>slot("Base Camo "+(i+1),named?.[i]?.[0]??"Base Camo "+(i+1),named?.[i]?.[1]??"Challenge slot · name, count and level unverified; check in-game",key.endsWith("|mors")?PROGRESSION_SOURCES[mode.includes("Zombies")?"morsZM":"morsMP"]:source)));
+ }
+ if((id==="bo6"||id==="bo7")&&tiers.length){
+  const military=BO_MILITARY[id]?.[mode]??[],special=id==="bo7"?BO7_SPECIAL[mode]??[]:[],source=PROGRESSION_SOURCES[id];
+  group("military","MILITARY CAMOS",Array.from({length:9},(_,i)=>slot("Military Camo "+(i+1),military[i]??"Military Camo "+(i+1),"Milestone "+(i+1)+" · confirm weapon-specific requirement",source)));
+  group("special","SPECIAL CAMOS",Array.from({length:id==="bo7"?3:2},(_,i)=>slot("Special Camo "+(i+1),special[i]??"Special Camo "+(i+1),"Weapon-specific challenge · confirm in-game",source)));
+ }
+ if(CATEGORY_TRACKS[id+"|"+mode]&&seeded&&!ONE_BASE.has(weaponKey(name))){
+  group("category","BASE CAMO CATEGORY CHECKLIST",CATEGORY_TRACKS[id+"|"+mode].map(t=>slot("Category: "+t,t,"Check when all camos in this category are earned; not an individual camo",PROGRESSION_SOURCES[id])));
+ }
+ group("mastery","MASTERY CAMOS",tiers.map((t,i)=>slot(t,t,i===0&&groups.length?"Complete applicable base challenges, then this mastery challenge":"Verify in-game mastery requirement",null)));
+ return groups;
+}
+function trackIds(groups){return groups.flatMap(g=>g.items.map(x=>x.id));}
+function effectiveCamos(done,groups){const result=new Set(done);const mastery=groups.find(g=>g.kind==="mastery"),military=groups.find(g=>g.kind==="military"),special=groups.find(g=>g.kind==="special");
+ for(const g of groups){for(const x of g.items)if(x.id!==x.label&&done.includes(x.label))result.add(x.id);}
+ for(const g of groups.filter(g=>["mastery","military","prestige"].includes(g.kind))){let last=-1;g.items.forEach((x,i)=>{if(result.has(x.id))last=i;});g.items.slice(0,last+1).forEach(x=>result.add(x.id));}
+ if(mastery?.items.some(x=>result.has(x.id)))for(const g of groups.filter(g=>["base","military","special","category"].includes(g.kind)))for(const x of g.items)result.add(x.id);
+ if(special?.items.some(x=>result.has(x.id)))for(const x of military?.items??[])result.add(x.id);
+ return [...result];}
+function toggleCamo(done,groups,id,checked){const current=new Set(effectiveCamos(done,groups)),g=groups.find(g=>g.items.some(x=>x.id===id));if(!g){checked?current.add(id):current.delete(id);return [...current];}
+ const i=g.items.findIndex(x=>x.id===id),ordered=["mastery","military","prestige"].includes(g.kind);
+ const add=items=>{for(const x of items)current.add(x.id);},remove=items=>{for(const x of items){current.delete(x.id);if(x.id!==x.label)current.delete(x.label);}};
+ if(checked){add(ordered?g.items.slice(0,i+1):[g.items[i]]);return effectiveCamos([...current],groups);}
+ remove(ordered?g.items.slice(i):[g.items[i]]);
+ if(["base","military","special","category"].includes(g.kind))for(const other of groups.filter(x=>x.kind==="mastery"||(g.kind==="military"&&x.kind==="special")))remove(other.items);
+ return [...current];}
