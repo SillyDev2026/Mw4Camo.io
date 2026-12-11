@@ -11,3 +11,5 @@ vm.runInContext(`const mc=sourceCatalog("mw3-2023","MWIII Multiplayer","MCW");if
 vm.runInContext(`if(!attachmentCatalog("bo7","Zombies","MXR-17").some(r=>r.options.some(x=>x.name==="MFS Semi-Auto Fast Mag")))throw Error("prestige attachment");if(attachmentCatalog("bo7","Multiplayer","M15 MOD 0").some(r=>r.options.some(x=>x.name==="MFS Semi-Auto Fast Mag")))throw Error("cross weapon");if(attachmentCatalog("mw19","Multiplayer","Kilo 141").find(r=>r.slot==="Barrel").options.length<3)throw Error("historical barrels");`,ctx);
 
 vm.runInContext(`if(Object.keys(MW19_HISTORICAL_ATTACHMENTS).length!==43)throw Error("historical attachment roster");if(attachmentCatalog("mw19","Multiplayer","M4A1").reduce((n,r)=>n+r.options.length,0)<40)throw Error("M4A1 catalog");if(attachmentCatalog("mw2-2022","Multiplayer","M4A1").length)throw Error("cross title leak");`,ctx);
+
+vm.runInContext(`if(attachmentCatalog("mw19","Multiplayer","R9-0 Shotgun").reduce((n,r)=>n+r.options.length,0)<20)throw Error("R9-0 alias");`,ctx);
