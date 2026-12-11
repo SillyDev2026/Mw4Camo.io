@@ -14,3 +14,5 @@ if(camoAccent("Gold","custom")!==null||camoAccent("constructor","mastery")!==nul
 `,ctx);
 assert.ok(fs.readFileSync("service-worker.js","utf8").includes("./universal-theme.js"));
 console.log("Universal theme coverage passed");
+
+vm.runInContext(`if(camoAccent("Gilded Mastery","reward")!==camoAccent("Gilded","mastery")||!camoAccent("Completionist Charm","reward"))throw Error("reward palette");`,ctx);

@@ -92,5 +92,5 @@ const CAMO_ACCENTS=Object.freeze({"prestige master 100 camo":"#85b9ff","prestige
   "atomic": "#71e0ce"
 });
 function gameAccent(id){return Object.hasOwn(GAME_ACCENTS,id)?GAME_ACCENTS[id]:GAME_ACCENTS.mw4;}
-function camoAccent(name,kind){const key=typeof name==="string"?name.trim().toLowerCase():"";return kind==="mastery"&&Object.hasOwn(CAMO_ACCENTS,key)?CAMO_ACCENTS[key]:null;}
+function camoAccent(name,kind){const key=typeof name==="string"?name.trim().toLowerCase().replace(/ mastery$/,""):"";return ["mastery","reward"].includes(kind)?key==="completionist charm"?"#f7ca62":Object.hasOwn(CAMO_ACCENTS,key)?CAMO_ACCENTS[key]:null:null;}
 function applyGameTheme(id){const root=document.documentElement;if(root.dataset.game===id)return;root.dataset.game=id;root.style.setProperty("--uc-accent",gameAccent(id));}
