@@ -188,10 +188,13 @@ const SPECIAL_DATA={
  "bo6|Warzone|xm4":[["Emulsion","5 kills while under an enemy UAV"],["Artificial","10 kills while moving"]],
  "bo7|Multiplayer|mxr-17":[["Diamondback","50 eliminations with 5+ attachments"],["Raptor","30 kills during or just after sprinting"],["Mainframe","20 kills using an underbarrel launcher"]],
  "bo7|Zombies|mxr-17":[["Mutilate","5 rapid critical kills, 15 times"],["Slither","10 kills without reloading, 15 times"],["Pathfinder","300 kills with Cryo Freeze"]],
- "bo7|Endgame|mxr-17":[["Cinder","150 eliminations with 8 attachments"],["Caiman","150 eliminations at Rare rarity or higher"],["Network","3 rapid kills, 10 times"]],
+ "bo7|Endgame|mxr-17":[["Cinder","100 eliminations with 8 attachments"],["Caiman","100 eliminations at Rare rarity or higher"],["Network","3 rapid kills, 10 times"]],
  "bo7|Warzone|mxr-17":[["Shimmer","5 headshot kills"],["Tyrant","5 eliminations using a suppressor"],["Trace","5 eliminations without damage"]]
 };
 const MASTERY_DATA={
+ "bo7|Multiplayer|mxr-17":["3 kills without dying 10 times","6 assault rifles with Shattered Gold; 10 double kills or better","30 weapons with Arclight; 5 kills without dying 3 times","30 weapons with Tempest"],
+ "bo7|Zombies|mxr-17":["10 rapid kills 15 times","6 assault rifles with Golden Dragon; 20 consecutive kills without damage 5 times","30 weapons with Bloodstone; 10 elite zombie eliminations","30 weapons with Doomsteel"],
+ "bo7|Endgame|mxr-17":["20 special enemy eliminations","6 assault rifles with Molten Gold; 100 Zone III or IV enemy eliminations","30 weapons with Moonstone; 10 elite enemy eliminations","30 weapons with Chroma Flux"],
  "mw3-2023|MWIII Multiplayer|mors":["50 kills using a magnified optic","15 headshots with MORS Dot Sight","2 headshots in one life, 10 times","Complete 36 Priceless challenges"],
  "mw3-2023|MWIII Multiplayer|mcw":["3 kills in one magazine, 10 times","3 kills without dying, 10 times"]
 };
@@ -201,6 +204,7 @@ function camoGroups(id,mode,name,tiers){
  const slot=(id,label,detail,source)=>({id,label,detail,source});
  const group=(kind,title,items)=>{if(items.length)groups.push({kind,title,items});};
  if(mode==="Weapon Prestige"){
+  if(id==="bo7"){const labels=weaponKey(name)==="mxr-17"?["Skulls","Dia De Muertos","Cobalt Circuit","Vermilion Cypher","Violet Network","Afterlife"]:["Prestige 1 Camo","Prestige 2 Camo","Cobalt Circuit","Vermilion Cypher","Violet Network","Prestige Master 250 Camo"];const detail=["Reach max weapon level and enter Prestige 1","Reach max weapon level again and enter Prestige 2","Weapon Prestige Master level 100","Weapon Prestige Master level 150","Weapon Prestige Master level 200","Weapon Prestige Master level 250"];group("prestige","WEAPON PRESTIGE",tiers.map((t,i)=>slot(t,labels[i]??t,detail[i]??"Verify in-game",weaponKey(name)==="mxr-17"?"https://www.callofduty.com/guides/blackops7/weapons/assault-rifle/mxr-17":PROGRESSION_SOURCES.bo7)));return groups;}
   const xp=[150000,200000,250000,300000];group("prestige","WEAPON PRESTIGE",tiers.map((t,i)=>slot(t,t,id==="mw3-2023"?xp[i].toLocaleString("en-US")+" additional weapon XP"+(i===0?" after max level":" after previous prestige camo"):["Complete Weapon Prestige 1","Complete Weapon Prestige 2","Reach Weapon Prestige Master level 250"][i],PROGRESSION_SOURCES[id==="mw3-2023"?"prestige":"bo7"])));return groups;
  }
  if((id==="mw2-2022"||id==="mw3-2023")&&tiers.length){
@@ -209,7 +213,7 @@ function camoGroups(id,mode,name,tiers){
  }
  if((id==="bo6"||id==="bo7")&&tiers.length){
   const military=BO_MILITARY[id]?.[mode]??[],special=[],specific=catalog?.special?.length?catalog.special:SPECIAL_DATA[key]??[],source=PROGRESSION_SOURCES[id];
-  group("military","MILITARY CAMOS",Array.from({length:9},(_,i)=>slot("Military Camo "+(i+1),catalog?.military?.[i]?.[0]??military[i]??"Military Camo "+(i+1),catalog?.military?.[i]?.[1]??"Milestone "+(i+1)+" · confirm weapon-specific requirement",catalog?.military?.[i]?catalog.source:source)));
+  group("military","MILITARY CAMOS",Array.from({length:9},(_,i)=>slot("Military Camo "+(i+1),catalog?.military?.[i]?.[0]??military[i]??"Military Camo "+(i+1),catalog?.military?.[i]?.[1]??(id==="bo7"&&weaponKey(name)==="mxr-17"&&mode!=="Warzone"?({Multiplayer:[5,10,20,30,40,50,60,70,80],Zombies:[50,100,200,300,400,500,650,800,1000],Endgame:[25,50,100,150,200,250,300,400,500]}[mode][i]+(mode==="Multiplayer"?" headshots":" critical kills")):"Milestone "+(i+1)+" · confirm weapon-specific requirement"),catalog?.military?.[i]?catalog.source:source)));
   group("special","SPECIAL CAMOS",Array.from({length:id==="bo7"?3:2},(_,i)=>slot("Special Camo "+(i+1),specific[i]?.[0]??special[i]??"Special Camo "+(i+1),specific[i]?.[1]??"Weapon-specific challenge · confirm in-game",catalog?.special?.length?catalog.source:source)));
  }
  if(CATEGORY_TRACKS[id+"|"+mode]&&seeded&&!ONE_BASE.has(weaponKey(name))){

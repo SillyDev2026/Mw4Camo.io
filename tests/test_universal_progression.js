@@ -25,3 +25,5 @@ assert(camoGroups("codm","Completionist","M4",["Gold"])[0].items.length===6,"cat
 console.log("Universal progression checks passed");
 
 vm.runInContext(`if(camoGroups("bo6","Zombies","XM4",["Mystic Gold"])[0].items[8].label!=="Purple Tiger")throw Error("BO6 Zombies names");if(camoGroups("bo6","Warzone","XM4",["Gold Tiger"])[1].items[0].label!=="Emulsion")throw Error("BO6 special names");if(camoGroups("bo2","Multiplayer","MTAR",["Gold","Diamond"])[0].items.length!==14)throw Error("BO2 base");`,ctx);
+
+vm.runInContext(`const b7=GAMES.find(g=>g[0]==="bo7")[2];const p7=camoGroups("bo7","Weapon Prestige","MXR-17",b7["Weapon Prestige"]);if(p7[0].items.length!==6||p7[0].items[0].label!=="Skulls"||p7[0].items[5].id!=="Prestige Master 250 Camo")throw Error("prestige migration");if(effectiveCamos(["Prestige Master 250 Camo"],p7).length!==6)throw Error("prestige cascade");if(camoGroups("bo7","Endgame","MXR-17",b7.Endgame)[1].items[0].detail!=="100 eliminations with 8 attachments")throw Error("official correction");if(SEEDS.bo7.Multiplayer.split("|").length!==57)throw Error("roster");`,ctx);

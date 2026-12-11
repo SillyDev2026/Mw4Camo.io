@@ -26,7 +26,7 @@ const GAME_ACCENTS=Object.freeze({
   "wz": "#c0e96c",
   "wzm": "#e9ce67"
 });
-const CAMO_ACCENTS=Object.freeze({"prestige 1 camo":"#f7ca62","prestige 2 camo":"#c1d2df","prestige master 250 camo":"#c1a0ff",
+const CAMO_ACCENTS=Object.freeze({"prestige master 100 camo":"#85b9ff","prestige master 150 camo":"#ff8189","prestige master 200 camo":"#c1a0ff","cobalt circuit":"#85b9ff","vermilion cypher":"#ff8189","violet network":"#c1a0ff","prestige 1 camo":"#f7ca62","prestige 2 camo":"#c1d2df","prestige master 250 camo":"#c1a0ff",
   "gold": "#f7ca62",
   "gilded": "#f7ca62",
   "shattered gold": "#f7ca62",
