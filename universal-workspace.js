@@ -8,3 +8,7 @@ function workspaceNext(rows){let best=null;const compare=(a,b)=>Number(b.pinned)
 function csvCell(v){let s=String(v??"");if(/^[\s\uFEFF]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
 function workspaceCSV(rows){const keys=["game","mode","name","className","count","total","percent","options","examples","saved","unverified"];return [keys.map(csvCell).join(","),...rows.map(r=>keys.map(k=>csvCell(r[k])).join(","))].join("\r\n")+"\r\n";}
 function workspaceUndoMatches(snapshot,done){return !!snapshot&&JSON.stringify(snapshot.after)===JSON.stringify(done);}
+
+// Static progression metadata is reused per immutable group array, never per saved record.
+function workspaceGroupMetadata(groups){const ids=[],used=new Set();let unverified=0;for(const group of groups)for(const item of group.items){ids.push(item.id);used.add(item.id.trim().toLowerCase());used.add(item.label.trim().toLowerCase());if(/unverified|verify in-game|confirm in-game|confirm weapon-specific|not verified|not an individual camo|check in-game|category checklist/i.test(item.detail))unverified++;}return {ids,used,unverified};}
+function workspacePersonalSearch(record,query){if(!record||!query)return false;const match=v=>typeof v==="string"&&v.trim().toLowerCase().includes(query);return (record.custom??[]).some(match)||(record.lab?.personalAttachments??[]).some(a=>match(a.name)||match(a.slot))||(record.lab?.builds??[]).some(b=>match(b.name)||(b.attachments??[]).some(match));}

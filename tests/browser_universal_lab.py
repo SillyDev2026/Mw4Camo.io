@@ -53,12 +53,15 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator("#search").fill("MORS")
             expect(build).to_have_value("Unsaved draft")
             page.locator("#search").clear()
+            expect(page.locator("#result-count")).to_have_text("(60 FOUND)")
+            expect(page.locator("#cards .weapon-card")).to_have_count(24)
             if page.locator("#next-page").is_visible():
                 page.locator("#next-page").click()
                 expect(build).to_have_value("Unsaved draft")
                 page.locator("#prev-page").click()
             arsenal=page.locator("#cards .weapon-card").first
             name=arsenal.locator(".weapon-name").inner_text()
+            expect(arsenal.get_by_role("button",name="Add favorite: "+name,exact=True)).to_be_visible()
             expect(arsenal.locator(".weapon-bottom button")).to_have_count(2)
             assert arsenal.get_by_role("checkbox").count()==0
             arsenal.get_by_role("button",name="Add favorite: "+name,exact=True).click()

@@ -1,3 +1,12 @@
+# v3.2.1 — Search & Rendering Reliability
+
+- Clear search synchronously to prevent stale weapon cards being targeted after input reset; retain frame coalescing while typing.
+- Cache static progression metadata and skip completion expansion for weapons with no earned camos.
+- Index games and reuse the empty record scope.
+- Release hidden weapon-detail DOM on returning to the arsenal.
+- Search personal camo names, saved builds and personal attachments in the active game/mode only.
+- Add regressions for cleared search, static metadata and personal search. Existing saves and catalog datasets unchanged.
+
 # v3.2.0 — Clearer UI & Catalog Integrity
 
 - Reorganized all main navigation routes by task; added direct game switching and a three-action home screen.
