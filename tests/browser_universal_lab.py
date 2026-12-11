@@ -99,6 +99,11 @@ with tempfile.TemporaryDirectory() as tmp:
             page.get_by_role("combobox",name="Attachment slot",exact=True).select_option("Optic")
             page.get_by_role("button",name="Equip / replace slot",exact=True).click()
             assert page.locator("#weapon-lab textarea").first.input_value().startswith("Optic: ")
+            expect(page.locator(".uc-equipped-count")).to_have_text("1 equipped / 5")
+            expect(page.locator(".uc-equipped-item small").first).to_contain_text("snapshot")
+            page.locator(".uc-equipped .row button").first.click()
+            expect(page.locator(".uc-equipped-count")).to_have_text("0 equipped / 5")
+            assert page.locator("#weapon-lab textarea").first.input_value()==""
             page.locator("#game").select_option("bo2")
             page.locator(".uc-armory summary").first.click()
             page.get_by_role("textbox",name="Personal attachment slot",exact=True).fill("Optic")
