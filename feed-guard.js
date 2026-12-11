@@ -24,8 +24,10 @@ function status(value,items){
 }
 function preservesArchive(previous,incoming){
   if(!Array.isArray(previous)||!Array.isArray(incoming))return false;
+  const validId=item=>item!==null&&typeof item==='object'&&!Array.isArray(item)&&typeof item.id==='string'&&item.id.length>0;
+  if(!previous.every(validId)||!incoming.every(validId))return false;
   const nextIds=new Set(incoming.map(item=>item.id));
-  return previous.every(item=>nextIds.has(item.id));
+  return nextIds.size===incoming.length&&previous.every(item=>nextIds.has(item.id));
 }
 window.MW4_FEED_GUARD=Object.freeze({patchArchive,status,preservesArchive});
 })();

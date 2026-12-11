@@ -10,7 +10,8 @@ function normalize(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw Error('Invalid weapon build');
   const catalog = window.MW4_ATTACHMENTS;
   const weapons = window.MW4_WEAPONS || [];
-  const weapon = String(input.weapon || '');
+  if (typeof input.weapon !== 'string' || (input.mode !== undefined && typeof input.mode !== 'string') || (input.goal !== undefined && typeof input.goal !== 'string')) throw Error('Invalid build identity');
+  const weapon = input.weapon;
   const w = weapons.find(item => item.id === weapon);
   const spec = catalog?.specs?.[weapon];
   if (!w || !spec || !Array.isArray(spec.types) || !spec.types.length) throw Error('This weapon does not support verified Gunsmith slots');
@@ -80,6 +81,7 @@ function decode(input) {
   if (checksum(payload) !== parts[2]) throw Error('Share code checksum mismatch');
   const fields = JSON.parse(payload);
   if (!Array.isArray(fields) || fields.length !== 5 || !Array.isArray(fields[4]) || fields[4].length > 5) throw Error('Invalid share code structure');
+  if (typeof fields[0] !== 'string' || !fields[0] || typeof fields[1] !== 'string' || !MODES.includes(fields[1]) || typeof fields[2] !== 'string' || !fields[2]) throw Error('Invalid share code identity');
   const slots = Object.create(null);
   for (const pair of fields[4]) {
     if (!Array.isArray(pair) || pair.length !== 2 || typeof pair[0] !== 'string' || Object.hasOwn(slots,pair[0])) throw Error('Invalid attachment in share code');

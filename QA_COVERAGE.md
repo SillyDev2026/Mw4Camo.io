@@ -18,3 +18,7 @@ Set `STRESS_ITERATIONS=1000` for a quick check on Unix shells.
 ## Advanced deterministic QA (50 additional suites)
 
 Five phases of ten suites each, one million iterations per suite. Run `node tests/stress_advanced_loader.js 1` through phase 5. The short smoke run executed 50,000 iterations on staged code; full run is separately tracked by CI. The checks use actual production helpers, deterministic fixture sweeps and explicit mocks. The pagination boundary model is a model, not DOM rendering. Sidebar, storage, preference and mode failure tests use mocks. Cache identity/retention tests do not prove memory release, bounded eviction or heap consumption. Feed guards test rejected and truncated snapshots; actual network/service worker behavior remains covered by the existing separate regression harness. Loadout goals are source-listed constraints, not claims of measured recoil, range or meta. No fuzz testing included.
+
+## Seeded fuzz QA — v3.2.3
+
+Six phases at one million iterations each: backup/import, share codes, progression sequences, attachment constraints, simulated save/undo conflicts, and publisher feeds. Uses seeded xorshift32 with per-phase streams, replay details on failure and case-frequency reporting. The storage test exercises production save and undo functions with localStorage/DOM mocks; not actual browser concurrency. The seeded corpus is not exhaustive or external data verification. All 94M deterministic suites remain in CI.

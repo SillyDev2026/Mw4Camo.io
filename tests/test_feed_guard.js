@@ -24,3 +24,6 @@ assert.equal(guard.preservesArchive(revised,old),false,'truncated source cannot 
 for(const date of ['2026-02-29','2026-04-31','2026-01-00'])assert.equal(guard.patchArchive([{...record,date}]),false,'invalid calendar date '+date);
 assert.equal(guard.patchArchive([{...record,date:'2024-02-29'}]),true,'leap day');
 console.log('Patch snapshot guard passed: structure, sources, timestamps, duplicates, counts, and archive preservation.');
+
+for(const invalid of [[null],[{}],[{id:7}],[record,record]])assert.equal(guard.preservesArchive(old,invalid),false);
+assert.equal(guard.preservesArchive([null],revised),false);

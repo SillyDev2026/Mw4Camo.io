@@ -9,6 +9,7 @@ on:
       - 'tests/stress_million*.js'
       - 'tests/stress_expanded*.js'
       - 'tests/stress_advanced*.js'
+      - 'tests/fuzz_million*.js'
       - 'tests/browser_universal_lab.py'
       - 'share-codes.js'
       - 'app.js'
@@ -54,6 +55,7 @@ on:
       - 'tests/stress_million*.js'
       - 'tests/stress_expanded*.js'
       - 'tests/stress_advanced*.js'
+      - 'tests/fuzz_million*.js'
       - 'tests/browser_universal_lab.py'
       - 'share-codes.js'
       - 'app.js'
@@ -203,3 +205,21 @@ jobs:
         env:
           STRESS_ITERATIONS: '1000000'
         run: node tests/stress_advanced_loader.js ${{ matrix.phase }}
+
+  fuzz-million-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute seeded fuzz phase
+        env:
+          STRESS_ITERATIONS: '1000000'
+          FUZZ_SEED: '1831565813'
+        run: node tests/fuzz_million_loader.js ${{ matrix.phase }}

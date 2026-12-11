@@ -1,4 +1,4 @@
-# MW4Camo.io v3.2.2 — Million-Iteration QA & Responsive Reliability
+# MW4Camo.io v3.2.3 — Seeded Fuzz QA & Input Hardening
 
 See RELEASE_NOTES.md for the v3.2.2 bug fixes and performance changes. Existing local data and share codes are preserved.
 
@@ -218,3 +218,7 @@ Run `node tests/stress_million.js` and `node tests/stress_expanded_loader.js` fr
 ### Advanced deterministic QA (phases 1–5)
 
 Run `node tests/stress_advanced_loader.js 1` through `node tests/stress_advanced_loader.js 5`. The default is one million iterations per suite (50 million additional targeted checks). Set STRESS_ITERATIONS to 1000 for smoke checks. GitHub Actions executes all five phases independently. This adds up to 94 million scheduled deterministic iterations including the original 44 million; results must be checked separately. Browser and offline regressions remain independent. Fuzz testing is deferred.
+
+
+### Seeded fuzz QA
+Run `node tests/fuzz_million_loader.js 1` through phase 6. `FUZZ_SEED` selects a reproducible seed and `STRESS_ITERATIONS` selects the iteration count. Failure output records seed, phase, iteration, RNG state and input/action sequence. Six new million-iteration jobs target 100 million total across deterministic and fuzz suites.

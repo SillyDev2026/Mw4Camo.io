@@ -88,3 +88,5 @@ assert.match(fs.readFileSync(path.join(root,'index.html'),'utf8'),/share-codes\.
 assert.match(fs.readFileSync(path.join(root,'service-worker.js'),'utf8'),/share-codes\.js/);
 new vm.Script(fs.readFileSync(path.join(root,'app.js'),'utf8'),{filename:'app.js'});
 console.log('MW4Camo share-code tests passed: strict encode/decode, links, fingerprints, game-code separation, source validation, and syntax.');
+
+for(const key of ['weapon','mode','goal'])mustReject('Non-string '+key,()=>share.normalize({...build,[key]:[build[key]]}));

@@ -1,3 +1,10 @@
+# v3.2.3 — Seeded fuzz QA and input hardening
+
+- Reject non-string game/mode identities in universal backup records and non-string weapon/mode/goal identities in share codes.
+- Reject malformed and duplicate archive IDs without throwing.
+- Add six independent seeded fuzz suites covering import/merge, share round trips and checksummed invalid payloads, randomized progression sequences, attachment constraints, mocked save/undo conflicts and feed validation.
+- Preserve existing valid data and legacy share code support. Full browser and deterministic regression jobs remain enabled.
+
 # Advanced deterministic QA — v3.2.2 maintenance
 
 - Add 50 deterministic stress suites in five independent CI phases (50 million additional target iterations; fuzz excluded).
