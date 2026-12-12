@@ -14,6 +14,8 @@ def merge(roster,catalog,approvals,today):
     ids={w['id'] for w in roster}
     specs=catalog['specs']
     result=[]
+    pending=[]
+    names={' '.join(w['name'].casefold().split()) for w in roster}
     for entry in approvals:
         if not isinstance(entry,dict) or entry.get('approved') is not True: continue
         w=entry['weapon']; spec=entry['gunsmith']; wid=w['id']
@@ -21,6 +23,8 @@ def merge(roster,catalog,approvals,today):
         if date.fromisoformat(entry['releasedOn'])>today: continue
         if not official(entry.get('releaseSource')) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',wid): raise ValueError('Invalid release evidence or weapon ID')
         if w['category'] not in set(CLASSES.values()) or not valid_text(w['name']) or not valid_text(w['season']) or w['season']=='Launch': raise ValueError('Invalid weapon metadata')
+        name_key=' '.join(w['name'].casefold().split())
+        if name_key in names: raise ValueError('Duplicate weapon name')
         maximum=w['maxLevel']
         if type(maximum) is not int or not 1<=maximum<=999: raise ValueError('Invalid weapon level')
         def level(v): return v is None or type(v) is int and 1<=v<=maximum
@@ -34,7 +38,9 @@ def merge(roster,catalog,approvals,today):
         if bool(spec['apex'])!=bool(spec['apexOptions']) or any(not official(x.get('source')) or not set(x['blocked']).issubset(spec['types']) for x in spec['apexOptions']): raise ValueError('Invalid Apex')
         if spec['apexOptions'] and spec['apexOptions'][0]['name']!=spec['apex']: raise ValueError('Apex mismatch')
         if wid in specs: raise ValueError('Conflicting spec ID')
-        roster.append(w);specs[wid]=spec;ids.add(wid);result.append(wid)
+        pending.append((wid,w,spec));ids.add(wid);names.add(name_key);result.append(wid)
+    for wid,w,spec in pending:
+        roster.append(w);specs[wid]=spec
     return result
 def main():
     roster=json.loads((ROOT/'data/weapons.json').read_text())

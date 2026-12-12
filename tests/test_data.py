@@ -24,12 +24,26 @@ class ContentIntegrity(unittest.TestCase):
         self.assertEqual(sum(len(w['specials']) for w in self.weapons),len(self.weapons)*3)
         self.assertGreaterEqual(sum(s['confidence']=='official' for w in self.weapons for s in w['specials']),6)
         self.assertGreaterEqual(sum(s['confidence']=='community' for w in self.weapons for s in w['specials']),99)
-        self.assertGreaterEqual(sum(s['confidence']=='not-published' for w in self.weapons for s in w['specials']),6)
+        self.assertTrue(any(s['warzone'] is None for w in self.weapons for s in w['specials']))
         for weapon in self.weapons:
             self.assertEqual(len(weapon['military']),8)
             self.assertEqual(len(weapon['specials']),3)
             assert weapon['maxLevel'] is None or all(level is None or level<=weapon['maxLevel'] for level in weapon['military'])
             assert weapon['maxLevel'] is None or all(s['level'] is None or s['level']<=weapon['maxLevel'] for s in weapon['specials'])
+
+    def test_season_one_specials(self):
+        roster={w['id']:w for w in self.weapons}
+        for wid,names in [('cronen-osprey',['In the Weeds','Dark Ichor','Chained']),('csg-35',['Polyhedron','Rind','Black Grip'])]:
+            specials=roster[wid]['specials']
+            self.assertEqual([s['id'] for s in specials],['special-1','special-2','special-3'])
+            self.assertEqual([s['name'] for s in specials],names)
+            for s in specials:
+                self.assertTrue(s['mp'] and s['dmz'])
+                self.assertEqual(s['modeConfidence']['mp'],'official')
+                self.assertEqual(s['modeConfidence']['dmz'],'community')
+                self.assertTrue(s['modeSources']['mp'].startswith('https://www.callofduty.com/'))
+                self.assertIsNone(s['warzone'])
+                self.assertEqual(s['modeConfidence']['warzone'],'not-published')
 
     def test_reloaded_weapons(self):
         roster={w['id']:w for w in self.weapons}

@@ -395,33 +395,64 @@
     "specials": [
       {
         "id": "special-1",
-        "name": "Special 1 · TBA",
+        "name": "In the Weeds",
         "level": null,
-        "mp": null,
-        "dmz": null,
+        "mp": "20 hipfire player kills",
+        "dmz": "75 hipfire enemy kills",
         "warzone": null,
-        "confidence": "not-published"
+        "confidence": "official",
+        "modeConfidence": {
+          "mp": "official",
+          "dmz": "community",
+          "warzone": "not-published"
+        },
+        "modeSources": {
+          "mp": "https://www.callofduty.com/guides/modernwarfare4/weapons/assault-rifle/s1/cronen-osprey",
+          "dmz": "https://codcentral.net/blog/mw4-dmz-camo-challenges/"
+        }
       },
       {
         "id": "special-2",
-        "name": "Special 2 · TBA",
+        "name": "Dark Ichor",
         "level": null,
-        "mp": null,
-        "dmz": null,
+        "mp": "50 ADS player kills",
+        "dmz": "125 ADS enemy kills",
         "warzone": null,
-        "confidence": "not-published"
+        "confidence": "official",
+        "modeConfidence": {
+          "mp": "official",
+          "dmz": "community",
+          "warzone": "not-published"
+        },
+        "modeSources": {
+          "mp": "https://www.callofduty.com/guides/modernwarfare4/weapons/assault-rifle/s1/cronen-osprey",
+          "dmz": "https://codcentral.net/blog/mw4-dmz-camo-challenges/"
+        }
       },
       {
         "id": "special-3",
-        "name": "Special 3 · TBA",
+        "name": "Chained",
         "level": null,
-        "mp": null,
-        "dmz": null,
+        "mp": "25 sets of 2 player kills without reloading",
+        "dmz": "100 sets of 2 enemy kills without reloading",
         "warzone": null,
-        "confidence": "not-published"
+        "confidence": "official",
+        "modeConfidence": {
+          "mp": "official",
+          "dmz": "community",
+          "warzone": "not-published"
+        },
+        "modeSources": {
+          "mp": "https://www.callofduty.com/guides/modernwarfare4/weapons/assault-rifle/s1/cronen-osprey",
+          "dmz": "https://codcentral.net/blog/mw4-dmz-camo-challenges/"
+        }
       }
     ],
-    "source": "official-roster"
+    "source": "official-roster",
+    "sourceUrls": [
+      "https://www.callofduty.com/guides/modernwarfare4/weapons/assault-rifle/s1/cronen-osprey",
+      "https://codcentral.net/blog/mw4-dmz-camo-challenges/"
+    ]
   },
   {
     "id": "iso-nightshade",
@@ -678,33 +709,64 @@
     "specials": [
       {
         "id": "special-1",
-        "name": "Special 1 · TBA",
+        "name": "Polyhedron",
         "level": null,
-        "mp": null,
-        "dmz": null,
+        "mp": "20 sets of 3 player kills without dying",
+        "dmz": "30 sets of 3 enemy kills without taking damage",
         "warzone": null,
-        "confidence": "not-published"
+        "confidence": "official",
+        "modeConfidence": {
+          "mp": "official",
+          "dmz": "community",
+          "warzone": "not-published"
+        },
+        "modeSources": {
+          "mp": "https://www.callofduty.com/guides/modernwarfare4/weapons/smg/s1/csg-35",
+          "dmz": "https://codcentral.net/blog/mw4-dmz-camo-challenges/"
+        }
       },
       {
         "id": "special-2",
-        "name": "Special 2 · TBA",
+        "name": "Rind",
         "level": null,
-        "mp": null,
-        "dmz": null,
+        "mp": "50 suppressed player kills",
+        "dmz": "125 suppressed enemy kills",
         "warzone": null,
-        "confidence": "not-published"
+        "confidence": "official",
+        "modeConfidence": {
+          "mp": "official",
+          "dmz": "community",
+          "warzone": "not-published"
+        },
+        "modeSources": {
+          "mp": "https://www.callofduty.com/guides/modernwarfare4/weapons/smg/s1/csg-35",
+          "dmz": "https://codcentral.net/blog/mw4-dmz-camo-challenges/"
+        }
       },
       {
         "id": "special-3",
-        "name": "Special 3 · TBA",
+        "name": "Black Grip",
         "level": null,
-        "mp": null,
-        "dmz": null,
+        "mp": "50 player kills while moving",
+        "dmz": "100 enemy kills while moving",
         "warzone": null,
-        "confidence": "not-published"
+        "confidence": "official",
+        "modeConfidence": {
+          "mp": "official",
+          "dmz": "community",
+          "warzone": "not-published"
+        },
+        "modeSources": {
+          "mp": "https://www.callofduty.com/guides/modernwarfare4/weapons/smg/s1/csg-35",
+          "dmz": "https://codcentral.net/blog/mw4-dmz-camo-challenges/"
+        }
       }
     ],
-    "source": "official-roster"
+    "source": "official-roster",
+    "sourceUrls": [
+      "https://www.callofduty.com/guides/modernwarfare4/weapons/smg/s1/csg-35",
+      "https://codcentral.net/blog/mw4-dmz-camo-challenges/"
+    ]
   },
   {
     "id": "rezi-12",

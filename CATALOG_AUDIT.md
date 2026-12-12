@@ -69,3 +69,7 @@ The ten additions have verified names and classes, not verified weapon-specific 
 
 ## v3.3.0 publisher attachment update
 20 publisher-listed weapon/attachment associations spanning 15 BO6 weapons; 19/69 weapons per mode now have at least one sourced attachment. Seasonal source links are embedded with each option. Exact slot labels and conversion compatibility should still be checked in-game; the published list is not exhaustive. Sources: official BO6 Season 2, 2 Reloaded, 3, 5 and 6 announcements/patch notes. No fabricated statistics or complete coverage claims.
+
+## December 11, 2026 — Season 1 challenge and publisher integrity patch
+
+Filled six previously unpublished Multiplayer specials using the official Cronen Osprey and CSG-35 guides, plus six community-reported DMZ equivalents. Existing weapon and special IDs are unchanged. Warzone requirements remain explicitly unpublished for these six slots. Mode-specific confidence prevents absent requirements from appearing official. Publisher approval batches validate before mutating roster or specs and reject duplicate normalized display names. Remaining missing mode-specific challenges require evidence; no guessed counts were added.
